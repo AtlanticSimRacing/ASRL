@@ -22,12 +22,6 @@
   }), { threshold: .15 });
   $$('.reveal').forEach(el => io.observe(el));
 
-  // ---- Atlantic clock ----
-  const clock = $('#clock');
-  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Halifax', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-  const tick = () => { clock.textContent = fmt.format(new Date()); };
-  tick(); setInterval(tick, 1000);
-
   // ---- elements ----
   const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
   const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), bar = $('#bar'), cue = $('#cue');
