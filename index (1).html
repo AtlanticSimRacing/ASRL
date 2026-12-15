@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlantic Sim Racing | Atlantic Canada's iRacing community</title>
+<meta name="description" content="Atlantic Sim Racing is an online community of sim racers from Atlantic Canada, and anyone with a connection to it. We race on iRacing.">
+<meta name="theme-color" content="#05070b">
+<meta property="og:title" content="Atlantic Sim Racing">
+<meta property="og:description" content="Atlantic Canada's iRacing community. Watch, join the Discord, and race with us.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css?v=20261215b">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Atlantic Sim Racing home">
+    <img class="brand-logo" src="asrl-wordmark-white.png" alt="ASRL Sim Racing League" width="700" height="144">
+    <span class="brand-name">Atlantic Sim Racing</span>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a class="pill" href="#join">Join us</a>
+  </nav>
+</header>
+
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<main id="top">
+
+  <!-- ============ SCROLL STAGE: car → door → dashboard HUD ============ -->
+  <section id="stage" class="stage" aria-label="Atlantic Sim Racing intro">
+    <div class="sticky">
+      <div class="bg" aria-hidden="true"></div>
+
+      <video id="scene" class="scene" src="intro.mp4?v=1" poster="poster.jpg?v=1" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <div class="shade" id="shade" aria-hidden="true"></div>
+
+      <!-- captions -->
+      <div class="cap cap-hero" data-a="-0.05" data-b="0.14">
+        <img class="cap-logo" src="asrl-wordmark-white.png" alt="" width="700" height="144">
+        <p class="eyebrow">iRacing · Atlantic Canada</p>
+        <h1>Atlantic<br>Sim Racing</h1>
+        <p class="sub">An online community of sim racers from the Maritimes and beyond.</p>
+      </div>
+      <div class="cap cap-low" data-a="0.15" data-b="0.31">
+        <h2>Racers from the Atlantic,<br>and everyone connected to it.</h2>
+      </div>
+      <div class="cap cap-low" data-a="0.34" data-b="0.5">
+        <h2>Your seat is waiting.</h2>
+      </div>
+      <div class="cap cap-low" data-a="0.52" data-b="0.68">
+        <h2>Door's open. Climb in.</h2>
+      </div>
+
+      <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+      <!-- HUD -->
+      <div class="hud" id="hud">
+        <div class="dash">
+          <div class="leds" id="leds" aria-hidden="true"></div>
+          <div class="hud-head" id="hudHead">
+            <p class="eyebrow">Atlantic Sim Racing</p>
+            <h2>Welcome to the grid.</h2>
+          </div>
+          <div class="tiles">
+            <a class="tile" style="--c:#ff4d3d" data-link="youtube" href="#join">
+              <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></span>
+              <strong>Watch</strong><span>Catch the races on YouTube</span>
+            </a>
+            <a class="tile" style="--c:#7c8cff" data-link="discord" href="#join">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17.5h-8l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11.5" r="1.2" fill="currentColor"/></svg></span>
+              <strong>Join the Discord</strong><span>Chat, find a lobby, meet the crew</span>
+            </a>
+            <a class="tile" style="--c:#2dd4ff" data-link="iracing" href="#join">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h14l-2.5 4L19 13H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+              <strong>Race with us</strong><span>Join the league on iRacing</span>
+            </a>
+            <a class="tile" style="--c:#3dff8a" href="#about">
+              <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <strong>About us</strong><span>Who we are and how it works</span>
+            </a>
+          </div>
+          <div class="hud-foot" aria-hidden="true">
+            <span>● Atlantic Canada</span>
+            <span>ATLANTIC TIME <b id="clock">--:--:--</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="block">
+    <div class="wrap">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="big reveal">Racing, from the Atlantic out.</h2>
+      <p class="lead reveal">Atlantic Sim Racing is an online community of sim racers who live in Atlantic Canada or have some connection to it. We race on iRacing, and before the league took over we spent plenty of time in Assetto Corsa too.</p>
+      <div class="cards">
+        <article class="card reveal"><h3>iRacing league</h3><p>Organized racing on iRacing is the heart of what we do.</p></article>
+        <article class="card reveal"><h3>Atlantic roots</h3><p>Newfoundland, Nova Scotia, New Brunswick, PEI, and anyone with a connection to home.</p></article>
+        <article class="card reveal"><h3>Community first</h3><p>The Discord is where lobbies, setups, banter and race-night plans all happen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOIN ============ -->
+  <section id="join" class="block join">
+    <div class="wrap center">
+      <h2 class="big reveal">Get on the grid.</h2>
+      <p class="lead reveal">Hop in the Discord, watch a race, or come race with us.</p>
+      <div class="cta reveal">
+        <a class="btn primary" data-link="discord" href="#join">Join the Discord</a>
+        <a class="btn" data-link="youtube" href="#join">Watch on YouTube</a>
+        <a class="btn" data-link="iracing" href="#join">iRacing league</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© <span id="year">2026</span> Atlantic Sim Racing. Not affiliated with iRacing.com Motorsport Simulations, LLC.</p>
+</footer>
+
+<script src="config.js?v=20261215b"></script>
+<script src="main.js?v=20261215b"></script>
+</body>
+</html>
