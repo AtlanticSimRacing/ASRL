@@ -30,6 +30,7 @@
 
   // ---- elements ----
   const stage = $('#stage'), svg = $('#scene'), shade = $('#shade');
+  const door = $('#door'), cabin = $('#cabin');
   const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), bar = $('#bar'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
@@ -50,15 +51,17 @@
     return;
   }
 
-  // ---- camera keyframes: width of view (w), centre (x,y) ----
+  // ---- camera keyframes: width of view (w), centre (x,y) in the 1500 x 911 photo ----
+  // The door sits around x 556-868, y 432-672. Keep the final zoom modest: the photo is a
+  // raster, so zooming past ~2x makes it blurry. The cabin/display is vector and stays sharp.
   const frames = () => {
-    const aspect = innerWidth / innerHeight;
-    const w0 = 1500;
+    const portrait = innerWidth / innerHeight < 0.9;
+    const w0 = portrait ? 1350 : 1500;          // phones: start tighter so the car isn't tiny
     return [
-      { t: 0.00, w: w0,  x: 750, y: 455, e: smooth },
-      { t: 0.34, w: 520, x: 690, y: 485, e: smooth },
-      { t: 0.62, w: 380, x: 682, y: 468, e: smooth },
-      { t: 0.80, w: 330, x: 678, y: 464, e: t => t }
+      { t: 0.00, w: w0,  x: 750, y: portrait ? 455 : 385, e: smooth },
+      { t: 0.34, w: portrait ? 640 : 600, x: 690, y: 520, e: smooth },
+      { t: 0.62, w: portrait ? 470 : 440, x: 690, y: 548, e: smooth },
+      { t: 0.80, w: portrait ? 420 : 380, x: 690, y: 552, e: t => t }
     ];
   };
   let F = frames(); addEventListener('resize', () => { F = frames(); });
@@ -75,6 +78,13 @@
 
   function update(p) {
     svg.setAttribute('viewBox', camera(p));
+
+    // door swings open around its front hinge (right edge, x=866). Seen from the side a swinging
+    // door foreshortens toward the hinge (cos of the angle) and grows slightly as it nears the camera.
+    const d = smooth(seg(p, .34, .5));
+    const ang = d * Math.PI * .43, sx = Math.cos(ang), sy = 1 + .07 * d;
+    door.setAttribute('transform', `translate(866 552) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-866 -552)`);
+    cabin.setAttribute('opacity', smooth(seg(p, .34, .4)).toFixed(3));
 
     svg.style.opacity = shade.style.opacity = 1 - seg(p, .6, .76);
     cue.style.opacity = 1 - seg(p, 0, .05);
