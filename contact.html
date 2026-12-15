@@ -69,33 +69,61 @@
 
 <script>
 (() => {
-  const TO = 'AtlanticSimRacing@outlook.com';
-  const form = document.getElementById('contactForm'), btn = document.getElementById('sendBtn'), out = document.getElementById('fstatus');
+  const TO = 'AtlanticSimRacing@outlook.com', KEY = 'asr_pending_msg', STALE_MS = 10 * 60 * 1000;
+  const form = document.getElementById('contactForm'), out = document.getElementById('fstatus');
   document.getElementById('year').textContent = new Date().getFullYear();
   const say = (msg, kind) => { out.textContent = msg; out.className = 'fstatus ' + (kind || ''); };
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
+    clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  };
 
-  form.addEventListener('submit', async e => {
+  // one attempt to hand the message to the email service
+  async function post(m) {
+    const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: m.name, contact: m.contact, message: m.message,
+        _subject: 'Website message from ' + m.name, _template: 'table', _captcha: 'false'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !(data.success === true || data.success === 'true')) throw new Error(data.message || 'send failed');
+  }
+
+  // send in the background: try, retry once, and only then tell the visitor
+  async function deliver(m) {
+    for (let i = 0; i < 2; i++) {
+      try { await post(m); store.clear(); return true; }
+      catch (e) { if (i === 0) await new Promise(r => setTimeout(r, 3000)); }
+    }
+    return false;
+  }
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    if (!d.name.trim() || !d.contact.trim() || !d.message.trim()) { say('Please fill in your name, contact info and a message.', 'err'); return; }
+    const m = { name: d.name.trim(), contact: d.contact.trim(), message: d.message.trim(), t: Date.now() };
+    if (!m.name || !m.contact || !m.message) { say('Please fill in your name, contact info and a message.', 'err'); return; }
     if (d._honey) { say('Thanks! Your message is on its way.', 'ok'); form.reset(); return; }   // bot: pretend success
-    btn.disabled = true; say('Sending…');
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/' + TO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: d.name.trim(), contact: d.contact.trim(), message: d.message.trim(),
-          _subject: 'Website message from ' + d.name.trim(), _template: 'table', _captcha: 'false'
-        })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !(data.success === true || data.success === 'true')) throw new Error(data.message || 'send failed');
-      say('Thanks! Your message is on its way.', 'ok'); form.reset();
-    } catch (err) {
-      say('Sorry, that didn\u2019t send. Please try again, or email us at ' + TO + '.', 'err');
-    } finally { btn.disabled = false; }
+
+    // instant feedback, then deliver in the background
+    say('Thanks! Your message is on its way.', 'ok');
+    form.reset();
+    store.set(m);
+    deliver(m).then(ok => {
+      if (ok) return;
+      // could not send: put their text back so nothing is lost
+      form.name.value = m.name; form.contact.value = m.contact; form.message.value = m.message;
+      say('Sorry, that didn\u2019t send. Your message is still here, so please try again, or email us at ' + TO + '.', 'err');
+    });
   });
+
+  // if the page was closed before a message finished sending, quietly try again later
+  const left = store.get();
+  if (left && Date.now() - left.t > STALE_MS) deliver(left);
 })();
 </script>
 </body>
