@@ -50,11 +50,11 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{top:11vh}
+.cap-hero{top:auto;bottom:clamp(96px,12vh,130px)}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
-.cap-hero{--h1:clamp(1.9rem,7.2vw,6.4rem)}
+.cap-hero{--h1:clamp(1.55rem,4.6vw,4.4rem)}
 .cap h1{font-size:var(--h1);line-height:1;letter-spacing:-.02em;font-weight:900;font-style:normal;
   background:linear-gradient(180deg,#fff,#9fb3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(1rem,2vw,1.25rem)}
@@ -127,7 +127,6 @@ html.static{scroll-behavior:auto}
 /* EuroStyle for small UI labels */
 .eyebrow,.cue,.hud-foot,.nav-about{font-family:var(--font-ui);font-weight:400}
 
-@media (min-width:700px){.cap-hero .sub{margin-top:calc(var(--h1) * 2 + 18px)}}
 /* dashboard */
 .hud-logo{display:block;height:clamp(24px,4vh,34px);width:auto;margin:0 auto 12px}
 .tiles{grid-template-columns:repeat(3,1fr)}
@@ -136,3 +135,29 @@ html.static{scroll-behavior:auto}
 /* about + join */
 #about .eyebrow{font-size:clamp(16px,1.6vw,21px);margin-bottom:18px}
 .lead+.lead{margin-top:1.1em}
+#about .big{font-size:clamp(1.5rem,4.1vw,3rem)}
+
+/* contact page */
+.page-contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  background:radial-gradient(900px 520px at 50% 0%,rgba(56,206,252,.10),transparent 70%),var(--bg)}
+.contact{flex:1;padding:calc(56px + clamp(48px,9vw,110px)) 0 clamp(56px,9vw,110px)}
+.contact .wrap{width:min(680px,100% - 40px)}
+.contact .big{margin-bottom:clamp(24px,4vw,40px)}
+.cform{display:flex;flex-direction:column;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-family:var(--font-ui);font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.cform input[type=text],.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:16px;padding:14px 18px;transition:border-color .2s,background .2s,box-shadow .2s}
+.cform textarea{resize:vertical;min-height:180px;line-height:1.5}
+.cform input[type=text]:focus,.cform textarea:focus{outline:none;border-color:var(--cyan);background:rgba(56,206,252,.06);box-shadow:0 0 0 3px rgba(56,206,252,.15)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.cform .btn{align-self:flex-start;cursor:pointer;font:inherit;font-weight:600;padding:14px 36px}
+.cform .btn:disabled{opacity:.6;cursor:default;transform:none}
+.fstatus{min-height:1.5em;font-size:.98rem;color:var(--mute)}
+.fstatus.ok{color:var(--cyan)}
+.fstatus.err{color:#ff8a7d}
+.back{margin-top:36px;font-size:.95rem}
+.back a{color:var(--mute);transition:color .2s}
+.back a:hover{color:var(--cyan)}
+.cap-hero h1{filter:drop-shadow(0 2px 16px rgba(0,0,0,.65))}
+@media (min-width:700px){.cap-hero .sub{max-width:min(92vw,820px);margin-top:12px}}
