@@ -1,7 +1,15 @@
+/* Brand fonts (files in /fonts):
+   Eurostile Regular = body, Eurostile Black = headings, Eurostile Bold Italic = hero headline, EuroStyle Normal = small labels */
+@font-face{font-family:"Eurostile";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/Eurostile-Regular.woff2") format("woff2")}
+@font-face{font-family:"Eurostile";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/Eurostile-Black.woff2") format("woff2")}
+@font-face{font-family:"Eurostile";font-weight:700;font-style:italic;font-display:swap;src:url("fonts/Eurostile-BoldItalic.woff2") format("woff2")}
+/* the dot (U+00B7), em/en dashes are blank in EuroStyle, so those characters use the fallback font */
+@font-face{font-family:"EuroStyle";font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00B6,U+00B8-2012,U+2015-10FFFF;src:url("fonts/EuroStyle-Normal.woff2") format("woff2")}
 :root{
   --bg:#05070b; --fg:#f5f7fa; --mute:#8b97a7; --line:rgba(255,255,255,.09);
   --cyan:#2dd4ff; --red:#ff4d3d;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-ui:"EuroStyle","Eurostile",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font:"Eurostile",-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg)}
@@ -14,11 +22,16 @@ a{color:inherit;text-decoration:none}
   background:rgba(5,7,11,.55);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:15px}
 .brand-logo{display:block;height:30px;width:auto}
-.brand-name{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;padding-left:12px;border-left:1px solid var(--line)}
-@media (max-width:560px){.brand-name{display:none}}
+.socials{display:flex;align-items:center;gap:8px;margin-right:6px}
+.soc{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--fg);transition:color .2s,border-color .2s,background .2s,transform .2s}
+.soc svg{width:18px;height:18px}
+.soc:hover,.soc:focus-visible{color:var(--cyan);border-color:var(--cyan);background:rgba(45,212,255,.1);transform:translateY(-1px)}
+@media (max-width:560px){.nav nav{gap:10px}.nav-about{display:none}.socials{gap:6px;margin-right:0}.soc{width:30px;height:30px}.soc svg{width:16px;height:16px}.pill{padding:6px 12px;font-size:13px}.brand-logo{height:24px}.nav{padding:0 12px}}
+@media (max-width:400px){.brand-logo{height:21px}.socials{gap:5px}.soc{width:28px;height:28px}.nav nav{gap:7px}.pill{padding:6px 10px;font-size:12.5px}}
+@media (max-width:340px){.brand-logo{height:17px}.socials{gap:3px}.soc{width:24px;height:24px}.soc svg{width:14px;height:14px}.nav nav{gap:5px}.pill{padding:5px 8px;font-size:12px}.nav{padding:0 8px}}
 .nav nav{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--mute)}
 .nav nav a:hover{color:var(--fg)}
-.pill{color:#001018!important;background:var(--cyan);padding:7px 16px;border-radius:999px;font-weight:600}
+.pill{white-space:nowrap;color:#001018!important;background:var(--cyan);padding:7px 16px;border-radius:999px;font-weight:600}
 .progress{position:fixed;top:56px;left:0;right:0;height:2px;z-index:49}
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#1b6dff,var(--cyan))}
 
@@ -41,10 +54,10 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
-.cap h1{font-size:clamp(2.6rem,8.5vw,7rem);line-height:.95;letter-spacing:-.045em;font-weight:700;
+.cap h1{font-size:clamp(1.9rem,7.2vw,6.4rem);line-height:1;letter-spacing:-.02em;font-weight:700;font-style:italic;padding-right:.12em;
   background:linear-gradient(180deg,#fff,#9fb3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cap .sub{margin:18px auto 0;max-width:34ch;color:var(--mute);font-size:clamp(1rem,2vw,1.25rem)}
-.cap h2{font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:-.03em;font-weight:650;line-height:1.1}
+.cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(1rem,2vw,1.25rem)}
+.cap h2{font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:-.02em;font-weight:650;line-height:1.1}
 
 .cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;
   font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);transition:opacity .2s}
@@ -64,7 +77,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .led.on.b{background:#4d8bff;box-shadow:0 0 12px #4d8bff}
 .hud-head{text-align:center;margin:clamp(14px,3vh,30px) 0 clamp(14px,3vh,28px)}
 .hud-head .eyebrow{margin-bottom:8px}
-.hud-head h2{font-size:clamp(1.7rem,5vw,3.4rem);letter-spacing:-.04em;font-weight:700}
+.hud-head h2{font-size:clamp(1.5rem,4.2vw,3rem);letter-spacing:-.02em;font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:clamp(14px,2vw,22px);border-radius:22px;
   background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
@@ -84,7 +97,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .block{padding:clamp(80px,14vw,160px) 0;position:relative}
 .wrap{width:min(1080px,100% - 40px);margin:0 auto}
 .center{text-align:center}
-.big{font-size:clamp(2rem,6vw,4.4rem);letter-spacing:-.04em;line-height:1.02;font-weight:700;margin-bottom:22px;
+.big{font-size:clamp(1.8rem,5.2vw,3.8rem);letter-spacing:-.02em;line-height:1.02;font-weight:700;margin-bottom:22px;
   background:linear-gradient(180deg,#fff,#9fb3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(1.05rem,2vw,1.35rem);color:var(--mute);max-width:46ch}
 .center .lead{margin:0 auto}
@@ -109,3 +122,6 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .static .hud{opacity:1!important;transform:none!important}
 .static .reveal{opacity:1;transform:none;transition:none}
 html.static{scroll-behavior:auto}
+
+/* EuroStyle for small UI labels */
+.eyebrow,.cue,.hud-foot,.nav-about{font-family:var(--font-ui);font-weight:400}
