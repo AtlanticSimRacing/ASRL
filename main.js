@@ -56,9 +56,9 @@
     const w0 = 1500;
     return [
       { t: 0.00, w: w0,  x: 750, y: 455, e: smooth },
-      { t: 0.30, w: 520, x: 690, y: 485, e: smooth },
-      { t: 0.50, w: 300, x: 685, y: 468, e: cubicIn },
-      { t: 0.78, w: 16,  x: 662, y: 474, e: t => t }
+      { t: 0.34, w: 520, x: 690, y: 485, e: smooth },
+      { t: 0.62, w: 380, x: 682, y: 468, e: smooth },
+      { t: 0.80, w: 330, x: 678, y: 464, e: t => t }
     ];
   };
   let F = frames(); addEventListener('resize', () => { F = frames(); });
@@ -76,7 +76,7 @@
   function update(p) {
     svg.setAttribute('viewBox', camera(p));
 
-    svg.style.opacity = shade.style.opacity = 1 - seg(p, .66, .78);
+    svg.style.opacity = shade.style.opacity = 1 - seg(p, .6, .76);
     cue.style.opacity = 1 - seg(p, 0, .05);
     bar.style.width = (p * 100).toFixed(2) + '%';
 
