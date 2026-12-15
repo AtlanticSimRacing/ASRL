@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlantic Sim Racing | Atlantic Canada's iRacing community</title>
+<meta name="description" content="Atlantic Sim Racing is an online community of sim racers from Atlantic Canada, and anyone with a connection to it. We race on iRacing.">
+<meta name="theme-color" content="#05070b">
+<meta property="og:title" content="Atlantic Sim Racing">
+<meta property="og:description" content="Atlantic Canada's iRacing community. Watch, join the Discord, and race with us.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Atlantic Sim Racing home">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-text">Atlantic Sim Racing</span>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a class="pill" href="#join">Join us</a>
+  </nav>
+</header>
+
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<main id="top">
+
+  <!-- ============ SCROLL STAGE: car → door → dashboard HUD ============ -->
+  <section id="stage" class="stage" aria-label="Atlantic Sim Racing intro">
+    <div class="sticky">
+      <div class="bg" aria-hidden="true"></div>
+
+      <svg id="scene" class="scene" viewBox="0 0 1500 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8fbff"/><stop offset=".55" stop-color="#dde5ee"/><stop offset="1" stop-color="#9eabba"/>
+          </linearGradient>
+          <linearGradient id="stripeG" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff4d3d"/><stop offset=".45" stop-color="#1b6dff"/><stop offset="1" stop-color="#2dd4ff"/>
+          </linearGradient>
+          <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#16324a"/><stop offset="1" stop-color="#08111b"/>
+          </linearGradient>
+          <radialGradient id="rimG">
+            <stop offset="0" stop-color="#c9d2dc"/><stop offset="1" stop-color="#46505e"/>
+          </radialGradient>
+          <radialGradient id="glowG">
+            <stop offset="0" stop-color="#2dd4ff" stop-opacity=".95"/><stop offset=".5" stop-color="#2dd4ff" stop-opacity=".25"/><stop offset="1" stop-color="#2dd4ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0d1a26"/><stop offset="1" stop-color="#05070b" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="doorClip">
+            <path d="M470 292 L470 222 C490 170 525 140 570 132 L690 130 C735 134 765 165 792 200 L800 292 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- floor + speed lines -->
+        <rect x="-3000" y="374" width="7500" height="1200" fill="url(#floorG)"/>
+        <line x1="-3000" y1="374" x2="4500" y2="374" stroke="#2dd4ff" stroke-opacity=".35" stroke-width="1.5"/>
+        <g stroke="#2dd4ff" stroke-linecap="round" fill="none">
+          <line id="sl1" x1="-3000" y1="392" x2="4500" y2="392" stroke-width="2"   stroke-opacity=".25" stroke-dasharray="90 260"/>
+          <line id="sl2" x1="-3000" y1="410" x2="4500" y2="410" stroke-width="3"   stroke-opacity=".18" stroke-dasharray="140 420"/>
+          <line id="sl3" x1="-3000" y1="436" x2="4500" y2="436" stroke-width="4.5" stroke-opacity=".12" stroke-dasharray="220 640"/>
+        </g>
+        <ellipse cx="620" cy="378" rx="560" ry="14" fill="#000" opacity=".65"/>
+
+        <g id="car">
+          <!-- rear wing -->
+          <path d="M165 216 L160 166 M232 210 L228 166" stroke="#141922" stroke-width="8" stroke-linecap="round"/>
+          <rect x="96" y="148" width="178" height="16" rx="6" fill="#141922"/>
+          <path d="M94 138 L116 138 L120 176 L98 176Z" fill="#1c232d"/>
+          <path d="M254 138 L276 138 L272 176 L250 176Z" fill="#1c232d"/>
+
+          <!-- body -->
+          <path d="M130 292 L130 238 C130 222 150 214 175 212 L330 204 C380 160 440 128 520 124 L690 122 C740 122 775 150 800 190 L900 222 C990 232 1060 245 1100 268 C1112 276 1114 288 1108 296 L130 292 Z" fill="url(#bodyG)"/>
+          <path d="M130 258 C500 262 800 270 1104 284 L1108 296 L130 288 Z" fill="url(#stripeG)"/>
+          <rect x="1040" y="293" width="82" height="6" rx="3" fill="#141922"/>
+          <rect x="118" y="286" width="90" height="8" rx="3" fill="#141922"/>
+
+          <!-- glass: rear quarter + windscreen -->
+          <path d="M372 200 C405 165 445 143 485 134 L476 210 Z" fill="url(#glassG)"/>
+          <path d="M735 130 C775 150 800 182 812 200 L880 220 C850 190 800 150 735 130 Z" fill="url(#glassG)"/>
+
+          <!-- interior (revealed when door opens) -->
+          <g clip-path="url(#doorClip)">
+            <rect x="460" y="120" width="350" height="180" fill="#04060a"/>
+            <path d="M500 292 L535 205 C540 190 572 186 586 198 L612 292Z" fill="#10151c"/>
+            <circle cx="566" cy="188" r="21" fill="#0e1319"/>
+            <path d="M486 150 L610 290 M640 126 L700 292 M520 160 L790 150" stroke="#1a2029" stroke-width="6" fill="none"/>
+            <g transform="rotate(-24 726 214)"><ellipse cx="726" cy="214" rx="9" ry="26" fill="none" stroke="#2b3440" stroke-width="6"/></g>
+            <path d="M735 218 L772 236" stroke="#1d242d" stroke-width="7"/>
+            <path d="M768 292 L772 212 L806 206 L806 292Z" fill="#0b1118"/>
+            <rect x="748" y="200" width="24" height="14" rx="2.5" fill="#082a38" stroke="#2dd4ff" stroke-width="1.5"/>
+            <circle id="glow" cx="760" cy="207" r="130" fill="url(#glowG)" opacity=".2"/>
+          </g>
+
+          <!-- door (swings on the front hinge, x = 797) -->
+          <g id="door">
+            <path d="M470 292 L470 222 C490 170 525 140 570 132 L690 130 C735 134 765 165 792 200 L800 292 Z" fill="url(#bodyG)" stroke="#8c99a8" stroke-width="1.5"/>
+            <path d="M492 218 C510 180 540 152 575 143 L688 141 C724 146 750 172 772 208 Z" fill="url(#glassG)"/>
+            <path d="M520 214 L560 150 L585 148 L552 214Z" fill="#fff" opacity=".08"/>
+            <path d="M470 263 L800 271 L800 285 L470 283Z" fill="url(#stripeG)"/>
+            <rect x="738" y="234" width="34" height="5" rx="2.5" fill="#141922"/>
+            <circle cx="580" cy="250" r="20" fill="#0a0e14"/>
+            <text x="580" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">ASR</text>
+          </g>
+
+          <!-- mirror + lights -->
+          <path d="M786 202 l24 -3 l7 11 l-28 3z" fill="#141922"/>
+          <path d="M1050 258 C1075 256 1098 262 1108 272 L1060 270 Z" fill="#bdf3ff"/>
+          <rect x="128" y="246" width="6" height="22" rx="2" fill="#ff4d3d"/>
+
+          <!-- wheels -->
+          <g>
+            <circle cx="300" cy="308" r="80" fill="#04060a"/>
+            <circle cx="300" cy="308" r="66" fill="#0d1015" stroke="#1c222b" stroke-width="3"/>
+            <circle cx="300" cy="308" r="44" fill="url(#rimG)"/>
+            <g id="spokesR"></g>
+            <circle cx="300" cy="308" r="8" fill="#e6ebf1"/>
+          </g>
+          <g>
+            <circle cx="930" cy="308" r="80" fill="#04060a"/>
+            <circle cx="930" cy="308" r="66" fill="#0d1015" stroke="#1c222b" stroke-width="3"/>
+            <circle cx="930" cy="308" r="44" fill="url(#rimG)"/>
+            <g id="spokesF"></g>
+            <circle cx="930" cy="308" r="8" fill="#e6ebf1"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- captions -->
+      <div class="cap cap-hero" data-a="-0.05" data-b="0.14">
+        <p class="eyebrow">iRacing · Atlantic Canada</p>
+        <h1>Atlantic<br>Sim Racing</h1>
+        <p class="sub">An online community of sim racers from the Maritimes and beyond.</p>
+      </div>
+      <div class="cap cap-low" data-a="0.15" data-b="0.31">
+        <h2>Racers from the Atlantic,<br>and everyone connected to it.</h2>
+      </div>
+      <div class="cap cap-low" data-a="0.34" data-b="0.5">
+        <h2>Your seat is waiting.</h2>
+      </div>
+      <div class="cap cap-low" data-a="0.52" data-b="0.68">
+        <h2>Door's open. Climb in.</h2>
+      </div>
+
+      <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+
+      <!-- HUD -->
+      <div class="hud" id="hud">
+        <div class="dash">
+          <div class="leds" id="leds" aria-hidden="true"></div>
+          <div class="hud-head" id="hudHead">
+            <p class="eyebrow">Atlantic Sim Racing</p>
+            <h2>Welcome to the grid.</h2>
+          </div>
+          <div class="tiles">
+            <a class="tile" style="--c:#ff4d3d" data-link="youtube" href="#join">
+              <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></span>
+              <strong>Watch</strong><span>Catch the races on YouTube</span>
+            </a>
+            <a class="tile" style="--c:#7c8cff" data-link="discord" href="#join">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17.5h-8l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11.5" r="1.2" fill="currentColor"/></svg></span>
+              <strong>Join the Discord</strong><span>Chat, find a lobby, meet the crew</span>
+            </a>
+            <a class="tile" style="--c:#2dd4ff" data-link="iracing" href="#join">
+              <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h14l-2.5 4L19 13H5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+              <strong>Race with us</strong><span>Join the league on iRacing</span>
+            </a>
+            <a class="tile" style="--c:#3dff8a" href="#about">
+              <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <strong>About us</strong><span>Who we are and how it works</span>
+            </a>
+          </div>
+          <div class="hud-foot" aria-hidden="true">
+            <span>● Atlantic Canada</span>
+            <span>ATLANTIC TIME <b id="clock">--:--:--</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="block">
+    <div class="wrap">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="big reveal">Racing, from the Atlantic out.</h2>
+      <p class="lead reveal">Atlantic Sim Racing is an online community of sim racers who live in Atlantic Canada or have some connection to it. We race on iRacing, and before the league took over we spent plenty of time in Assetto Corsa too.</p>
+      <div class="cards">
+        <article class="card reveal"><h3>iRacing league</h3><p>Organized racing on iRacing is the heart of what we do.</p></article>
+        <article class="card reveal"><h3>Atlantic roots</h3><p>Newfoundland, Nova Scotia, New Brunswick, PEI, and anyone with a connection to home.</p></article>
+        <article class="card reveal"><h3>Community first</h3><p>The Discord is where lobbies, setups, banter and race-night plans all happen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOIN ============ -->
+  <section id="join" class="block join">
+    <div class="wrap center">
+      <h2 class="big reveal">Get on the grid.</h2>
+      <p class="lead reveal">Hop in the Discord, watch a race, or come race with us.</p>
+      <div class="cta reveal">
+        <a class="btn primary" data-link="discord" href="#join">Join the Discord</a>
+        <a class="btn" data-link="youtube" href="#join">Watch on YouTube</a>
+        <a class="btn" data-link="iracing" href="#join">iRacing league</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© <span id="year">2026</span> Atlantic Sim Racing. Not affiliated with iRacing.com Motorsport Simulations, LLC.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
