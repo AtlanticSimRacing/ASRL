@@ -29,7 +29,7 @@
   tick(); setInterval(tick, 1000);
 
   // ---- elements ----
-  const stage = $('#stage'), svg = $('#scene'), door = $('#door'), glow = $('#glow');
+  const stage = $('#stage'), svg = $('#scene'), shade = $('#shade');
   const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), bar = $('#bar'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
@@ -42,19 +42,6 @@
     ledBox.appendChild(d); leds.push(d);
   }
 
-  // wheel spokes
-  function spokes(id, cx, cy) {
-    const g = $(id);
-    for (let i = 0; i < 6; i++) {
-      const a = i * Math.PI / 3, l = document.createElementNS(NS, 'line');
-      l.setAttribute('x1', cx); l.setAttribute('y1', cy);
-      l.setAttribute('x2', cx + Math.cos(a) * 40); l.setAttribute('y2', cy + Math.sin(a) * 40);
-      l.setAttribute('stroke', '#0b0e13'); l.setAttribute('stroke-width', 7); l.setAttribute('stroke-linecap', 'round');
-      g.appendChild(l);
-    }
-  }
-  spokes('#spokesR', 300, 308); spokes('#spokesF', 930, 308);
-
   // ---- reduced motion: static HUD, no scroll story ----
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
@@ -66,12 +53,12 @@
   // ---- camera keyframes: width of view (w), centre (x,y) ----
   const frames = () => {
     const aspect = innerWidth / innerHeight;
-    const w0 = aspect > 1.2 ? 1500 : 1350;
+    const w0 = 1500;
     return [
-      { t: 0.00, w: w0,  x: 620, y: 215, e: smooth },
-      { t: 0.32, w: 330, x: 635, y: 240, e: smooth },
-      { t: 0.52, w: 300, x: 640, y: 232, e: cubicIn },
-      { t: 0.78, w: 18,  x: 760, y: 207, e: t => t }
+      { t: 0.00, w: w0,  x: 750, y: 455, e: smooth },
+      { t: 0.30, w: 520, x: 690, y: 485, e: smooth },
+      { t: 0.50, w: 300, x: 685, y: 468, e: cubicIn },
+      { t: 0.78, w: 16,  x: 662, y: 474, e: t => t }
     ];
   };
   let F = frames(); addEventListener('resize', () => { F = frames(); });
@@ -89,18 +76,7 @@
   function update(p) {
     svg.setAttribute('viewBox', camera(p));
 
-    // door swings open on its front hinge
-    const o = smooth(seg(p, .34, .5));
-    door.setAttribute('transform', `translate(797 0) scale(${(1 - .82 * o).toFixed(4)} ${(1 + .05 * Math.sin(Math.PI * o)).toFixed(4)}) translate(-797 0)`);
-    glow.setAttribute('opacity', (.2 + .8 * seg(p, .5, .75)).toFixed(3));
-
-    // wheels + speed lines
-    const rot = p * 1440;
-    $('#spokesR').setAttribute('transform', `rotate(${rot} 300 308)`);
-    $('#spokesF').setAttribute('transform', `rotate(${rot} 930 308)`);
-    ['#sl1', '#sl2', '#sl3'].forEach((s, i) => $(s).setAttribute('stroke-dashoffset', (p * (1800 + i * 900)).toFixed(1)));
-
-    svg.style.opacity = 1 - seg(p, .66, .78);
+    svg.style.opacity = shade.style.opacity = 1 - seg(p, .66, .78);
     cue.style.opacity = 1 - seg(p, 0, .05);
     bar.style.width = (p * 100).toFixed(2) + '%';
 

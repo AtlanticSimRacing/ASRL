@@ -15,8 +15,7 @@
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="Atlantic Sim Racing home">
-    <span class="mark" aria-hidden="true"></span>
-    <span class="brand-text">Atlantic Sim Racing</span>
+    <img class="brand-logo" src="assets/asrl-wordmark-white.png" alt="Atlantic Sim Racing" width="700" height="144">
   </a>
   <nav>
     <a href="#about">About</a>
@@ -34,103 +33,9 @@
       <div class="bg" aria-hidden="true"></div>
 
       <svg id="scene" class="scene" viewBox="0 0 1500 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f8fbff"/><stop offset=".55" stop-color="#dde5ee"/><stop offset="1" stop-color="#9eabba"/>
-          </linearGradient>
-          <linearGradient id="stripeG" x1="0" x2="1">
-            <stop offset="0" stop-color="#ff4d3d"/><stop offset=".45" stop-color="#1b6dff"/><stop offset="1" stop-color="#2dd4ff"/>
-          </linearGradient>
-          <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#16324a"/><stop offset="1" stop-color="#08111b"/>
-          </linearGradient>
-          <radialGradient id="rimG">
-            <stop offset="0" stop-color="#c9d2dc"/><stop offset="1" stop-color="#46505e"/>
-          </radialGradient>
-          <radialGradient id="glowG">
-            <stop offset="0" stop-color="#2dd4ff" stop-opacity=".95"/><stop offset=".5" stop-color="#2dd4ff" stop-opacity=".25"/><stop offset="1" stop-color="#2dd4ff" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0d1a26"/><stop offset="1" stop-color="#05070b" stop-opacity="0"/>
-          </linearGradient>
-          <clipPath id="doorClip">
-            <path d="M470 292 L470 222 C490 170 525 140 570 132 L690 130 C735 134 765 165 792 200 L800 292 Z"/>
-          </clipPath>
-        </defs>
-
-        <!-- floor + speed lines -->
-        <rect x="-3000" y="374" width="7500" height="1200" fill="url(#floorG)"/>
-        <line x1="-3000" y1="374" x2="4500" y2="374" stroke="#2dd4ff" stroke-opacity=".35" stroke-width="1.5"/>
-        <g stroke="#2dd4ff" stroke-linecap="round" fill="none">
-          <line id="sl1" x1="-3000" y1="392" x2="4500" y2="392" stroke-width="2"   stroke-opacity=".25" stroke-dasharray="90 260"/>
-          <line id="sl2" x1="-3000" y1="410" x2="4500" y2="410" stroke-width="3"   stroke-opacity=".18" stroke-dasharray="140 420"/>
-          <line id="sl3" x1="-3000" y1="436" x2="4500" y2="436" stroke-width="4.5" stroke-opacity=".12" stroke-dasharray="220 640"/>
-        </g>
-        <ellipse cx="620" cy="378" rx="560" ry="14" fill="#000" opacity=".65"/>
-
-        <g id="car">
-          <!-- rear wing -->
-          <path d="M165 216 L160 166 M232 210 L228 166" stroke="#141922" stroke-width="8" stroke-linecap="round"/>
-          <rect x="96" y="148" width="178" height="16" rx="6" fill="#141922"/>
-          <path d="M94 138 L116 138 L120 176 L98 176Z" fill="#1c232d"/>
-          <path d="M254 138 L276 138 L272 176 L250 176Z" fill="#1c232d"/>
-
-          <!-- body -->
-          <path d="M130 292 L130 238 C130 222 150 214 175 212 L330 204 C380 160 440 128 520 124 L690 122 C740 122 775 150 800 190 L900 222 C990 232 1060 245 1100 268 C1112 276 1114 288 1108 296 L130 292 Z" fill="url(#bodyG)"/>
-          <path d="M130 258 C500 262 800 270 1104 284 L1108 296 L130 288 Z" fill="url(#stripeG)"/>
-          <rect x="1040" y="293" width="82" height="6" rx="3" fill="#141922"/>
-          <rect x="118" y="286" width="90" height="8" rx="3" fill="#141922"/>
-
-          <!-- glass: rear quarter + windscreen -->
-          <path d="M372 200 C405 165 445 143 485 134 L476 210 Z" fill="url(#glassG)"/>
-          <path d="M735 130 C775 150 800 182 812 200 L880 220 C850 190 800 150 735 130 Z" fill="url(#glassG)"/>
-
-          <!-- interior (revealed when door opens) -->
-          <g clip-path="url(#doorClip)">
-            <rect x="460" y="120" width="350" height="180" fill="#04060a"/>
-            <path d="M500 292 L535 205 C540 190 572 186 586 198 L612 292Z" fill="#10151c"/>
-            <circle cx="566" cy="188" r="21" fill="#0e1319"/>
-            <path d="M486 150 L610 290 M640 126 L700 292 M520 160 L790 150" stroke="#1a2029" stroke-width="6" fill="none"/>
-            <g transform="rotate(-24 726 214)"><ellipse cx="726" cy="214" rx="9" ry="26" fill="none" stroke="#2b3440" stroke-width="6"/></g>
-            <path d="M735 218 L772 236" stroke="#1d242d" stroke-width="7"/>
-            <path d="M768 292 L772 212 L806 206 L806 292Z" fill="#0b1118"/>
-            <rect x="748" y="200" width="24" height="14" rx="2.5" fill="#082a38" stroke="#2dd4ff" stroke-width="1.5"/>
-            <circle id="glow" cx="760" cy="207" r="130" fill="url(#glowG)" opacity=".2"/>
-          </g>
-
-          <!-- door (swings on the front hinge, x = 797) -->
-          <g id="door">
-            <path d="M470 292 L470 222 C490 170 525 140 570 132 L690 130 C735 134 765 165 792 200 L800 292 Z" fill="url(#bodyG)" stroke="#8c99a8" stroke-width="1.5"/>
-            <path d="M492 218 C510 180 540 152 575 143 L688 141 C724 146 750 172 772 208 Z" fill="url(#glassG)"/>
-            <path d="M520 214 L560 150 L585 148 L552 214Z" fill="#fff" opacity=".08"/>
-            <path d="M470 263 L800 271 L800 285 L470 283Z" fill="url(#stripeG)"/>
-            <rect x="738" y="234" width="34" height="5" rx="2.5" fill="#141922"/>
-            <circle cx="580" cy="250" r="20" fill="#0a0e14"/>
-            <text x="580" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" letter-spacing="1">ASR</text>
-          </g>
-
-          <!-- mirror + lights -->
-          <path d="M786 202 l24 -3 l7 11 l-28 3z" fill="#141922"/>
-          <path d="M1050 258 C1075 256 1098 262 1108 272 L1060 270 Z" fill="#bdf3ff"/>
-          <rect x="128" y="246" width="6" height="22" rx="2" fill="#ff4d3d"/>
-
-          <!-- wheels -->
-          <g>
-            <circle cx="300" cy="308" r="80" fill="#04060a"/>
-            <circle cx="300" cy="308" r="66" fill="#0d1015" stroke="#1c222b" stroke-width="3"/>
-            <circle cx="300" cy="308" r="44" fill="url(#rimG)"/>
-            <g id="spokesR"></g>
-            <circle cx="300" cy="308" r="8" fill="#e6ebf1"/>
-          </g>
-          <g>
-            <circle cx="930" cy="308" r="80" fill="#04060a"/>
-            <circle cx="930" cy="308" r="66" fill="#0d1015" stroke="#1c222b" stroke-width="3"/>
-            <circle cx="930" cy="308" r="44" fill="url(#rimG)"/>
-            <g id="spokesF"></g>
-            <circle cx="930" cy="308" r="8" fill="#e6ebf1"/>
-          </g>
-        </g>
+        <image id="carPhoto" href="assets/car.jpg" x="0" y="0" width="1500" height="911" preserveAspectRatio="xMidYMid slice"/>
       </svg>
+      <div class="shade" id="shade" aria-hidden="true"></div>
 
       <!-- captions -->
       <div class="cap cap-hero" data-a="-0.05" data-b="0.14">
