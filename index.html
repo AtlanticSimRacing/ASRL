@@ -33,40 +33,7 @@
     <div class="sticky">
       <div class="bg" aria-hidden="true"></div>
 
-      <svg id="scene" class="scene" viewBox="0 0 1500 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <!-- door outline on car.jpg, in the 1500 x 911 photo space -->
-          <clipPath id="doorClip"><polygon points="556,432 738,432 818,483 865,535 868,672 700,670 559,654"/></clipPath>
-          <!-- softens the top/bottom edge of the photo so it never shows a hard line on tall (phone) screens -->
-          <linearGradient id="edgeFade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/>
-            <stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
-          </linearGradient>
-          <mask id="photoMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1500" height="911"><rect width="1500" height="911" fill="url(#edgeFade)"/></mask>
-          <linearGradient id="cabinGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05080d"/><stop offset="1" stop-color="#0b1520"/></linearGradient>
-          <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4ff" stop-opacity=".95"/><stop offset="1" stop-color="#1b6dff" stop-opacity=".75"/></linearGradient>
-          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
-        </defs>
-
-        <g mask="url(#photoMask)">
-          <image id="carPhoto" href="car.jpg" x="0" y="0" width="1500" height="911" preserveAspectRatio="xMidYMid slice"/>
-        </g>
-
-        <!-- cabin that is revealed when the door swings open -->
-        <g id="cabin" clip-path="url(#doorClip)" opacity="0">
-          <rect x="540" y="420" width="340" height="270" fill="url(#cabinGrad)"/>
-          <path d="M575 440 L760 440 L840 500" stroke="#1a2735" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <rect x="590" y="480" width="170" height="104" rx="10" fill="#2dd4ff" opacity=".55" filter="url(#glow)"/>
-          <rect x="590" y="480" width="170" height="104" rx="10" fill="url(#screen)"/>
-          <rect x="602" y="492" width="68" height="36" rx="5" fill="#05080d" opacity=".45"/>
-          <rect x="680" y="492" width="68" height="36" rx="5" fill="#05080d" opacity=".45"/>
-          <rect x="602" y="536" width="68" height="36" rx="5" fill="#05080d" opacity=".45"/>
-          <rect x="680" y="536" width="68" height="36" rx="5" fill="#05080d" opacity=".45"/>
-        </g>
-
-        <!-- the door: a copy of the photo clipped to the door, swung open around its front hinge by main.js -->
-        <g id="door"><g clip-path="url(#doorClip)"><image href="car.jpg" x="0" y="0" width="1500" height="911" preserveAspectRatio="xMidYMid slice"/></g></g>
-      </svg>
+      <video id="scene" class="scene" src="intro.mp4" poster="poster.jpg" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="shade" id="shade" aria-hidden="true"></div>
 
       <!-- captions -->

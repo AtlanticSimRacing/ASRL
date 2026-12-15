@@ -29,8 +29,7 @@
   tick(); setInterval(tick, 1000);
 
   // ---- elements ----
-  const stage = $('#stage'), svg = $('#scene'), shade = $('#shade');
-  const door = $('#door'), cabin = $('#cabin');
+  const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
   const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), bar = $('#bar'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
@@ -51,42 +50,32 @@
     return;
   }
 
-  // ---- camera keyframes: width of view (w), centre (x,y) in the 1500 x 911 photo ----
-  // The door sits around x 556-868, y 432-672. Keep the final zoom modest: the photo is a
-  // raster, so zooming past ~2x makes it blurry. The cabin/display is vector and stays sharp.
-  const frames = () => {
-    const portrait = innerWidth / innerHeight < 0.9;
-    const w0 = portrait ? 1350 : 1500;          // phones: start tighter so the car isn't tiny
-    return [
-      { t: 0.00, w: w0,  x: 750, y: portrait ? 455 : 385, e: smooth },
-      { t: 0.34, w: portrait ? 640 : 600, x: 690, y: 520, e: smooth },
-      { t: 0.62, w: portrait ? 470 : 440, x: 690, y: 548, e: smooth },
-      { t: 0.80, w: portrait ? 420 : 380, x: 690, y: 552, e: t => t }
-    ];
-  };
-  let F = frames(); addEventListener('resize', () => { F = frames(); });
-
-  function camera(p) {
+  // ---- video scrub: scroll progress -> frame of intro.mp4 (24 fps, 93 frames) ----
+  // [scroll progress, frame]: car in the pits -> door opens (.34-.5, matches the captions) -> into the cockpit
+  const FPS = 24;
+  const MAP = [[0, 0], [.34, 38], [.5, 62], [.76, 92]];
+  const frameAt = p => {
     let i = 0;
-    while (i < F.length - 2 && p > F[i + 1].t) i++;
-    const a = F[i], b = F[i + 1];
-    const t = a.e(seg(p, a.t, b.t));
-    const w = lerpLog(a.w, b.w, t), x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t);
-    const h = w * innerHeight / innerWidth;
-    return `${(x - w / 2).toFixed(3)} ${(y - h / 2).toFixed(3)} ${w.toFixed(3)} ${h.toFixed(3)}`;
-  }
+    while (i < MAP.length - 2 && p > MAP[i + 1][0]) i++;
+    const [p0, f0] = MAP[i], [p1, f1] = MAP[i + 1];
+    return lerp(f0, f1, clamp((p - p0) / (p1 - p0)));
+  };
+  let lastT = -1;
+  const seek = p => {
+    const t = frameAt(p) / FPS;
+    if (Math.abs(t - lastT) < 0.5 / FPS) return;
+    lastT = t;
+    if (vid.readyState >= 1) vid.currentTime = t;
+  };
+  // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
+  const prime = () => { const pr = vid.play(); if (pr && pr.then) pr.then(() => vid.pause()).catch(() => {}); vid.pause(); };
+  vid.addEventListener('loadeddata', () => { prime(); lastT = -1; seek(cur < 0 ? 0 : cur); }, { once: true });
+  addEventListener('touchstart', prime, { once: true, passive: true });
 
   function update(p) {
-    svg.setAttribute('viewBox', camera(p));
+    seek(p);
 
-    // door swings open around its front hinge (right edge, x=866). Seen from the side a swinging
-    // door foreshortens toward the hinge (cos of the angle) and grows slightly as it nears the camera.
-    const d = smooth(seg(p, .34, .5));
-    const ang = d * Math.PI * .43, sx = Math.cos(ang), sy = 1 + .07 * d;
-    door.setAttribute('transform', `translate(866 552) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-866 -552)`);
-    cabin.setAttribute('opacity', smooth(seg(p, .34, .4)).toFixed(3));
-
-    svg.style.opacity = shade.style.opacity = 1 - seg(p, .6, .76);
+    vid.style.opacity = shade.style.opacity = 1 - seg(p, .6, .76);
     cue.style.opacity = 1 - seg(p, 0, .05);
     bar.style.width = (p * 100).toFixed(2) + '%';
 
