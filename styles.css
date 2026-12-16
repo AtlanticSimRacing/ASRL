@@ -129,7 +129,8 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 html.static{scroll-behavior:auto}
 
 /* EuroStyle for small UI labels */
-.eyebrow,.cue,.hud-foot,.nav-about{font-family:var(--font-ui);font-weight:400}
+.eyebrow,.hud-foot,.nav-about{font-family:var(--font-ui);font-weight:400}
+.cue{font-family:"Eurostile",sans-serif;font-weight:700;font-style:italic}
 
 /* dashboard */
 .hud-logo{display:block;height:clamp(24px,4vh,34px);width:auto;margin:0 auto 12px}

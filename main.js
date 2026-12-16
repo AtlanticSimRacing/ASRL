@@ -45,13 +45,13 @@
   }
 
   // ---- story: scroll scrubs the car in; at the door, the rest plays on its own; scroll up to rewind ----
-  const FPS = 24, F_DOOR = 38, F_END = 92;
+  const FPS = 24, F_DOOR = 34, F_END = 92;   // frame 34 = the door has just unlatched
   const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;   // "story position" used by the HUD / caption timings
   const TAIL_MS = 900;                                 // HUD + LEDs settle after the video ends
   const REV_SPEED = 1.7;                               // rewind plays a bit faster than real time
   const pvOfFrame = f =>
     f <= F_DOOR ? PV_DOOR * f / F_DOOR :
-    f <= 62 ? PV_DOOR + (f - F_DOOR) / 24 * .16 :
+    f <= 62 ? PV_DOOR + (f - F_DOOR) / (62 - F_DOOR) * .16 :
     .5 + (Math.min(f, F_END) - 62) / 30 * .26;
 
   let holdY = 0;
@@ -109,6 +109,7 @@
   }
   function loop() {
     raf = 0;
+    if (state !== 'scrub') return;
     cur += (target - cur) * .16;
     if (Math.abs(target - cur) < .0005) cur = target;
     drawScrub();
@@ -124,10 +125,10 @@
     if (busy()) return;
     state = 'forward'; lock(true);
     const g = geom(); holdY = g.lockY; jump(g.lockY);
-    const f0 = clamp(F_DOOR * cur, 0, F_DOOR);
+    // carry on from the frame already on screen: no seek, so there is no hitch at hand-over
+    const f0 = vid.readyState >= 2 ? clamp(vid.currentTime * FPS, 0, F_DOOR + 3) : F_DOOR * cur;
     const t0 = performance.now();
     let manual = false, tailAt = 0, startT = f0 / FPS;
-    setFrame(f0);
     const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {});
     const tick = now => {
       if (state !== 'forward') return;
@@ -137,7 +138,7 @@
         const playing = !manual && !vid.paused && vid.currentTime > startT + .03;
         if (playing) f = vid.currentTime * FPS;
         else {
-          f = f0 + el * FPS;
+          f = f0 + Math.max(0, el - .6) * FPS;      // hold still until playback really starts
           if (el > .6) {                     // video isn't actually playing: drive it by seeking
             if (!manual) { manual = true; vid.pause(); }
             if (!vid.seeking) setFrame(Math.min(f, F_END));
