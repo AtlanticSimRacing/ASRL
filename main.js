@@ -54,6 +54,7 @@
     f <= 62 ? PV_DOOR + (f - F_DOOR) / 24 * .16 :
     .5 + (Math.min(f, F_END) - 62) / 30 * .26;
 
+  let holdY = 0;
   let state = 'scrub';        // scrub | forward | reverse | open
   let ready = false, justRev = false;
   let target = 0, cur = 0, raf = 0;
@@ -117,11 +118,12 @@
   // ---- automatic phases ----
   function lock(on) { document.documentElement.style.touchAction = on ? 'none' : ''; }
   const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t * t * (3 - 2 * t);
 
   function startForward() {
     if (busy()) return;
     state = 'forward'; lock(true);
-    const g = geom(); jump(g.lockY);
+    const g = geom(); holdY = g.lockY; jump(g.lockY);
     const f0 = clamp(F_DOOR * cur, 0, F_DOOR);
     const t0 = performance.now();
     let manual = false, tailAt = 0, startT = f0 / FPS;
@@ -157,8 +159,9 @@
   function startReverse() {
     if (busy()) return;
     state = 'reverse'; lock(true);
-    jump(geom().lockY);
+    holdY = geom().lockY; jump(holdY);
     vid.pause();
+    let out0 = 0;                                     // phase 3: glide back to the top of the page
     const t0 = performance.now();
     const T1 = 600;                                   // HUD fades out first, then the car rewinds
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
@@ -166,16 +169,18 @@
       if (state !== 'reverse') return;
       const el = now - t0;
       if (el < T1) update(PV_OPEN - (PV_OPEN - PV_END) * easeOut(el / T1));
-      else {
+      else if (!out0) {
         const k = clamp((el - T1) / dur);
         const f = F_END - (F_END - F_DOOR) * k;
         if (!vid.seeking) setFrame(f);
         update(pvOfFrame(f));
-        if (k >= 1) {
-          state = 'scrub'; lock(false); justRev = true;
-          cur = target = 1; lastF = -1; setFrame(F_DOOR); update(PV_DOOR);
-          return;
-        }
+        if (k >= 1) { out0 = now; setFrame(F_DOOR); }
+      }
+      if (out0) {
+        const g = geom(), OUT_MS = 1100;
+        const q = 1 - easeInOut(clamp((now - out0) / OUT_MS));   // 1 -> 0
+        cur = target = q; holdY = g.top + g.total * q; jump(holdY); lastF = -1; drawScrub();
+        if (q <= 0) { state = 'scrub'; lock(false); justRev = false; cur = target = 0; jump(0); drawScrub(); return; }
       }
       requestAnimationFrame(tick);
     };
@@ -194,7 +199,7 @@
   const nearEnd = () => { const g = geom(); return scrollY >= g.lockY - g.total * .02; };
   function onScroll() {
     const g = geom();
-    if (busy()) { if (Math.abs(scrollY - g.lockY) > 1) jump(g.lockY); return; }
+    if (busy()) { if (Math.abs(scrollY - holdY) > 1) jump(holdY); return; }
     if (state === 'open') {
       if (scrollY < g.lockY - 2 && ready) { jump(g.lockY); startReverse(); }
       return;
