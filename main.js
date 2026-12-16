@@ -126,7 +126,7 @@
     });
 
     // screens switch on like old CRTs once we have landed (left, centre, right)
-    [.8, .81, .82].forEach((t, i) => scrs[i].classList.toggle('on', pv >= t));
+    [.8, .81, .82].forEach((t, i) => { const on = pv >= t, s = scrs[i]; if (on !== s.classList.contains('on')) { s.classList.toggle('on', on); s.classList.toggle('boot', on); } });
     setStats(seg(pv, .83, .95));
     const n = Math.floor(10 * seg(pv, .82, .95) + .001);
     leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
@@ -219,7 +219,7 @@
     const uw = r.offsetWidth / fr.s, uh = r.offsetHeight / fr.s;
     const W = innerWidth, H = innerHeight, cu = Math.min(W * .94 / uw, H * .8 / uh);
     const c = r.cloneNode(true);
-    c.classList.add('on'); c.classList.remove('sw-off'); c.removeAttribute('tabindex'); c.removeAttribute('data-i');
+    c.classList.add('on'); c.classList.remove('sw-off', 'boot'); c.removeAttribute('tabindex'); c.removeAttribute('data-i');
     c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     fsStage.innerHTML = ''; fsStage.style.setProperty('--cu', cu + 'px'); fsStage.appendChild(c);
     fs.hidden = false; fsOpen = true;
@@ -231,9 +231,22 @@
     s.addEventListener('click', e => { if (e.target.closest('a,button')) return; openFs(i); });
     s.addEventListener('keydown', e => { if (e.target === s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFs(i); } });
   });
+  scrs.forEach(s => s.addEventListener('animationend', e => { if (e.target === s && e.animationName === 'crt') s.classList.remove('boot'); }));
+  // hovering the speedometer revs it up a little
+  let revving = null;
+  document.addEventListener('mouseover', e => {
+    const g = e.target.closest && e.target.closest('.gauge'); if (!g || g.contains(e.relatedTarget) || g === revving) return;
+    const arc = g.querySelector('.g-arc'), base = parseFloat(arc.getAttribute('stroke-dasharray')) || 0, t0 = performance.now(); revving = g;
+    const step = now => {
+      const t = clamp((now - t0) / 900), k = Math.sin(Math.PI * Math.pow(t, .7));
+      arc.setAttribute('stroke-dasharray', Math.min(75, base + 12 * k).toFixed(2) + ' 100'); g.style.transform = 'scale(' + (1 + .045 * k).toFixed(4) + ')';
+      if (t < 1 && g.isConnected) requestAnimationFrame(step); else { arc.setAttribute('stroke-dasharray', base.toFixed(2) + ' 100'); g.style.transform = ''; revving = null; }
+    };
+    requestAnimationFrame(step);
+  });
   // screen switches (screens 1 and 2 = the centre and right displays); the shift lights stay lit
   function setSwitch(i, off) {
-    scrs[i].classList.toggle('sw-off', off);
+    scrs[i].classList.toggle('sw-off', off); if (!off) scrs[i].classList.add('boot');
     $$('[data-act="sw' + i + '"]').forEach(b => { b.classList.toggle('off', off); const t = b.querySelector('.t'); if (t) t.textContent = (off ? 'Turn on' : 'Turn off') + ' Screen ' + i; });
   }
   const resetSwitches = () => { [1, 2].forEach(i => { if (scrs[i].classList.contains('sw-off')) setSwitch(i, false); }); };
