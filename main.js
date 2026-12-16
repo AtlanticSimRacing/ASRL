@@ -163,7 +163,7 @@
       let bs = 1, bx = 0, by = 0;
       if (focus > 0) {
         const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
-        const full = W < 700 ? 1.7 : 1.22;
+        const full = W < 700 ? 1.9 : 1.36;
         bs = 1 + (full - 1) * focus;
         const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
         bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);
@@ -252,18 +252,22 @@
   document.addEventListener('mouseover', e => { const g = e.target.closest && e.target.closest('.gauge'); if (g && !g.contains(e.relatedTarget)) revOn(g, true); });
   document.addEventListener('mouseout', e => { const g = e.target.closest && e.target.closest('.gauge'); if (g && !g.contains(e.relatedTarget)) revOn(g, false); });
   // spotter-style message when both screens are switched off
-  const SPOT = ["They say you turned off your screens. You're gonna have to serve a penalty", 'Black flag for turning off the screens', "Bold strategy. Let's see how driving blind works out."];
+  const SPOT = ["They say you turned off your screens. You're gonna have to serve a penalty.", 'Black flag for turning off the screens.', "Bold strategy. Let's see how driving blind works out."];
   const spot = $('#spot'), spotT = $('#spotT'); let spotTimer = 0, spotWait = false;
-  function hideSpot() { clearTimeout(spotTimer); spot.classList.remove('show'); spotWait = false; }
+  let spotDelay = 0;
+  function hideSpot() { clearTimeout(spotTimer); clearTimeout(spotDelay); spot.classList.remove('show'); spotWait = false; }
   function showSpot() {
     if (fsOpen) { spotWait = true; return; }
-    spotWait = false; spotT.textContent = SPOT[Math.floor(Math.random() * SPOT.length)];
-    spot.classList.add('show'); clearTimeout(spotTimer); spotTimer = setTimeout(() => spot.classList.remove('show'), 6500);
+    spotWait = false; clearTimeout(spotTimer); clearTimeout(spotDelay);
+    spotDelay = setTimeout(() => {                     // half a second after the screens go dark, then it stays for 6 seconds
+      spotT.textContent = SPOT[Math.floor(Math.random() * SPOT.length)];
+      spot.classList.add('show'); spotTimer = setTimeout(() => spot.classList.remove('show'), 6000);
+    }, 500);
   }
   // screen switches (screens 1 and 2 = the centre and right displays); the shift lights stay lit
   function setSwitch(i, off) {
     scrs[i].classList.toggle('sw-off', off); if (!off) scrs[i].classList.add('boot');
-    if (scrs[1].classList.contains('sw-off') && scrs[2].classList.contains('sw-off')) { if (off) showSpot(); } else hideSpot();
+    if (scrs[1].classList.contains('sw-off') && scrs[2].classList.contains('sw-off')) { if (off) showSpot(); }
     $$('[data-act="sw' + i + '"]').forEach(b => { b.classList.toggle('off', off); const t = b.querySelector('.t'); if (t) t.textContent = (off ? 'Turn on' : 'Turn off') + ' Screen ' + i; });
   }
   const resetSwitches = () => { hideSpot(); [1, 2].forEach(i => { if (scrs[i].classList.contains('sw-off')) setSwitch(i, false); }); };
