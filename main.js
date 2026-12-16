@@ -24,7 +24,7 @@
 
   // ---- elements ----
   const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
-  const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), cue = $('#cue');
+  const hud = $('#hud'), hudHead = $('#hudHead'), dzs = $$('.dz'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -36,11 +36,23 @@
     ledBox.appendChild(d); leds.push(d);
   }
 
+  // dash read-outs count up with the story (e = 0..1)
+  const fmt = n => n.toLocaleString('en-US');
+  function setStats(e) {
+    counters.forEach(el => {
+      const t = Math.round(+el.dataset.count * e);
+      const s = fmt(t) + (t >= +el.dataset.count ? (el.dataset.suffix || '') : '');
+      if (el.textContent !== s) el.textContent = s;
+    });
+    gArc.setAttribute('stroke-dasharray', (75 * .82 * e).toFixed(2) + ' 100');
+  }
+
   // ---- reduced motion: static HUD, no scroll story ----
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
     document.documentElement.classList.add('static');
     leds.forEach(l => l.classList.add('on'));
+    setStats(1);
     return;
   }
 
@@ -94,10 +106,11 @@
 
     const hh = smooth(seg(pv, .8, .87));
     hudHead.style.opacity = hh; hudHead.style.transform = `translateY(${((1 - hh) * 14).toFixed(1)}px)`;
-    tiles.forEach((t, i) => {
-      const v = smooth(seg(pv, .83 + i * .025, .91 + i * .025));
-      t.style.opacity = v; t.style.transform = `translateY(${((1 - v) * 28).toFixed(1)}px)`;
+    dzs.forEach((t, i) => {
+      const v = smooth(seg(pv, .83 + i * .02, .9 + i * .02));
+      t.style.opacity = v; t.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
     });
+    setStats(1 - Math.pow(1 - seg(pv, .84, .95), 3));
     const n = Math.floor(12 * seg(pv, .78, .95) + .001);
     leds.forEach((l, i) => l.classList.toggle('on', i < n));
   }
