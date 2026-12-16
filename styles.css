@@ -68,8 +68,8 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
   background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 70%);
   animation:puff 2.13s ease-out infinite;animation-delay:calc(var(--d)*1.333s);will-change:transform,opacity}
 @keyframes puff{0%{transform:translate(0,0) scale(.35);opacity:0}14%{opacity:1}100%{transform:translate(calc(var(--x)*.42px),-23px) scale(2.1);opacity:0}}
-.cue-text{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);padding-left:.34em;white-space:nowrap;
-  font-size:clamp(13px,1.25vw,16px);letter-spacing:.34em;text-transform:uppercase;color:#fff;
+.cue-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding-left:.16em;white-space:nowrap;
+  font-size:clamp(13px,1.25vw,16px);letter-spacing:.16em;text-transform:uppercase;color:#fff;
   text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 18px rgba(0,11,26,.8);animation:cueglow 2.4s ease-in-out infinite}
 @keyframes cueglow{0%,100%{opacity:.82}50%{opacity:1}}
 

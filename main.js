@@ -237,9 +237,9 @@
   const revStep = now => {
     revs.forEach((r, g) => {
       if (!g.isConnected) { revs.delete(g); return; }
-      r.a += ((r.on ? 1 : 0) - r.a) * (r.on ? .12 : .1);
-      const t = (now - r.t0) / 1000, w = .5 + .5 * Math.sin(t * 5.4) * .75 + .5 * Math.sin(t * 13.1 + 1) * .25;
-      r.arc.setAttribute('stroke-dasharray', Math.min(75, r.base + 15 * r.a * clamp(w)).toFixed(2) + ' 100');
+      r.a += ((r.on ? 1 : 0) - r.a) * (r.on ? .06 : .07);
+      const t = (now - r.t0) / 1000, w = .5 + .5 * Math.sin(t * 3.2) * .8 + .5 * Math.sin(t * 7.3 + 1) * .2;
+      r.arc.setAttribute('stroke-dasharray', Math.min(75, r.base + 6 * r.a * clamp(w)).toFixed(2) + ' 100');
       if (!r.on && r.a < .01) { r.arc.setAttribute('stroke-dasharray', r.base.toFixed(2) + ' 100'); revs.delete(g); }
     });
     if (revs.size) requestAnimationFrame(revStep);
@@ -253,14 +253,15 @@
   document.addEventListener('mouseout', e => { const g = e.target.closest && e.target.closest('.gauge'); if (g && !g.contains(e.relatedTarget)) revOn(g, false); });
   // spotter-style message when both screens are switched off
   const SPOT = ["They say you turned off your screens. You're gonna have to serve a penalty.", 'Black flag for turning off the screens.', "Bold strategy. Let's see how driving blind works out."];
-  const spot = $('#spot'), spotT = $('#spotT'); let spotTimer = 0, spotWait = false;
+  const spot = $('#spot'), spotT = $('#spotT'); let spotTimer = 0, spotWait = false, spotLast = -1;
   let spotDelay = 0;
   function hideSpot() { clearTimeout(spotTimer); clearTimeout(spotDelay); spot.classList.remove('show'); spotWait = false; }
   function showSpot() {
     if (fsOpen) { spotWait = true; return; }
     spotWait = false; clearTimeout(spotTimer); clearTimeout(spotDelay);
     spotDelay = setTimeout(() => {                     // half a second after the screens go dark, then it stays for 6 seconds
-      spotT.textContent = SPOT[Math.floor(Math.random() * SPOT.length)];
+      let k; do { k = Math.floor(Math.random() * SPOT.length); } while (k === spotLast && SPOT.length > 1);
+      spotLast = k; spotT.textContent = SPOT[k];
       spot.classList.add('show'); spotTimer = setTimeout(() => spot.classList.remove('show'), 6000);
     }, 500);
   }
