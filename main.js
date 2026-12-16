@@ -24,7 +24,7 @@
 
   // ---- elements ----
   const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
-  const world = $('#world'), cockpit = $('#cockpit'), sticky = $('.sticky'), scrs = $$('.scr'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
+  const nav = $('.nav'), world = $('#world'), cockpit = $('#cockpit'), sticky = $('.sticky'), scrs = $$('.scr'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -126,10 +126,11 @@
     });
 
     // screens switch on like old CRTs once we have landed (left, centre, right)
-    [.775, .81, .845].forEach((t, i) => scrs[i].classList.toggle('on', pv >= t));
+    [.8, .81, .82].forEach((t, i) => scrs[i].classList.toggle('on', pv >= t));
     setStats(seg(pv, .83, .95));
     const n = Math.floor(10 * seg(pv, .82, .95) + .001);
     leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
+    shake = seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
     landed = pv >= PV_END - .005 && state !== 'reverse';
     cockpit.classList.toggle('live', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
@@ -150,7 +151,7 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let shake = 0, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1;
   const camLoop = () => {
     camRaf = 0;
@@ -160,7 +161,7 @@
       if (zoomI >= 0) {
         const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
-        ts = clamp(Math.min(.5 * W / w, .5 * H / h), 1.5, W < 700 ? 4.2 : 2.7);
+        ts = W < 700 ? clamp(.5 * W / w, 1.6, 2.6) : 1.28;
         tx = -px * ts; ty = -py * ts;
         const lx = (ts - 1) * W / 2, ly = (ts - 1) * H / 2;
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
@@ -173,10 +174,13 @@
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
-    world.style.setProperty('--cx', cx.toFixed(2) + 'px');
-    world.style.setProperty('--cy', cy.toFixed(2) + 'px');
+    let jx = 0, jy = 0;
+    if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * 3.2; jy = (Math.random() - .5) * 2 * shake * 3.2; }
+    world.style.setProperty('--cx', (cx + jx).toFixed(2) + 'px');
+    world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
+    nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * 2).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
-    if (!idle) camRaf = requestAnimationFrame(camLoop);
+    if (!idle || shake > .01) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
   addEventListener('pointermove', e => {

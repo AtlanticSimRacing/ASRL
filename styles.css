@@ -88,11 +88,12 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 /* ---- the world (video + cockpit screens) moves as one camera ---- */
 .world{position:absolute;inset:0;transform-origin:50% 50%;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(var(--cs,1));will-change:transform}
 .cockpit{position:absolute;left:0;top:0;width:0;height:0;--cu:1px;pointer-events:none}
+.nav{will-change:transform}
 .scr,.leds{position:absolute}
 /* screen rectangles = the black glass of each display in the 1872x1104 final frame */
-.scr-l{left:calc(var(--cu)*625);top:calc(var(--cu)*600);width:calc(var(--cu)*125);height:calc(var(--cu)*105);--u:calc(var(--cu)*2.2)}
-.scr-c{left:calc(var(--cu)*832);top:calc(var(--cu)*628);width:calc(var(--cu)*205);height:calc(var(--cu)*139);--u:calc(var(--cu)*3.82)}
-.scr-r{left:calc(var(--cu)*1120);top:calc(var(--cu)*595);width:calc(var(--cu)*230);height:calc(var(--cu)*157);--u:calc(var(--cu)*2.6)}
+.scr-l{left:calc(var(--cu)*629.6);top:calc(var(--cu)*623.4);width:calc(var(--cu)*122);height:calc(var(--cu)*67);rotate:-2.8deg;--u:calc(var(--cu)*2.2)}
+.scr-c{left:calc(var(--cu)*832);top:calc(var(--cu)*636.5);width:calc(var(--cu)*205);height:calc(var(--cu)*122);--u:calc(var(--cu)*3.4)}
+.scr-r{left:calc(var(--cu)*1119);top:calc(var(--cu)*606);width:calc(var(--cu)*229);height:calc(var(--cu)*141);--u:calc(var(--cu)*2.6)}
 .scr{box-sizing:border-box;overflow:hidden;border-radius:calc(var(--cu)*4);background:#03070c;display:flex;flex-direction:column;align-items:center;justify-content:center;
   opacity:0;visibility:hidden;cursor:zoom-in;outline:none;box-shadow:inset 0 0 calc(var(--cu)*8) rgba(56,206,252,.18);transform-origin:50% 50%}
 .cockpit.live .scr{pointer-events:auto}
@@ -121,16 +122,16 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .led.on.r{background:radial-gradient(circle at 35% 30%,#ffb3a8,#ff3d2e 60%);box-shadow:0 0 calc(var(--cu)*6) #ff4d3d}
 .led.on.b{background:radial-gradient(circle at 35% 30%,#b9d2ff,#3d7bff 60%);box-shadow:0 0 calc(var(--cu)*6) #4d8bff}
 /* left: stats */
-.scr-l{gap:calc(var(--cu)*7)}
-.bstat{display:flex;flex-direction:column;align-items:center;gap:calc(var(--cu)*3.5);width:86%;padding:calc(var(--cu)*4) 0;border-radius:calc(var(--cu)*3);border:1px solid #2c343b;background:#0b0f13}
-.scr-l .k{font-size:calc(var(--cu)*6);letter-spacing:.14em}
-.scr-l .v{font-size:calc(var(--cu)*14)}
+.scr-l{gap:calc(var(--cu)*4)}
+.bstat{display:flex;flex-direction:column;align-items:center;gap:calc(var(--cu)*2);width:86%;padding:calc(var(--cu)*3) 0;border-radius:calc(var(--cu)*3);border:1px solid #2c343b;background:#0b0f13}
+.scr-l .k{font-size:calc(var(--cu)*5);letter-spacing:.14em}
+.scr-l .v{font-size:calc(var(--cu)*11)}
 /* centre: gauge */
 .scr-c .k{font-size:calc(var(--u)*1.6)}
 /* right: welcome */
-.scr-r{gap:calc(var(--cu)*6);text-align:center;padding:calc(var(--cu)*8)}
-.scr-r h2{font-size:calc(var(--cu)*17);font-weight:900;line-height:1;letter-spacing:-.01em;margin:0}
-.r-logo{height:calc(var(--cu)*27);width:auto;display:block}
+.scr-r{gap:calc(var(--cu)*5);text-align:center;padding:calc(var(--cu)*6)}
+.scr-r h2{font-size:calc(var(--cu)*15);font-weight:900;line-height:1;letter-spacing:-.01em;margin:0}
+.r-logo{height:calc(var(--cu)*24);width:auto;display:block}
 .scr-r p{margin:0;font-family:var(--font-ui);font-size:calc(var(--cu)*10.5);line-height:1.25;color:#a9d9ff;letter-spacing:.04em;max-width:92%}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:clamp(14px,2vw,22px);border-radius:22px;
