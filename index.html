@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261216r">
+<link rel="stylesheet" href="styles.css?v=20261216s">
 </head>
 <body>
 
@@ -49,14 +49,13 @@
 
       <div class="world" id="world">
       <video id="scene" class="scene" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <video id="scene2" class="scene" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <!-- cockpit screens (positioned over the car's 3 displays in the final frame) -->
       <div class="cockpit" id="cockpit">
         <div class="leds" id="leds" aria-hidden="true"></div>
         <div class="scr scr-l" data-i="0" tabindex="0">
-          <button class="back" id="backBtn" type="button" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2" transform="translate(0 -4)"/></svg><span>Back</span></button>
-          <div class="bstat"><span class="k">Views</span><b class="v" data-count="387000" data-suffix="+">387,000+</b></div>
-          <div class="bstat"><span class="k">Prizes Awarded</span><b class="v" data-count="250" data-prefix="$" data-suffix="+">$250+</b></div>
+          <button class="back" id="backBtn" data-act="exit" type="button" aria-label="Exit the car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2" transform="translate(0 -4)"/></svg><span>Exit Car</span></button>
+          <button class="swb" data-act="sw1" type="button"><i></i><span class="t">Turn off Screen 1</span></button>
+          <button class="swb" data-act="sw2" type="button"><i></i><span class="t">Turn off Screen 2</span></button>
         </div>
         <div class="scr scr-c" data-i="1" tabindex="0">
           <h2>Welcome to the</h2>
@@ -74,6 +73,11 @@
               <b class="gear" id="mCount" data-count="282" data-suffix="+">282+</b>
               <span class="k g-k">Discord Members</span>
             </div>
+          <div class="rstats">
+            <div class="bstat"><span class="k">Views</span><b class="v" data-count="387000" data-suffix="+">387,000+</b></div>
+            <div class="bstat"><span class="k">Prizes Awarded</span><b class="v" data-count="250" data-prefix="$" data-suffix="+">$250+</b></div>
+            <div class="bstat"><span class="k">Registered iRacing Drivers</span><b class="v" data-count="82" data-suffix="+">82+</b></div>
+          </div>
         </div>
       </div>
       </div>
@@ -140,7 +144,8 @@
   <p>© <span id="year">2026</span> Atlantic Sim Racing. Not affiliated with iRacing.com Motorsport Simulations, LLC.</p>
 </footer>
 
+<div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261216r"></script>
+<script src="main.js?v=20261216s"></script>
 </body>
 </html>
