@@ -23,7 +23,7 @@
   $$('.reveal').forEach(el => io.observe(el));
 
   // ---- elements ----
-  const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
+  const stage = $('#stage'), vid = $('#scene'), vid2 = $('#scene2'), shade = $('#shade');
   const nav = $('.nav'), world = $('#world'), cockpit = $('#cockpit'), sticky = $('.sticky'), scrs = $$('.scr'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
@@ -101,10 +101,10 @@
   vid.src = small ? 'intro-sd.mp4?v=2' : 'intro-hd.mp4?v=2';
   vid.load();
 
-  let state = 'scrub';        // scrub | forward | reverse | open
+  let state = 'scrub';        // scrub | forward | reverse | open | exit | exitrev | ext
   let ready = false, swallow = false, lastWheel = 0;
   let target = 0, cur = 0, raf = 0;
-  const busy = () => state === 'forward' || state === 'reverse';
+  const busy = () => state === 'forward' || state === 'reverse' || state === 'exit' || state === 'exitrev';
   const geom = () => {
     const top = stage.getBoundingClientRect().top + scrollY;
     const total = stage.offsetHeight - innerHeight;      // whole pinned distance
@@ -130,9 +130,9 @@
     setStats(seg(pv, .83, .95));
     const n = Math.floor(10 * seg(pv, .82, .95) + .001);
     leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
-    shake = state === 'reverse' ? 0 : seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
-    { const t = clamp((pv - .68) / (.95 - .68)); focus = state === 'reverse' ? 0 : t * t * (3 - 2 * t); }   // one continuous push-in that begins while the car is still arriving
-    landed = pv >= PV_END - .005 && state !== 'reverse';
+    shake = (state !== 'forward' && state !== 'open') ? 0 : seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
+    { const t = clamp((pv - .68) / (.95 - .68)); focus = (state !== 'forward' && state !== 'open') ? 0 : t * t * (3 - 2 * t); }   // one continuous push-in that begins while the car is still arriving
+    landed = pv >= PV_END - .005 && (state === 'forward' || state === 'open');
     cockpit.classList.toggle('live', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
@@ -186,7 +186,7 @@
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
     let jx = 0, jy = 0;
-    if (state === 'reverse') shake = 0;
+    if (state !== 'forward' && state !== 'open') shake = 0;
     if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * .45; jy = (Math.random() - .5) * 2 * shake * .45; }
     world.style.setProperty('--cx', (cx + jx).toFixed(2) + 'px');
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
@@ -240,7 +240,7 @@
 
   function startForward() {
     if (busy()) return;
-    state = 'forward'; lock(true);
+    state = 'forward'; lock(true); loadV2();
     // carry on from the frame already on screen; the page is NOT touched while it plays (nothing to fight with)
     const f0 = vid.readyState >= 2 ? clamp(vid.currentTime * FPS, 0, F_DOOR + 2) : F_DOOR * cur;
     const t0 = performance.now();
@@ -312,12 +312,99 @@
     requestAnimationFrame(tick);
   }
 
-  function setOpenInstant() {
-    state = 'open'; lock(false); setFrame(F_END); update(PV_OPEN);
+  // ---- second shot: leaving the cockpit (scroll down) plays the exterior video; scroll up plays it backwards ----
+  const F2_END = 120, FPS2 = 24;
+  let v2set = false;
+  function loadV2() {
+    if (v2set) return; v2set = true;
+    vid2.poster = 'poster2-start.jpg?v=1';
+    vid2.preload = 'auto';
+    vid2.src = small ? 'intro2-sd.mp4?v=1' : 'intro2-hd.mp4?v=1';
+    vid2.load();
   }
+  const setFrame2 = f => { if (vid2.readyState >= 1) { try { vid2.currentTime = Math.max(0, Math.min(f, F2_END)) / FPS2; } catch (e) {} } };
+  function cockpitDark() { update(PV_END); cockpit.classList.remove('off'); }
+  function leaveCockpit() {                           // screens power down, camera settles back
+    cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
+    if (!camRaf) camRaf = requestAnimationFrame(camLoop);
+  }
+
+  function startExit() {
+    if (busy()) return;
+    loadV2();
+    state = 'exit'; lock(true); leaveCockpit();
+    const t0 = performance.now(), OFF = 600;
+    let began = 0, manual = false;
+    const tick = now => {
+      if (state !== 'exit') return;
+      const el = now - t0;
+      if (!began) {
+        if (el >= OFF && (vid2.readyState >= 3 || el > 3500)) {
+          began = now; cockpitDark(); setFrame2(0);
+          vid2.classList.remove('now'); vid2.style.opacity = 1;
+          const pr = vid2.play(); if (pr && pr.catch) pr.catch(() => {});
+        }
+      } else {
+        const t = (now - began) / 1000;
+        let f = vid2.paused || vid2.currentTime < .02 ? -1 : vid2.currentTime * FPS2;
+        if ((f < 0 && t > 3) && !manual) { manual = true; vid2.pause(); }   // couldn't play: step through instead
+        if (manual) { f = Math.max(0, t - 3) * FPS2; if (!vid2.seeking) setFrame2(f); }
+        if (f >= F2_END - .3 || vid2.ended || t > 14) {
+          vid2.pause(); setFrame2(F2_END);
+          state = 'ext'; lock(false); jump(geom().endY);
+          return;
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function startExitReverse() {
+    if (busy()) return;
+    loadV2();
+    state = 'exitrev'; lock(true);
+    vid2.pause();
+    const t0 = performance.now(), dur = F2_END / FPS2 / REV_SPEED * 1000;
+    let lastSeek = -9, done = 0;
+    const tick = now => {
+      if (state !== 'exitrev') return;
+      if (!done) {
+        const k = clamp((now - t0) / dur), f = F2_END * (1 - k);
+        if (!vid2.seeking && Math.abs(f - lastSeek) >= 1) { lastSeek = f; setFrame2(f); }
+        if (k >= 1) {                                   // back in the cockpit: fade to the first shot, screens flick on again
+          done = now; setFrame(F_END);
+          vid2.classList.remove('now'); vid2.style.opacity = 0;
+        }
+      } else if (now - done > 450) {
+        state = 'open'; lock(false); jump(geom().endY);
+        const t1 = performance.now();
+        const ramp = n => {                              // same gentle arrival + power-on as the first time
+          const h = clamp((n - t1) / HOLD_MS), k = clamp((n - t1 - HOLD_MS) / TAIL_MS);
+          update(k > 0 ? .80 + (PV_OPEN - .80) * k : PV_END + (.80 - PV_END) * h);
+          if (k < 1 && state === 'open') requestAnimationFrame(ramp); else if (state === 'open') update(PV_OPEN);
+        };
+        requestAnimationFrame(ramp);
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function setExtInstant() {                           // menu jump past the intro: exterior shot, no animation
+    loadV2();
+    state = 'ext'; lock(false); setFrame(F_END); cockpitDark();
+    vid2.poster = 'poster2-end.jpg?v=1';
+    vid2.classList.add('now'); vid2.style.opacity = 1;
+    const seekEnd = () => { if (state === 'ext') setFrame2(F2_END); };
+    if (vid2.readyState >= 1) seekEnd(); else vid2.addEventListener('loadedmetadata', seekEnd, { once: true });
+  }
+  function setOpenInstant() { setExtInstant(); }
   function toTop() {
     state = 'scrub'; lock(false);
     jump(0); cur = target = 0; lastF = -1; setFrame(0); update(0);
+    vid2.classList.add('now'); vid2.style.opacity = 0;
   }
 
   // ---- scroll handling ----
@@ -327,6 +414,11 @@
     const g = geom();
     if (state === 'open') {
       if (scrollY < g.endY - 2 && ready) startReverse();
+      else if (scrollY > g.endY + 2 && ready) { jump(g.endY); startExit(); }
+      return;
+    }
+    if (state === 'ext') {
+      if (scrollY < g.endY - 2 && ready) startExitReverse();
       return;
     }
     target = clamp((scrollY - g.top) / g.scrub);
@@ -343,18 +435,21 @@
     if (busy()) { e.preventDefault(); return; }
     if (swallow) { if (gap < 140) { e.preventDefault(); return; } swallow = false; }
     if (state === 'scrub' && ready && e.deltaY > 0 && atTrigger()) { e.preventDefault(); startForward(); }
+    else if (state === 'open' && ready && e.deltaY > 0 && scrollY >= geom().endY - 2) { e.preventDefault(); startExit(); }
   }, { passive: false });
   let ty = 0;
   addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', e => {
     if (busy()) { if (e.cancelable) e.preventDefault(); return; }
     if (state === 'scrub' && ready && ty - e.touches[0].clientY > 12 && atTrigger() && e.cancelable) { e.preventDefault(); startForward(); }
+    else if (state === 'open' && ready && ty - e.touches[0].clientY > 12 && scrollY >= geom().endY - 2 && e.cancelable) { e.preventDefault(); startExit(); }
   }, { passive: false });
   addEventListener('keydown', e => {
     const k = e.key, keys = [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
     if (!keys.includes(k) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (busy()) { e.preventDefault(); return; }
     if (state === 'scrub' && ready && [' ', 'PageDown', 'ArrowDown', 'End'].includes(k) && atTrigger()) { e.preventDefault(); startForward(); }
+    else if (state === 'open' && ready && [' ', 'PageDown', 'ArrowDown', 'End'].includes(k) && scrollY >= geom().endY - 2) { e.preventDefault(); startExit(); }
   });
 
   // click / tap / Enter on the car or the SCROLL text plays the animation from wherever it is
@@ -373,7 +468,7 @@
     if (id === '#top' || id === '#') { e.preventDefault(); toTop(); return; }
     const t = document.querySelector(id);
     if (!t) return;
-    if (state === 'scrub' || scrollY < geom().endY - 2) {
+    if (state === 'scrub' || state === 'open' || scrollY < geom().endY - 2) {
       e.preventDefault(); setOpenInstant(); t.scrollIntoView({ behavior: 'instant' });
     }
   });
