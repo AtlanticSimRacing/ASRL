@@ -322,13 +322,13 @@
   }
 
   // ---- second shot: leaving the cockpit (scroll down) plays the exterior video; scroll up plays it backwards ----
-  const F2_END = 122, FPS2 = 24;
+  const F2_END = 74, FPS2 = 24;
   let v2set = false;
   function loadV2() {
     if (v2set) return; v2set = true;
-    vid2.poster = 'poster2-start.jpg?v=6';
+    vid2.poster = 'poster2-start.jpg?v=7';
     vid2.preload = 'auto';
-    vid2.src = small ? 'intro2-sd.mp4?v=6' : 'intro2-hd.mp4?v=6';
+    vid2.src = small ? 'intro2-sd.mp4?v=7' : 'intro2-hd.mp4?v=7';
     vid2.load();
   }
   const setFrame2 = f => { if (vid2.readyState >= 1) { try { vid2.currentTime = Math.max(0, Math.min(f, F2_END)) / FPS2; } catch (e) {} } };
@@ -346,17 +346,16 @@
     const t0 = performance.now(), OFF = 600;
     exitTween = { t0, cx, cy, cs, dur: 1000 };
     vid2.classList.add('now'); vid2.style.opacity = 0; setFrame2(0);
-    let began = 0, manual = false, shown = false, dipAt = 0;
+    let began = 0, manual = false, shown = false;
     const tick = now => {
       if (state !== 'exit') return;
       const el = now - t0;
       if (!began) {
         const neutral = !exitTween;                    // camera tween finished
-        if (el >= OFF && (neutral || el > 2500) && !dipAt) { dipAt = now; dip.style.opacity = 1; }   // screens are off, camera is neutral: cut through black
-        if (dipAt && now - dipAt > 450 && (vid2.readyState >= 3 || now - dipAt > 3500)) {
+        // screens are off and the camera is neutral: clip 2's first frame is clip 1's last frame, so swap straight over (no cut, no fade)
+        if (el >= OFF && (neutral || el > 2500) && (vid2.readyState >= 3 || el > 5000)) {
           began = now; cockpitDark(); setFrame2(0); vid2.style.opacity = 1; shown = true;
           const pr = vid2.play(); if (pr && pr.catch) pr.catch(() => {});
-          setTimeout(() => { dip.style.opacity = 0; }, 120);
         }
       } else {
         const t = (now - began) / 1000;
@@ -387,11 +386,10 @@
       if (phase === 0) {                                // rewind clip 2
         const k = clamp((now - t0) / dur), f = F2_END * (1 - k);
         if (!vid2.seeking && Math.abs(f - lastSeek) >= 1) { lastSeek = f; setFrame2(f); }
-        if (k >= 1) { phase = 1; at = now; dip.style.opacity = 1; }     // cut through black back to the first shot
-      } else if (phase === 1 && now - at > 450) {
-        setFrame(F_END); vid2.classList.add('now'); vid2.style.opacity = 0;
-        dip.style.opacity = 0; phase = 2; at = now;
-      } else if (phase === 2 && now - at > 450) {
+        if (k >= 1) { phase = 1; at = now; setFrame2(0); }                // frame 0 is identical to clip 1's last frame
+      } else if (phase === 1 && now - at > 120) {
+        setFrame(F_END); vid2.classList.add('now'); vid2.style.opacity = 0; phase = 2; at = now;
+      } else if (phase === 2 && now - at > 60) {
         state = 'open'; lock(false); jump(geom().endY);
         const t1 = performance.now();
         const ramp = n => {                              // same gentle arrival + power-on as the first time
@@ -410,7 +408,7 @@
   function setExtInstant() {                           // menu jump past the intro: exterior shot, no animation
     loadV2();
     state = 'ext'; lock(false); setFrame(F_END); cockpitDark();
-    vid2.poster = 'poster2-end.jpg?v=6';
+    vid2.poster = 'poster2-end.jpg?v=7';
     vid2.classList.add('now'); vid2.style.opacity = 1;
     const seekEnd = () => { if (state === 'ext') setFrame2(F2_END); };
     if (vid2.readyState >= 1) seekEnd(); else vid2.addEventListener('loadedmetadata', seekEnd, { once: true });
