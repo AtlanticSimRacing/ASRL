@@ -254,3 +254,9 @@ html.static{scroll-behavior:auto}
 #scene2{opacity:0;transition:opacity .25s ease;transform-origin:0 0}
 #scene2.now{transition:none}
 .static #scene2{display:none}
+
+.dip{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.static .dip{display:none}
+
+.dip{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.static .dip{display:none}
