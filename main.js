@@ -24,15 +24,15 @@
 
   // ---- elements ----
   const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
-  const hud = $('#hud'), dash = $('#dash'), hudHead = $('#hudHead'), dzs = $$('.dz'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
+  const world = $('#world'), cockpit = $('#cockpit'), sticky = $('.sticky'), scrs = $$('.scr'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
 
-  // LEDs: 4 green, 4 red, 4 blue
+  // shift lights on the MoTeC: 4 green, 3 red, 3 blue
   const ledBox = $('#leds'); const leds = [];
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 10; i++) {
     const d = document.createElement('i');
-    d.className = 'led ' + (i < 4 ? 'g' : i < 8 ? 'r' : 'b');
+    d.className = 'led ' + (i < 4 ? 'g' : i < 7 ? 'r' : 'b');
     ledBox.appendChild(d); leds.push(d);
   }
 
@@ -77,7 +77,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) {
     document.documentElement.classList.add('static');
-    leds.forEach(l => l.classList.add('on'));
+    leds.forEach(l => l.classList.add('on', 'show'));
     setStats(1);
     return;
   }
@@ -85,8 +85,8 @@
   // ---- story: scroll zooms in for 12 frames, then the animation takes over; scroll up to rewind ----
   const FPS = 24, F_DOOR = 12, F_END = 92;          // hand over after 12 frames of scrolling
   const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;  // "story position" used by the HUD / caption timings
-  const HOLD_MS = 1100;                              // sit in the driver's seat looking at the dash before it zooms out
-  const TAIL_MS = 1400;                               // HUD + LEDs settle after the video ends
+  const HOLD_MS = 900;                              // sit in the driver's seat looking at the dash before the screens switch on
+  const TAIL_MS = 2300;                               // screens switch on one by one after the hold
   const REV_SPEED = 1.7;                             // rewind plays a bit faster than real time
   const SCRUB_FR = 60 / 160;                         // share of the pinned scroll used by the 12-frame zoom (rest is run-off)
   const pvOfFrame = f =>
@@ -115,7 +115,7 @@
   const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
 
   function update(pv) {
-    vid.style.opacity = shade.style.opacity = 1 - seg(pv, .82, .93);   // the car stays visible while the dash zooms out of it
+    vid.style.opacity = 1; shade.style.opacity = 1 - seg(pv, .5, .74);   // the car stays visible; the shade lifts as we land
     cue.style.opacity = 1 - seg(pv, .29, .335);   // title, body and scroll cue stay until the hand-over
 
     caps.forEach(c => {
@@ -125,41 +125,77 @@
       c.style.transform = `translateY(${((1 - vin) * 22 - vout * 22).toFixed(1)}px)`;
     });
 
-    // the dash grows out of the real display in the final frame of the video
-    const zp = 1 - Math.pow(1 - seg(pv, .76, .93), 3), g = hudGeom();
-    hud.style.visibility = pv > .74 ? 'visible' : 'hidden';
-    hud.style.setProperty('--hb', smooth(seg(pv, .82, .93)).toFixed(3));
-    dash.style.opacity = smooth(seg(pv, .755, .8));
-    if (g) dash.style.transform = `translate(${(g.dx * (1 - zp)).toFixed(1)}px,${(g.dy * (1 - zp)).toFixed(1)}px) scale(${(g.k + (1 - g.k) * zp).toFixed(4)})`;
-    hud.style.pointerEvents = pv > .93 ? 'auto' : 'none';
-    if (pv > .9) hud.removeAttribute('inert'); else hud.setAttribute('inert', '');
-
-    const hh = smooth(seg(pv, .83, .89));
-    hudHead.style.opacity = hh; hudHead.style.transform = `translateY(${((1 - hh) * 14).toFixed(1)}px)`;
-    dzs.forEach((t, i) => {
-      const v = smooth(seg(pv, .85 + i * .02, .92 + i * .02));
-      t.style.opacity = v; t.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
-    });
-    setStats(1 - Math.pow(1 - seg(pv, .84, .95), 3));
-    const n = Math.floor(12 * seg(pv, .78, .95) + .001);
-    leds.forEach((l, i) => l.classList.toggle('on', i < n));
+    // screens switch on like old CRTs once we have landed (left, centre, right)
+    [.775, .81, .845].forEach((t, i) => scrs[i].classList.toggle('on', pv >= t));
+    setStats(seg(pv, .83, .95));
+    const n = Math.floor(10 * seg(pv, .82, .95) + .001);
+    leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
+    landed = pv >= PV_END - .005 && state !== 'reverse';
+    cockpit.classList.toggle('live', landed && pv >= .8);
+    if (!landed) { zoomI = -1; }
+    if (!camRaf) camRaf = requestAnimationFrame(camLoop);
   }
 
-  // where the car's own dash display sits in the last video frame -> transform that maps our dash onto it
-  let hg = null;
-  function hudGeom() {
-    if (hg) return hg;
-    const W = hud.clientWidth, H = hud.clientHeight;
-    if (!W || !dash.offsetWidth) return null;
-    const portrait = matchMedia('(max-aspect-ratio: 9/10)').matches, vw = 1872, vh = 1104;
-    const s = portrait ? Math.min(W / vw, H / vh) : Math.max(W / vw, H / vh);
-    const ox = (W - vw * s) * .5, oy = (H - vh * s) * (portrait ? .5 : .55);
-    const cx = ox + 935 * s, cy = oy + 692 * s, tw = 275 * s;
-    const dw = dash.offsetWidth, dh = dash.offsetHeight;
-    hg = { dx: cx - (dash.offsetLeft + dw / 2), dy: cy - (dash.offsetTop + dh / 2), k: tw / dw };
-    return hg;
+  // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
+  const VW = 1872, VH = 1104;
+  let fr = { s: 1, ox: 0, oy: 0 };
+  function layout() {
+    const W = sticky.clientWidth, H = sticky.clientHeight;
+    const portrait = matchMedia('(max-aspect-ratio: 9/10)').matches;
+    const s = portrait ? Math.min(W / VW, H / VH) : Math.max(W / VW, H / VH);
+    const ox = (W - VW * s) * .5, oy = (H - VH * s) * (portrait ? .5 : .55);
+    fr = { s, ox, oy };
+    cockpit.style.cssText = `left:${ox}px;top:${oy}px;width:${VW * s}px;height:${VH * s}px;--cu:${s}px`;
   }
-  addEventListener('resize', () => { hg = null; });
+  layout();
+
+  // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
+  let landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let cx = 0, cy = 0, cs = 1;
+  const camLoop = () => {
+    camRaf = 0;
+    const W = sticky.clientWidth, H = sticky.clientHeight;
+    let tx = 0, ty = 0, ts = 1;
+    if (landed) {
+      if (zoomI >= 0) {
+        const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
+        const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
+        ts = clamp(Math.min(.5 * W / w, .5 * H / h), 1.5, W < 700 ? 4.2 : 2.7);
+        tx = -px * ts; ty = -py * ts;
+        const lx = (ts - 1) * W / 2, ly = (ts - 1) * H / 2;
+        tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
+      } else {
+        ts = 1.045;
+        tx = -mx * W * .02; ty = -my * H * .02;
+      }
+    }
+    const k = zoomI >= 0 ? .12 : .08;
+    cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
+    const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
+    if (idle) { cx = tx; cy = ty; cs = ts; }
+    world.style.setProperty('--cx', cx.toFixed(2) + 'px');
+    world.style.setProperty('--cy', cy.toFixed(2) + 'px');
+    world.style.setProperty('--cs', cs.toFixed(4));
+    if (!idle) camRaf = requestAnimationFrame(camLoop);
+  };
+  addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
+  addEventListener('pointermove', e => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const r = sticky.getBoundingClientRect();
+    mx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); my = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+    if (landed && !camRaf) camRaf = requestAnimationFrame(camLoop);
+  }, { passive: true });
+  const setZoom = i => { if (!landed && i >= 0) return; zoomI = i; if (!camRaf) camRaf = requestAnimationFrame(camLoop); };
+  let lastType = 'mouse';
+  scrs.forEach((s, i) => {
+    s.addEventListener('pointerdown', e => { lastType = e.pointerType || 'mouse'; });
+    s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setZoom(i); });
+    s.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && zoomI === i) setZoom(-1); });
+    s.addEventListener('click', () => { if (lastType !== 'mouse') setZoom(zoomI === i ? -1 : i); });
+    s.addEventListener('focus', () => { if (landed && s.matches(':focus-visible')) setZoom(i); });
+    s.addEventListener('blur', () => { if (zoomI === i) setZoom(-1); });
+  });
+  document.addEventListener('pointerdown', e => { if (zoomI >= 0 && e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('.scr'))) setZoom(-1); });
 
   // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
   const prime = () => { if (state !== 'scrub') return; const pr = vid.play(); if (pr && pr.then) pr.then(() => { if (state === 'scrub') vid.pause(); }).catch(() => {}); vid.pause(); };
@@ -216,7 +252,7 @@
         update(pvOfFrame(f));
       }
       if (tailAt) {
-        const k = easeOut(clamp((now - tailAt - HOLD_MS) / TAIL_MS));
+        const k = clamp((now - tailAt - HOLD_MS) / TAIL_MS);
         update(PV_END + (PV_OPEN - PV_END) * k);
         if (now - tailAt >= HOLD_MS + TAIL_MS) {
           state = 'open'; lock(false); update(PV_OPEN);

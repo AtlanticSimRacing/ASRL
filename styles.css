@@ -74,37 +74,64 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 @keyframes cueglow{0%,100%{opacity:.82}50%{opacity:1}}
 
 /* HUD */
-.hud{position:absolute;inset:0;display:grid;place-items:center;padding:76px 16px 24px;visibility:hidden}
-.hud::before{content:"";position:absolute;inset:0;opacity:var(--hb,0);background:radial-gradient(900px 500px at 50% 50%,rgba(56,206,252,.16),rgba(5,7,11,.0) 70%),#05070b}
-/* speedometer dash (modelled on a race-car display) */
-.dash{z-index:1;opacity:0;will-change:transform,opacity;--w:min(760px,92vw,calc((100svh - 120px)*1.5));--u:calc(var(--w)/100);position:relative;width:var(--w);
-  padding:calc(var(--u)*2.2) calc(var(--u)*2.4) calc(var(--u)*2.6);border-radius:calc(var(--u)*4.2);
-  background:linear-gradient(165deg,#22262b 0,#0d0f12 45%,#16191d 100%);border:1px solid #2d3238;
-  box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 100px rgba(56,206,252,.13),inset 0 1px 0 rgba(255,255,255,.1)}
-.dash::before,.dash::after{content:"";position:absolute;bottom:calc(var(--u)*-.9);width:calc(var(--u)*8);height:calc(var(--u)*1.2);background:#1a1d21;border:1px solid #2d3238;border-top:0;border-radius:0 0 6px 6px}
-.dash::before{left:14%}.dash::after{right:14%}
-.leds{display:flex;gap:calc(var(--u)*1.5);justify-content:center;padding:calc(var(--u)*.2) 0 calc(var(--u)*1.9)}
-.led{width:calc(var(--u)*2.7);height:calc(var(--u)*2.7);border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a4047,#1a1d21 70%);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 1px #0a0b0d;transition:background .12s,box-shadow .12s}
-.led.on.g{background:radial-gradient(circle at 35% 30%,#a8ffc4,#2fe070 60%);box-shadow:0 0 12px #3dff8a,0 0 0 1px #0a0b0d}
-.led.on.r{background:radial-gradient(circle at 35% 30%,#ffb3a8,#ff3d2e 60%);box-shadow:0 0 12px #ff4d3d,0 0 0 1px #0a0b0d}
-.led.on.b{background:radial-gradient(circle at 35% 30%,#b9d2ff,#3d7bff 60%);box-shadow:0 0 12px #4d8bff,0 0 0 1px #0a0b0d}
-.screen{border-radius:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*2.6) calc(var(--u)*2.4);border:1px solid #050607;
-  background:radial-gradient(120% 90% at 50% 0%,#2b3138 0,#161a1e 55%,#101316 100%);box-shadow:inset 0 2px 18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04)}
-.hud-head{text-align:center;margin:0 0 calc(var(--u)*1.6)}
-.hud-head h2{font-size:max(15px,calc(var(--u)*3.5));letter-spacing:-.01em;font-weight:900;line-height:1.1}
 .gauge{position:relative;width:calc(var(--u)*34);aspect-ratio:1;display:grid;place-items:center;margin:0 auto}
 .gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .g-face{fill:#0f2f5c;stroke:#06182f;stroke-width:1.2}
 .g-ticks line{stroke:#7d8791;stroke-width:.8;stroke-linecap:round}.g-ticks .mj{stroke:#fff;stroke-width:1.4}
 .g-track{fill:none;stroke:#252b31;stroke-width:3.2;stroke-linecap:round}
 .g-arc{fill:none;stroke:#38cefc;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 3px #38cefc)}
-.k{font-family:var(--font-ui);font-size:max(9px,calc(var(--u)*1.75));letter-spacing:.2em;text-transform:uppercase;color:#4be36b;line-height:1}
-.gear{position:relative;font-size:max(26px,calc(var(--u)*8.6));font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;transform:translateY(-24%);letter-spacing:-.01em}
-.g-k{position:absolute;left:0;right:0;bottom:30%;text-align:center;color:#a9d9ff;letter-spacing:.07em;white-space:nowrap;font-size:max(6.6px,calc(var(--u)*1.55))}
-.cells{display:flex;justify-content:center;gap:calc(var(--u)*2);margin-top:calc(var(--u)*1.2)}
-.bstat{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.8);min-width:calc(var(--u)*26);padding:calc(var(--u)*1.3) calc(var(--u)*2.4);border-radius:calc(var(--u)*1.1);border:1px solid #3b434b;background:#0d1013;box-shadow:inset 0 1px 6px rgba(0,0,0,.6)}
-.v{font-size:max(15px,calc(var(--u)*4.4));font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media (max-width:560px){.bstat{min-width:0;flex:1}}
+.k{font-family:var(--font-ui);text-transform:uppercase;color:#4be36b;line-height:1;letter-spacing:.2em;white-space:nowrap}
+.gear{position:relative;font-size:calc(var(--u)*8.6);font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;transform:translateY(-24%);letter-spacing:-.01em}
+.g-k{position:absolute;left:0;right:0;bottom:30%;text-align:center;color:#a9d9ff;letter-spacing:.07em;font-size:calc(var(--u)*1.55)}
+.v{font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- the world (video + cockpit screens) moves as one camera ---- */
+.world{position:absolute;inset:0;transform-origin:50% 50%;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(var(--cs,1));will-change:transform}
+.cockpit{position:absolute;left:0;top:0;width:0;height:0;--cu:1px;pointer-events:none}
+.scr,.leds{position:absolute}
+/* screen rectangles = the black glass of each display in the 1872x1104 final frame */
+.scr-l{left:calc(var(--cu)*625);top:calc(var(--cu)*600);width:calc(var(--cu)*125);height:calc(var(--cu)*105);--u:calc(var(--cu)*2.2)}
+.scr-c{left:calc(var(--cu)*832);top:calc(var(--cu)*628);width:calc(var(--cu)*205);height:calc(var(--cu)*139);--u:calc(var(--cu)*3.82)}
+.scr-r{left:calc(var(--cu)*1120);top:calc(var(--cu)*595);width:calc(var(--cu)*230);height:calc(var(--cu)*157);--u:calc(var(--cu)*2.6)}
+.scr{box-sizing:border-box;overflow:hidden;border-radius:calc(var(--cu)*4);background:#03070c;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;cursor:zoom-in;outline:none;box-shadow:inset 0 0 calc(var(--cu)*8) rgba(56,206,252,.18);transform-origin:50% 50%}
+.cockpit.live .scr{pointer-events:auto}
+.scr::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.scr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 120% at 50% 40%,#e8f6ff,#7fd6ff 55%,#38cefc);opacity:0}
+.scr.on{visibility:visible;opacity:1;animation:crt .95s cubic-bezier(.2,.7,.2,1) both}
+.scr.on::after{animation:crtflash .95s ease-out both}
+@keyframes crt{
+  0%{opacity:0;transform:scale(.06,.006);filter:brightness(5)}
+  10%{opacity:1;transform:scale(.7,.006);filter:brightness(5)}
+  24%{transform:scale(1,.012);filter:brightness(4)}
+  46%{transform:scale(1,1.04);filter:brightness(2.4)}
+  54%{transform:scale(1,.97);filter:brightness(1.2)}
+  62%{transform:scale(1,1);opacity:.55;filter:brightness(1.8)}
+  72%{opacity:1;filter:brightness(1)}
+  80%{opacity:.8;filter:brightness(1.5)}
+  90%{opacity:1;filter:brightness(1.1)}
+  100%{opacity:1;transform:none;filter:none}}
+@keyframes crtflash{0%,24%{opacity:1}46%{opacity:.5}62%{opacity:.12}100%{opacity:0}}
+.scr:hover,.scr:focus-visible{box-shadow:inset 0 0 calc(var(--cu)*8) rgba(56,206,252,.3),0 0 calc(var(--cu)*6) rgba(56,206,252,.45)}
+/* shift lights on the MoTeC (10 dots) */
+.leds{left:calc(var(--cu)*872);top:calc(var(--cu)*595);width:calc(var(--cu)*125);display:flex;justify-content:space-between;--u:calc(var(--cu)*1)}
+.led{width:calc(var(--cu)*7.4);height:calc(var(--cu)*7.4);border-radius:50%;background:#16191d;opacity:0;transition:opacity .15s}
+.led.show{opacity:1}
+.led.on.g{background:radial-gradient(circle at 35% 30%,#a8ffc4,#2fe070 60%);box-shadow:0 0 calc(var(--cu)*6) #3dff8a}
+.led.on.r{background:radial-gradient(circle at 35% 30%,#ffb3a8,#ff3d2e 60%);box-shadow:0 0 calc(var(--cu)*6) #ff4d3d}
+.led.on.b{background:radial-gradient(circle at 35% 30%,#b9d2ff,#3d7bff 60%);box-shadow:0 0 calc(var(--cu)*6) #4d8bff}
+/* left: stats */
+.scr-l{gap:calc(var(--cu)*7)}
+.bstat{display:flex;flex-direction:column;align-items:center;gap:calc(var(--cu)*3.5);width:86%;padding:calc(var(--cu)*4) 0;border-radius:calc(var(--cu)*3);border:1px solid #2c343b;background:#0b0f13}
+.scr-l .k{font-size:calc(var(--cu)*6);letter-spacing:.14em}
+.scr-l .v{font-size:calc(var(--cu)*14)}
+/* centre: gauge */
+.scr-c .k{font-size:calc(var(--u)*1.6)}
+/* right: welcome */
+.scr-r{gap:calc(var(--cu)*6);text-align:center;padding:calc(var(--cu)*8)}
+.scr-r h2{font-size:calc(var(--cu)*17);font-weight:900;line-height:1;letter-spacing:-.01em;margin:0}
+.r-logo{height:calc(var(--cu)*27);width:auto;display:block}
+.scr-r p{margin:0;font-family:var(--font-ui);font-size:calc(var(--cu)*10.5);line-height:1.25;color:#a9d9ff;letter-spacing:.04em;max-width:92%}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:clamp(14px,2vw,22px);border-radius:22px;
   background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
@@ -149,10 +176,11 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 
 /* reduced motion: skip the scroll story, show the HUD */
 .static .stage{height:100vh;height:100svh}
-.static .scene,.static .shade,.static .cap,.static .cue{display:none}
-.static .hud{visibility:visible!important}
-.static .hud::before{opacity:1!important}
-.static .dash{opacity:1!important;transform:none!important}
+.static .scene,.static .shade,.static .cap,.static .cue,.static .leds{display:none}
+.static .world{display:grid;place-items:center;padding:76px 12px 24px;transform:none!important}
+.static .cockpit{position:relative;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;--cu:min(2.6px,.42vw)}
+.static .scr{position:relative;left:auto;top:auto;visibility:visible;opacity:1;animation:none!important;cursor:default}
+.static .scr::after{display:none}
 .static .reveal{opacity:1;transform:none;transition:none}
 html.static{scroll-behavior:auto}
 
