@@ -213,9 +213,9 @@
   const setZoom = () => {};
   // ---- full-screen view: click a lit display to bring just its digital face up over the page ----
   const fs = $('#fs'), fsStage = $('#fsStage'); let fsOpen = false;
-  function closeFs() { if (!fsOpen) return; fsOpen = false; fs.hidden = true; fsStage.innerHTML = ''; }
+  function closeFs() { if (!fsOpen) return; fsOpen = false; fs.hidden = true; fsStage.innerHTML = ''; if (spotWait) showSpot(); }
   function openFs(i) {
-    const r = scrs[i]; if (fsOpen || !cockpit.classList.contains('live') || r.classList.contains('sw-off')) return;
+    const r = scrs[i]; if (i === 0 || fsOpen || !cockpit.classList.contains('live') || r.classList.contains('sw-off')) return;
     const uw = r.offsetWidth / fr.s, uh = r.offsetHeight / fr.s;
     const W = innerWidth, H = innerHeight, cu = Math.min(W * .94 / uw, H * .8 / uh);
     const c = r.cloneNode(true);
@@ -232,24 +232,41 @@
     s.addEventListener('keydown', e => { if (e.target === s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openFs(i); } });
   });
   scrs.forEach(s => s.addEventListener('animationend', e => { if (e.target === s && e.animationName === 'crt') s.classList.remove('boot'); }));
-  // hovering the speedometer revs it up a little
-  let revving = null;
-  document.addEventListener('mouseover', e => {
-    const g = e.target.closest && e.target.closest('.gauge'); if (!g || g.contains(e.relatedTarget) || g === revving) return;
-    const arc = g.querySelector('.g-arc'), base = parseFloat(arc.getAttribute('stroke-dasharray')) || 0, t0 = performance.now(); revving = g;
-    const step = now => {
-      const t = clamp((now - t0) / 900), k = Math.sin(Math.PI * Math.pow(t, .7));
-      arc.setAttribute('stroke-dasharray', Math.min(75, base + 12 * k).toFixed(2) + ' 100'); g.style.transform = 'scale(' + (1 + .045 * k).toFixed(4) + ')';
-      if (t < 1 && g.isConnected) requestAnimationFrame(step); else { arc.setAttribute('stroke-dasharray', base.toFixed(2) + ' 100'); g.style.transform = ''; revving = null; }
-    };
-    requestAnimationFrame(step);
-  });
+  // hovering the speedometer keeps the blue line revving until the mouse leaves
+  const revs = new Map();
+  const revStep = now => {
+    revs.forEach((r, g) => {
+      if (!g.isConnected) { revs.delete(g); return; }
+      r.a += ((r.on ? 1 : 0) - r.a) * (r.on ? .12 : .1);
+      const t = (now - r.t0) / 1000, w = .5 + .5 * Math.sin(t * 5.4) * .75 + .5 * Math.sin(t * 13.1 + 1) * .25;
+      r.arc.setAttribute('stroke-dasharray', Math.min(75, r.base + 15 * r.a * clamp(w)).toFixed(2) + ' 100');
+      if (!r.on && r.a < .01) { r.arc.setAttribute('stroke-dasharray', r.base.toFixed(2) + ' 100'); revs.delete(g); }
+    });
+    if (revs.size) requestAnimationFrame(revStep);
+  };
+  const revOn = (g, on) => {
+    let r = revs.get(g);
+    if (!r) { if (!on) return; const arc = g.querySelector('.g-arc'); r = { arc, base: parseFloat(arc.getAttribute('stroke-dasharray')) || 0, a: 0, on: true, t0: performance.now() }; revs.set(g, r); if (revs.size === 1) requestAnimationFrame(revStep); }
+    r.on = on;
+  };
+  document.addEventListener('mouseover', e => { const g = e.target.closest && e.target.closest('.gauge'); if (g && !g.contains(e.relatedTarget)) revOn(g, true); });
+  document.addEventListener('mouseout', e => { const g = e.target.closest && e.target.closest('.gauge'); if (g && !g.contains(e.relatedTarget)) revOn(g, false); });
+  // spotter-style message when both screens are switched off
+  const SPOT = ["They say you turned off your screens. You're gonna have to serve a penalty", 'Black flag for turning off the screens', "Bold strategy. Let's see how driving blind works out."];
+  const spot = $('#spot'), spotT = $('#spotT'); let spotTimer = 0, spotWait = false;
+  function hideSpot() { clearTimeout(spotTimer); spot.classList.remove('show'); spotWait = false; }
+  function showSpot() {
+    if (fsOpen) { spotWait = true; return; }
+    spotWait = false; spotT.textContent = SPOT[Math.floor(Math.random() * SPOT.length)];
+    spot.classList.add('show'); clearTimeout(spotTimer); spotTimer = setTimeout(() => spot.classList.remove('show'), 6500);
+  }
   // screen switches (screens 1 and 2 = the centre and right displays); the shift lights stay lit
   function setSwitch(i, off) {
     scrs[i].classList.toggle('sw-off', off); if (!off) scrs[i].classList.add('boot');
+    if (scrs[1].classList.contains('sw-off') && scrs[2].classList.contains('sw-off')) { if (off) showSpot(); } else hideSpot();
     $$('[data-act="sw' + i + '"]').forEach(b => { b.classList.toggle('off', off); const t = b.querySelector('.t'); if (t) t.textContent = (off ? 'Turn on' : 'Turn off') + ' Screen ' + i; });
   }
-  const resetSwitches = () => { [1, 2].forEach(i => { if (scrs[i].classList.contains('sw-off')) setSwitch(i, false); }); };
+  const resetSwitches = () => { hideSpot(); [1, 2].forEach(i => { if (scrs[i].classList.contains('sw-off')) setSwitch(i, false); }); };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
     e.stopPropagation();

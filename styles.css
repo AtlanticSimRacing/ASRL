@@ -82,7 +82,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .g-arc{fill:none;stroke:#38cefc;stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 3px #38cefc)}
 .k{font-family:var(--font-ui);text-transform:uppercase;color:#4be36b;line-height:1;letter-spacing:.2em;white-space:nowrap}
 .gear{position:relative;font-size:calc(var(--u)*8.6);font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;transform:translateY(-24%);letter-spacing:-.01em}
-.g-k{position:absolute;left:0;right:0;bottom:30%;text-align:center;color:#a9d9ff;letter-spacing:.07em;font-size:calc(var(--u)*1.55)}
+.g-k{position:absolute;left:0;right:0;bottom:29%;text-align:center;color:#a9d9ff;letter-spacing:.04em;font-size:calc(var(--u)*2.15)}
 .v{font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ---- the world (video + cockpit screens) moves as one camera ---- */
@@ -116,10 +116,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 @keyframes crtflash{0%,24%{opacity:1}46%{opacity:.5}62%{opacity:.12}100%{opacity:0}}
 .scr{transition:box-shadow .25s,filter .25s}
 .cockpit .scr.sw-off{pointer-events:none}
-.cockpit.live .scr.on:not(.sw-off):hover,.cockpit .scr.on:not(.sw-off):focus-visible{z-index:5;animation:scrpulse 1.3s ease-in-out infinite}
-@keyframes scrpulse{
-  0%,100%{filter:brightness(1.2) saturate(1.1);box-shadow:inset 0 0 calc(var(--cu)*10) rgba(56,206,252,.5),0 0 calc(var(--cu)*8) rgba(56,206,252,.7);transform:scale(1)}
-  50%{filter:brightness(1.55) saturate(1.2);box-shadow:inset 0 0 calc(var(--cu)*16) rgba(56,206,252,.8),0 0 calc(var(--cu)*18) rgba(56,206,252,1);transform:scale(1.012)}}
+.cockpit.live .scr.on:not(.sw-off):hover,.cockpit .scr.on:not(.sw-off):focus-visible{z-index:5;filter:brightness(1.45) saturate(1.15);box-shadow:inset 0 0 calc(var(--cu)*14) rgba(56,206,252,.65),0 0 calc(var(--cu)*14) rgba(56,206,252,.95)}
 .scr.on.sw-off{animation:crtoff .5s ease-in forwards}
 /* shift lights on the MoTeC (10 dots) */
 .leds{left:calc(var(--cu)*872);top:calc(var(--cu)*595);width:calc(var(--cu)*125);display:flex;justify-content:space-between;--u:calc(var(--cu)*1)}
@@ -237,8 +234,9 @@ html.static{scroll-behavior:auto}
 .inline-logo{display:inline-block;height:.95em;width:auto;vertical-align:-.22em;margin-left:.12em}
 
 /* back button (left screen) and social buttons (centre screen) */
-.back{display:flex;align-items:center;justify-content:center;gap:calc(var(--cu)*4);border:calc(var(--cu)*.9) solid rgba(255,255,255,.9);border-radius:calc(var(--cu)*3);background:#0b0f13;color:#fff;font-family:var(--font-ui);font-size:calc(var(--cu)*14);letter-spacing:.08em;text-transform:uppercase;line-height:1}
-.back svg{height:calc(var(--cu)*12);width:auto;flex:none}
+.back{display:flex;align-items:center;justify-content:center;gap:calc(var(--cu)*4);cursor:pointer;border:calc(var(--cu)*.9) solid rgba(255,255,255,.9);border-radius:calc(var(--cu)*3);background:#0b0f13;color:#fff;font-family:var(--font-ui);font-size:calc(var(--cu)*14);letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.back svg{height:calc(var(--cu)*8.6);width:auto;flex:none}
+.back:hover{background:#18222b;border-color:#fff}
 .btns{display:flex;gap:calc(var(--cu)*8);margin-top:calc(var(--cu)*8)}
 .sbtn{display:flex;align-items:center;gap:calc(var(--cu)*4);padding:calc(var(--cu)*3.5) calc(var(--cu)*7);border-radius:calc(var(--cu)*3);border:1px solid #2f6f86;background:#0b1319;color:#fff;font-family:var(--font-ui);font-size:calc(var(--cu)*7);letter-spacing:.1em;text-transform:uppercase;line-height:1;box-shadow:inset 0 0 calc(var(--cu)*5) rgba(56,206,252,.25);transition:border-color .2s,box-shadow .2s}
 .sbtn img{width:calc(var(--cu)*12);height:calc(var(--cu)*12);display:block}
@@ -246,10 +244,12 @@ html.static{scroll-behavior:auto}
 /* left screen: Exit Car on top, then the two screen switches */
 .scr-l{flex-direction:column;flex-wrap:nowrap;justify-content:stretch;align-items:stretch;gap:calc(var(--cu)*3);padding:calc(var(--cu)*4)}
 .scr-l .back,.scr-l .swb{flex:1;width:100%;margin:0;box-sizing:border-box;padding:0 calc(var(--cu)*2)}
-.swb{display:flex;align-items:center;justify-content:center;gap:calc(var(--cu)*3);width:100%;box-sizing:border-box;padding:calc(var(--cu)*3) calc(var(--cu)*3);border-radius:calc(var(--cu)*3);border:1px solid #2f6f86;background:#0b1319;color:#cfefff;font-family:var(--font-ui);font-size:calc(var(--cu)*11);letter-spacing:.02em;text-transform:uppercase;line-height:1;cursor:pointer;box-shadow:inset 0 0 calc(var(--cu)*4) rgba(56,206,252,.2);transition:border-color .2s,box-shadow .2s}
+.scr-l .swb{padding-left:calc(var(--cu)*6);gap:calc(var(--cu)*5)}
+.swb .t{display:block;padding-top:.09em}
+.swb{display:flex;align-items:center;justify-content:flex-start;gap:calc(var(--cu)*3);width:100%;box-sizing:border-box;padding:calc(var(--cu)*3) calc(var(--cu)*3);border-radius:calc(var(--cu)*3);border:1px solid #2f6f86;background:#0b1319;color:#cfefff;font-family:var(--font-ui);font-size:calc(var(--cu)*11);letter-spacing:.02em;text-transform:uppercase;line-height:1;cursor:pointer;box-shadow:inset 0 0 calc(var(--cu)*4) rgba(56,206,252,.2);transition:border-color .2s,box-shadow .2s}
 .swb:hover{border-color:#38cefc;box-shadow:inset 0 0 calc(var(--cu)*6) rgba(56,206,252,.45)}
 .swb i{flex:none;width:calc(var(--cu)*5.6);height:calc(var(--cu)*5.6);border-radius:50%;background:#4be36b;box-shadow:0 0 calc(var(--cu)*3) #4be36b}
-.swb.off i{background:#3a4148;box-shadow:none}
+.swb.off i{background:transparent;box-shadow:none;border:calc(var(--cu)*.9) solid #7b8791;box-sizing:border-box}
 /* right screen: title, speedometer + stats */
 .scr-r{flex-direction:column;justify-content:flex-start;gap:calc(var(--cu)*3);padding:calc(var(--cu)*4.5) calc(var(--cu)*4.5) calc(var(--cu)*4)}
 .rtitle{font-family:var(--font-ui);text-transform:uppercase;font-size:calc(var(--cu)*7.4);letter-spacing:.26em;padding-left:.26em;color:#bfe9ff;line-height:1;text-shadow:0 0 calc(var(--cu)*4) rgba(56,206,252,.6);width:100%;text-align:center;padding-bottom:calc(var(--cu)*2.4);border-bottom:1px solid rgba(56,206,252,.35)}
@@ -258,6 +258,7 @@ html.static{scroll-behavior:auto}
 .rstats{display:flex;flex-direction:column;gap:calc(var(--cu)*2.5);flex:1;min-width:0;align-self:stretch}
 .rstats .bstat{flex:1;width:100%;box-sizing:border-box;padding:0;gap:calc(var(--cu)*1.5);justify-content:center;transition:flex-grow .3s ease,border-color .25s,box-shadow .25s,background .25s;min-height:0}
 .rstats .bstat:hover{flex-grow:2.3;border-color:#38cefc;background:#0d1a22;box-shadow:inset 0 0 calc(var(--cu)*6) rgba(56,206,252,.35)}
+.scr-r .gauge .g-k{font-size:calc(var(--u)*2.15)}
 .scr-r .rstats .k{font-size:calc(var(--cu)*6.6);letter-spacing:.06em;transition:font-size .3s}
 .scr-r .rstats .v{font-size:calc(var(--cu)*16);transition:font-size .3s}
 .rstats .bstat:hover .k{font-size:calc(var(--cu)*7.6)}
@@ -290,3 +291,9 @@ html.static{scroll-behavior:auto}
 .static .fs,.static .swb,.static .back{display:none}
 
 #stage,#stage *{cursor:pointer}
+
+/* spotter-style notice above the steering wheel */
+.spot{position:absolute;left:calc(var(--cu)*664);top:calc(var(--cu)*800);width:calc(var(--cu)*540);box-sizing:border-box;display:flex;align-items:center;gap:calc(var(--cu)*11);padding:calc(var(--cu)*12) calc(var(--cu)*20);border-radius:calc(var(--cu)*14);background:rgba(24,25,30,.9);border:1px solid rgba(255,255,255,.1);box-shadow:0 calc(var(--cu)*4) calc(var(--cu)*16) rgba(0,0,0,.5);color:#ffd21f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:calc(var(--cu)*20);line-height:1.18;opacity:0;transform:translateY(calc(var(--cu)*10));transition:opacity .35s,transform .35s;pointer-events:none;z-index:6}
+.spot.show{opacity:1;transform:none}
+.spot svg{flex:none;width:calc(var(--cu)*27);height:calc(var(--cu)*27)}
+.static .spot{display:none}
