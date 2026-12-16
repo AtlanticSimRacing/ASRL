@@ -162,7 +162,7 @@
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
   let shake = 0, focus = 0, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
-  let cx = 0, cy = 0, cs = 1;
+  let cx = 0, cy = 0, cs = 1, exitTween = null;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
@@ -189,6 +189,15 @@
         ts = bs;
         tx = bx - (landed ? mx * W * .008 : 0); ty = by - (landed ? my * H * .008 : 0);
       }
+    }
+    if (exitTween) {                                  // leaving the cockpit: ease the camera back to neutral over time (no sudden start)
+      const p = smooth(clamp((performance.now() - exitTween.t0) / exitTween.dur));
+      cx = exitTween.cx * (1 - p); cy = exitTween.cy * (1 - p); cs = exitTween.cs + (1 - exitTween.cs) * p;
+      if (p >= 1) exitTween = null;
+      world.style.setProperty('--cx', cx.toFixed(2) + 'px'); world.style.setProperty('--cy', cy.toFixed(2) + 'px'); world.style.setProperty('--cs', cs.toFixed(4));
+      nav.style.transform = '';
+      camRaf = requestAnimationFrame(camLoop);
+      return;
     }
     const k = zoomI >= 0 ? .1 : state === 'exit' ? .12 : (focus > 0 && focus < 1 ? .2 : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
@@ -322,22 +331,18 @@
   }
 
   // ---- second shot: leaving the cockpit (scroll down) plays the exterior video; scroll up plays it backwards ----
-  const F2_END = 120, FPS2 = 24;
+  const F2_END = 122, FPS2 = 24;
   let v2set = false;
   function loadV2() {
     if (v2set) return; v2set = true;
-    vid2.poster = 'poster2-start.jpg?v=3';
+    vid2.poster = 'poster2-start.jpg?v=5';
     vid2.preload = 'auto';
-    vid2.src = small ? 'intro2-sd.mp4?v=3' : 'intro2-hd.mp4?v=3';
+    vid2.src = small ? 'intro2-sd.mp4?v=5' : 'intro2-hd.mp4?v=5';
     vid2.load();
   }
   const setFrame2 = f => { if (vid2.readyState >= 1) { try { vid2.currentTime = Math.max(0, Math.min(f, F2_END)) / FPS2; } catch (e) {} } };
   // clip 2 starts lined up with clip 1's last frame, then the correction eases away as the camera leaves the car
-  function alignV2(f) {
-    const u = smooth(clamp((f - 12) / 34));
-    vid2.style.transformOrigin = '0 0';
-    vid2.style.transform = u >= 1 ? '' : `translate(${(v2a.tx * (1 - u)).toFixed(2)}px,${(v2a.ty * (1 - u)).toFixed(2)}px) scale(${(1 + (v2a.kx - 1) * (1 - u)).toFixed(5)},${(1 + (v2a.ky - 1) * (1 - u)).toFixed(5)})`;
-  }
+  function alignV2() { vid2.style.transform = ''; }   // clip 2 is baked onto clip 1's exact frame, so no alignment is needed here
   function cockpitDark() { update(PV_END); cockpit.classList.remove('off'); }
   function leaveCockpit() {                           // screens power down, camera settles back
     cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
@@ -349,19 +354,22 @@
     loadV2();
     state = 'exit'; lock(true); leaveCockpit();
     const t0 = performance.now(), OFF = 600;
-    let began = 0, manual = false;
+    exitTween = { t0, cx, cy, cs, dur: 1000 };
+    vid2.classList.add('now'); vid2.style.opacity = 0; setFrame2(0);
+    let began = 0, manual = false, shown = false;
     const tick = now => {
       if (state !== 'exit') return;
       const el = now - t0;
       if (!began) {
-        const neutral = Math.abs(cs - 1) < .003 && Math.abs(cx) < 1 && Math.abs(cy) < 1;
+        const neutral = !exitTween;                    // camera tween finished
         if (el >= OFF && (neutral || el > 2500) && (vid2.readyState >= 3 || el > 3500)) {
-          began = now; cockpitDark(); setFrame2(0); alignV2(0);
-          vid2.classList.remove('now'); vid2.style.opacity = 1;
+          began = now; cockpitDark(); setFrame2(0);
           const pr = vid2.play(); if (pr && pr.catch) pr.catch(() => {});
         }
       } else {
         const t = (now - began) / 1000;
+        // clip 2 runs unseen until it has really started painting frames, then replaces clip 1 in one step (frame 0 is identical, so nothing shifts)
+        if (!shown) { if (vid2.currentTime > .06 || t > 1.2) { shown = true; vid2.style.opacity = 1; } else { requestAnimationFrame(tick); return; } }
         let f = vid2.paused || vid2.currentTime < .02 ? -1 : vid2.currentTime * FPS2;
         if ((f < 0 && t > 3) && !manual) { manual = true; vid2.pause(); }   // couldn't play: step through instead
         if (manual) { f = Math.max(0, t - 3) * FPS2; if (!vid2.seeking) setFrame2(f); }
@@ -413,7 +421,7 @@
   function setExtInstant() {                           // menu jump past the intro: exterior shot, no animation
     loadV2();
     state = 'ext'; lock(false); setFrame(F_END); cockpitDark();
-    vid2.poster = 'poster2-end.jpg?v=3';
+    vid2.poster = 'poster2-end.jpg?v=5';
     vid2.classList.add('now'); vid2.style.opacity = 1; alignV2(F2_END);
     const seekEnd = () => { if (state === 'ext') setFrame2(F2_END); };
     if (vid2.readyState >= 1) seekEnd(); else vid2.addEventListener('loadedmetadata', seekEnd, { once: true });
