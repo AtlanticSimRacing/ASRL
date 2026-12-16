@@ -48,7 +48,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{top:auto;bottom:clamp(150px,20vh,190px)}
+.cap-hero{top:auto;bottom:clamp(168px,22vh,210px)}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
@@ -58,14 +58,20 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(1rem,2vw,1.25rem)}
 .cap h2{font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:-.02em;font-weight:650;line-height:1.1}
 
-.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;
-  font-size:clamp(18px,2vw,24px);letter-spacing:.38em;text-transform:uppercase;color:#fff;transition:opacity .2s;
-  text-shadow:0 0 12px rgba(56,206,252,.9),0 0 28px rgba(56,206,252,.55);animation:cueglow 2.4s ease-in-out infinite}
-.cue span{padding-left:.38em}
-.cue i{position:relative;width:3px;height:68px;border-radius:2px;background:linear-gradient(var(--cyan),rgba(56,206,252,.05));box-shadow:0 0 14px 2px rgba(56,206,252,.55)}
-.cue i::after{content:"";position:absolute;left:50%;top:0;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(56,206,252,.95);animation:cuedot 1.8s ease-in-out infinite}
-@keyframes cuedot{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(60px);opacity:0}}
-@keyframes cueglow{0%,100%{text-shadow:0 0 8px rgba(56,206,252,.6),0 0 18px rgba(56,206,252,.3)}50%{text-shadow:0 0 14px rgba(56,206,252,1),0 0 34px rgba(56,206,252,.7)}}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
+.burn{position:relative;display:block}
+.cue-car{display:block;height:clamp(92px,14vh,124px);width:auto;filter:drop-shadow(0 0 4px #38cefc) drop-shadow(0 0 12px rgba(56,206,252,.8))}
+/* tyre smoke: puffs rise from the rear (top) corners of the car, which faces down the page */
+.smoke{position:absolute;top:11%;width:0;height:0;pointer-events:none}
+.smoke.l{left:9%}.smoke.r{right:9%}
+.smoke i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 70%);
+  animation:puff 1.6s ease-out infinite;animation-delay:calc(var(--d)*1s);will-change:transform,opacity}
+@keyframes puff{0%{transform:translate(0,0) scale(.35);opacity:0}14%{opacity:1}100%{transform:translate(calc(var(--x)*1px),-54px) scale(2.3);opacity:0}}
+.cue-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding-left:.38em;white-space:nowrap;
+  font-size:clamp(16px,1.7vw,21px);letter-spacing:.38em;text-transform:uppercase;color:#fff;
+  text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 18px rgba(0,11,26,.8);animation:cueglow 2.4s ease-in-out infinite}
+@keyframes cueglow{0%,100%{opacity:.82}50%{opacity:1}}
 
 /* HUD */
 .hud{position:absolute;inset:0;display:grid;place-items:center;padding:76px 16px 24px;opacity:0;
