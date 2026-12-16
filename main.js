@@ -86,7 +86,7 @@
   const FPS = 24, F_DOOR = 12, F_END = 92;          // hand over after 12 frames of scrolling
   const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;  // "story position" used by the HUD / caption timings
   const HOLD_MS = 900;                              // sit in the driver's seat looking at the dash before the screens switch on
-  const TAIL_MS = 2300;                               // screens switch on one by one after the hold
+  const TAIL_MS = 2800;                               // screens switch on one by one after the hold
   const REV_SPEED = 1.7;                             // rewind plays a bit faster than real time
   const SCRUB_FR = 60 / 160;                         // share of the pinned scroll used by the 12-frame zoom (rest is run-off)
   const pvOfFrame = f =>
@@ -131,7 +131,7 @@
     const n = Math.floor(10 * seg(pv, .82, .95) + .001);
     leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
     shake = state === 'reverse' ? 0 : seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
-    focus = pv >= .82 && state !== 'reverse';
+    { const t = clamp((pv - .68) / (.95 - .68)); focus = state === 'reverse' ? 0 : t * t * (3 - 2 * t); }   // one continuous push-in that begins while the car is still arriving
     landed = pv >= PV_END - .005 && state !== 'reverse';
     cockpit.classList.toggle('live', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
@@ -152,18 +152,19 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let shake = 0, focus = false, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let shake = 0, focus = 0, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
     let tx = 0, ty = 0, ts = 1;
-    if (landed) {
+    if (landed || focus > 0) {
       // base view: once the screens are on, ease in slightly so they become the focal point
-      let bs = 1.045, bx = 0, by = 0;
-      if (focus) {
+      let bs = 1, bx = 0, by = 0;
+      if (focus > 0) {
         const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
-        bs = W < 700 ? 1.7 : 1.22;
+        const full = W < 700 ? 1.7 : 1.22;
+        bs = 1 + (full - 1) * focus;
         const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
         bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);
       }
@@ -171,16 +172,16 @@
         const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
         ts = W < 700 ? clamp(.35 * W / w, 1.4, 2.0) : 1.05;
-        if (focus) ts = Math.max(ts, bs * (W < 700 ? 1.15 : 1.05));
+        if (focus > 0) ts = Math.max(ts, bs * (W < 700 ? 1.15 : 1.05));
         tx = -px * ts; ty = -py * ts;
         const lx = (ts - 1) * W / 2, ly = (ts - 1) * H / 2;
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
       } else {
         ts = bs;
-        tx = bx - mx * W * .008; ty = by - my * H * .008;
+        tx = bx - (landed ? mx * W * .008 : 0); ty = by - (landed ? my * H * .008 : 0);
       }
     }
-    const k = zoomI >= 0 ? .1 : .06;
+    const k = zoomI >= 0 ? .1 : (focus > 0 && focus < 1 ? .2 : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
@@ -263,8 +264,9 @@
         update(pvOfFrame(f));
       }
       if (tailAt) {
-        const k = clamp((now - tailAt - HOLD_MS) / TAIL_MS);
-        update(PV_END + (PV_OPEN - PV_END) * k);
+        const h = clamp((now - tailAt) / HOLD_MS), k = clamp((now - tailAt - HOLD_MS) / TAIL_MS);
+        // the push-in keeps drifting through the hold, so the arrival and the push-in read as one motion
+        update(k > 0 ? .80 + (PV_OPEN - .80) * k : PV_END + (.80 - PV_END) * h);
         if (now - tailAt >= HOLD_MS + TAIL_MS) {
           state = 'open'; lock(false); update(PV_OPEN);
           jump(geom().endY);                          // one invisible jump to the end of the pinned area
@@ -284,7 +286,7 @@
     let out0 = 0, lastSeek = -9;
     const T1 = 600;                                    // screens + lights shut off first (no rumble), then the car rewinds
     let cut = false;
-    cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = false; nav.style.transform = '';
+    cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
     const tick = now => {
