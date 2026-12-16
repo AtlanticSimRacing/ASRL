@@ -140,13 +140,21 @@
 
   // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
   const VW = 1872, VH = 1104;
-  let fr = { s: 1, ox: 0, oy: 0 };
+  let fr = { s: 1, ox: 0, oy: 0 }, v2a = { k: 1, tx: 0, ty: 0 };
   function layout() {
     const W = sticky.clientWidth, H = sticky.clientHeight;
     const portrait = matchMedia('(max-aspect-ratio: 9/10)').matches;
     const s = portrait ? Math.min(W / VW, H / VH) : Math.max(W / VW, H / VH);
     const ox = (W - VW * s) * .5, oy = (H - VH * s) * (portrait ? .5 : .55);
     fr = { s, ox, oy };
+    // where clip 2's first frame must sit so its cockpit lines up with the last frame of clip 1 (measured: scale .9027, offset 42.3/71.0 in clip-1 pixels)
+    {
+      const q = matchMedia('(max-aspect-ratio: 9/10)').matches;
+      const s2 = q ? Math.min(W / 1920, H / 1080) : Math.max(W / 1920, H / 1080);
+      const ox2 = (W - 1920 * s2) * .5, oy2 = (H - 1080 * s2) * (q ? .5 : .55);
+      const kk = s * .9027 / s2;
+      v2a = { k: kk, tx: ox + s * 42.3 - kk * ox2, ty: oy + s * 71.0 - kk * oy2 };
+    }
     cockpit.style.cssText = `left:${ox}px;top:${oy}px;width:${VW * s}px;height:${VH * s}px;--cu:${s}px`;
   }
   layout();
@@ -181,7 +189,7 @@
         tx = bx - (landed ? mx * W * .008 : 0); ty = by - (landed ? my * H * .008 : 0);
       }
     }
-    const k = zoomI >= 0 ? .1 : (focus > 0 && focus < 1 ? .2 : .06);
+    const k = zoomI >= 0 ? .1 : state === 'exit' ? .12 : (focus > 0 && focus < 1 ? .2 : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
@@ -317,12 +325,18 @@
   let v2set = false;
   function loadV2() {
     if (v2set) return; v2set = true;
-    vid2.poster = 'poster2-start.jpg?v=1';
+    vid2.poster = 'poster2-start.jpg?v=2';
     vid2.preload = 'auto';
-    vid2.src = small ? 'intro2-sd.mp4?v=1' : 'intro2-hd.mp4?v=1';
+    vid2.src = small ? 'intro2-sd.mp4?v=2' : 'intro2-hd.mp4?v=2';
     vid2.load();
   }
   const setFrame2 = f => { if (vid2.readyState >= 1) { try { vid2.currentTime = Math.max(0, Math.min(f, F2_END)) / FPS2; } catch (e) {} } };
+  // clip 2 starts lined up with clip 1's last frame, then the correction eases away as the camera leaves the car
+  function alignV2(f) {
+    const u = smooth(clamp((f - 18) / 30));
+    vid2.style.transformOrigin = '0 0';
+    vid2.style.transform = u >= 1 ? '' : `translate(${(v2a.tx * (1 - u)).toFixed(2)}px,${(v2a.ty * (1 - u)).toFixed(2)}px) scale(${(1 + (v2a.k - 1) * (1 - u)).toFixed(5)})`;
+  }
   function cockpitDark() { update(PV_END); cockpit.classList.remove('off'); }
   function leaveCockpit() {                           // screens power down, camera settles back
     cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
@@ -339,8 +353,9 @@
       if (state !== 'exit') return;
       const el = now - t0;
       if (!began) {
-        if (el >= OFF && (vid2.readyState >= 3 || el > 3500)) {
-          began = now; cockpitDark(); setFrame2(0);
+        const neutral = Math.abs(cs - 1) < .003 && Math.abs(cx) < 1 && Math.abs(cy) < 1;
+        if (el >= OFF && (neutral || el > 2500) && (vid2.readyState >= 3 || el > 3500)) {
+          began = now; cockpitDark(); setFrame2(0); alignV2(0);
           vid2.classList.remove('now'); vid2.style.opacity = 1;
           const pr = vid2.play(); if (pr && pr.catch) pr.catch(() => {});
         }
@@ -349,6 +364,7 @@
         let f = vid2.paused || vid2.currentTime < .02 ? -1 : vid2.currentTime * FPS2;
         if ((f < 0 && t > 3) && !manual) { manual = true; vid2.pause(); }   // couldn't play: step through instead
         if (manual) { f = Math.max(0, t - 3) * FPS2; if (!vid2.seeking) setFrame2(f); }
+        alignV2(Math.max(0, f));
         if (f >= F2_END - .3 || vid2.ended || t > 14) {
           vid2.pause(); setFrame2(F2_END);
           state = 'ext'; lock(false); jump(geom().endY);
@@ -372,6 +388,7 @@
       if (!done) {
         const k = clamp((now - t0) / dur), f = F2_END * (1 - k);
         if (!vid2.seeking && Math.abs(f - lastSeek) >= 1) { lastSeek = f; setFrame2(f); }
+        alignV2(f);
         if (k >= 1) {                                   // back in the cockpit: fade to the first shot, screens flick on again
           done = now; setFrame(F_END);
           vid2.classList.remove('now'); vid2.style.opacity = 0;
@@ -395,8 +412,8 @@
   function setExtInstant() {                           // menu jump past the intro: exterior shot, no animation
     loadV2();
     state = 'ext'; lock(false); setFrame(F_END); cockpitDark();
-    vid2.poster = 'poster2-end.jpg?v=1';
-    vid2.classList.add('now'); vid2.style.opacity = 1;
+    vid2.poster = 'poster2-end.jpg?v=2';
+    vid2.classList.add('now'); vid2.style.opacity = 1; alignV2(F2_END);
     const seekEnd = () => { if (state === 'ext') setFrame2(F2_END); };
     if (vid2.readyState >= 1) seekEnd(); else vid2.addEventListener('loadedmetadata', seekEnd, { once: true });
   }
@@ -404,7 +421,7 @@
   function toTop() {
     state = 'scrub'; lock(false);
     jump(0); cur = target = 0; lastF = -1; setFrame(0); update(0);
-    vid2.classList.add('now'); vid2.style.opacity = 0;
+    vid2.classList.add('now'); vid2.style.opacity = 0; alignV2(F2_END);
   }
 
   // ---- scroll handling ----

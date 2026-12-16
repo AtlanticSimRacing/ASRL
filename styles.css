@@ -251,6 +251,6 @@ html.static{scroll-behavior:auto}
 .cockpit.off .led{opacity:0;transition:opacity .12s}
 @keyframes crtoff{0%{opacity:1;transform:none;filter:none}35%{transform:scale(1,.012);filter:brightness(3)}70%{opacity:1;transform:scale(.03,.012);filter:brightness(5)}100%{opacity:0;transform:scale(0,0)}}
 
-#scene2{opacity:0;transition:opacity .4s ease}
+#scene2{opacity:0;transition:opacity .25s ease;transform-origin:0 0}
 #scene2.now{transition:none}
 .static #scene2{display:none}
