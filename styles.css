@@ -23,9 +23,15 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:15px}
 .brand-logo{display:block;height:30px;width:auto}
 .socials{display:flex;align-items:center;gap:8px;margin-right:6px}
-.soc{display:block;width:34px;height:34px;border-radius:50%;transition:transform .2s,filter .2s}
+.soc{position:relative;display:block;width:34px;height:34px;border-radius:50%;transition:transform .28s cubic-bezier(.34,1.56,.64,1),filter .2s;z-index:1}
 .soc img{display:block;width:100%;height:100%;border-radius:50%}
-.soc:hover,.soc:focus-visible{transform:translateY(-2px);filter:brightness(1.12)}
+.soc:hover,.soc:focus-visible{transform:scale(1.36);filter:brightness(1.06);z-index:3;outline:none}
+/* name label that pops in under the icon on hover */
+.soc::after{content:attr(aria-label);position:absolute;left:50%;top:calc(100% + 9px);transform:translate(-50%,-4px) scale(.85);opacity:0;pointer-events:none;white-space:nowrap;
+  font-family:var(--font-ui);font-size:12px;letter-spacing:.04em;line-height:1;color:#fff;background:rgba(14,18,26,.96);border:1px solid var(--line);border-radius:8px;padding:6px 9px;
+  transition:opacity .18s,transform .28s cubic-bezier(.34,1.56,.64,1)}
+.soc:hover::after,.soc:focus-visible::after{opacity:1;transform:translate(-50%,0) scale(calc(1/1.36))}
+@media (hover:none){.soc:hover::after{opacity:0}}
 @media (max-width:560px){.nav nav{gap:10px}.nav-about{display:none}.socials{gap:6px;margin-right:0}.soc{width:30px;height:30px}.pill{padding:6px 12px;font-size:13px}.brand-logo{height:24px}.nav{padding:0 12px}}
 @media (max-width:400px){.brand-logo{height:21px}.socials{gap:5px}.soc{width:28px;height:28px}.nav nav{gap:7px}.pill{padding:6px 10px;font-size:12.5px}}
 @media (max-width:340px){.brand-logo{height:17px}.socials{gap:3px}.soc{width:24px;height:24px}.nav nav{gap:5px}.pill{padding:5px 8px;font-size:12px}.nav{padding:0 8px}}
@@ -48,7 +54,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{top:auto;bottom:clamp(168px,22vh,210px)}
+.cap-hero{top:auto;bottom:clamp(124px,16vh,156px)}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
@@ -60,16 +66,16 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 
 .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
 .burn{position:relative;display:block}
-.cue-car{display:block;height:clamp(92px,14vh,124px);width:auto;filter:drop-shadow(0 0 4px #38cefc) drop-shadow(0 0 12px rgba(56,206,252,.8))}
+.cue-car{display:block;height:clamp(46px,7vh,62px);width:auto;filter:drop-shadow(0 0 4px #38cefc) drop-shadow(0 0 12px rgba(56,206,252,.8))}
 /* tyre smoke: puffs rise from the rear (top) corners of the car, which faces down the page */
 .smoke{position:absolute;top:11%;width:0;height:0;pointer-events:none}
 .smoke.l{left:9%}.smoke.r{right:9%}
-.smoke i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;opacity:0;
+.smoke i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;opacity:0;
   background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 70%);
   animation:puff 1.6s ease-out infinite;animation-delay:calc(var(--d)*1s);will-change:transform,opacity}
-@keyframes puff{0%{transform:translate(0,0) scale(.35);opacity:0}14%{opacity:1}100%{transform:translate(calc(var(--x)*1px),-54px) scale(2.3);opacity:0}}
-.cue-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding-left:.38em;white-space:nowrap;
-  font-size:clamp(16px,1.7vw,21px);letter-spacing:.38em;text-transform:uppercase;color:#fff;
+@keyframes puff{0%{transform:translate(0,0) scale(.35);opacity:0}14%{opacity:1}100%{transform:translate(calc(var(--x)*.6px),-34px) scale(2.3);opacity:0}}
+.cue-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding-left:.34em;white-space:nowrap;
+  font-size:clamp(13px,1.25vw,16px);letter-spacing:.34em;text-transform:uppercase;color:#fff;
   text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 18px rgba(0,11,26,.8);animation:cueglow 2.4s ease-in-out infinite}
 @keyframes cueglow{0%,100%{opacity:.82}50%{opacity:1}}
 
@@ -135,7 +141,7 @@ html.static{scroll-behavior:auto}
 
 /* EuroStyle for small UI labels */
 .eyebrow,.hud-foot,.nav-about{font-family:var(--font-ui);font-weight:400}
-.cue{font-family:"Eurostile",sans-serif;font-weight:700;font-style:italic}
+.cue{font-family:"Eurostile",sans-serif;font-weight:900;font-style:normal}
 
 /* dashboard */
 .hud-logo{display:block;height:clamp(24px,4vh,34px);width:auto;margin:0 auto 12px}
