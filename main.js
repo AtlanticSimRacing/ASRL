@@ -326,9 +326,9 @@
   let v2set = false;
   function loadV2() {
     if (v2set) return; v2set = true;
-    vid2.poster = 'poster2-start.jpg?v=7';
+    vid2.poster = 'poster2-start.jpg?v=8';
     vid2.preload = 'auto';
-    vid2.src = small ? 'intro2-sd.mp4?v=7' : 'intro2-hd.mp4?v=7';
+    vid2.src = small ? 'intro2-sd.mp4?v=8' : 'intro2-hd.mp4?v=8';
     vid2.load();
   }
   const setFrame2 = f => { if (vid2.readyState >= 1) { try { vid2.currentTime = Math.max(0, Math.min(f, F2_END)) / FPS2; } catch (e) {} } };
@@ -408,7 +408,7 @@
   function setExtInstant() {                           // menu jump past the intro: exterior shot, no animation
     loadV2();
     state = 'ext'; lock(false); setFrame(F_END); cockpitDark();
-    vid2.poster = 'poster2-end.jpg?v=7';
+    vid2.poster = 'poster2-end.jpg?v=8';
     vid2.classList.add('now'); vid2.style.opacity = 1;
     const seekEnd = () => { if (state === 'ext') setFrame2(F2_END); };
     if (vid2.readyState >= 1) seekEnd(); else vid2.addEventListener('loadedmetadata', seekEnd, { once: true });
