@@ -104,6 +104,8 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 
 /* content blocks */
 .block{padding:clamp(48px,8vw,96px) 0;position:relative}
+#why{padding-top:clamp(36px,5vw,64px);padding-bottom:0}
+#why .big{margin-bottom:0}
 #about{padding-top:clamp(28px,4vw,56px);scroll-margin-top:36px}
 .wrap{width:min(1080px,100% - 40px);margin:0 auto}
 .center{text-align:center}
@@ -145,7 +147,7 @@ html.static{scroll-behavior:auto}
 /* about + join */
 #about .eyebrow{font-size:clamp(16px,1.6vw,21px);margin-bottom:18px}
 .lead+.lead{margin-top:1.1em}
-#about .big{font-size:clamp(1.5rem,4.1vw,3rem)}
+#about .big,#why .big{font-size:clamp(1.5rem,4.1vw,3rem)}
 
 /* contact page */
 .page-contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
@@ -174,3 +176,5 @@ html.static{scroll-behavior:auto}
 
 .cue:hover .cue-car,.cue:focus-visible .cue-car{filter:drop-shadow(0 0 6px #38cefc) drop-shadow(0 0 20px rgba(56,206,252,1))}
 .cue:focus-visible{outline:none}
+
+.inline-logo{display:inline-block;height:.95em;width:auto;vertical-align:-.12em;margin-left:.12em}
