@@ -36,16 +36,42 @@
     ledBox.appendChild(d); leds.push(d);
   }
 
+  // live Discord member count (falls back to the last known number if Discord can't be reached)
+  const mCount = $('#mCount'), GOAL = 500;
+  let lastE = 0;
+  try { const c = JSON.parse(localStorage.getItem('asr_members') || 'null'); if (c && c.n > 0) { mCount.dataset.count = c.n; mCount.dataset.suffix = ''; mCount.textContent = fmt0(c.n); } } catch (e) {}
+  function fmt0(n) { return n.toLocaleString('en-US'); }
+  function fetchMembers() {
+    const m = (LINKS.discord || '').match(/(?:invite|discord\.gg)\/([\w-]+)/);
+    if (!m || !window.fetch) return;
+    const ctl = window.AbortController ? new AbortController() : null;
+    const to = setTimeout(() => ctl && ctl.abort(), 7000);
+    fetch('https://discord.com/api/v9/invites/' + m[1] + '?with_counts=true', ctl ? { signal: ctl.signal } : {})
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(j => {
+        const n = +j.approximate_member_count;
+        if (!(n > 0)) return;
+        mCount.dataset.count = n; mCount.dataset.suffix = '';
+        try { localStorage.setItem('asr_members', JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+        setStats(lastE || (state === 'open' ? 1 : 0));
+      })
+      .catch(() => {}).finally(() => clearTimeout(to));
+  }
+
   // dash read-outs count up with the story (e = 0..1)
   const fmt = n => n.toLocaleString('en-US');
   function setStats(e) {
     counters.forEach(el => {
       const t = Math.round(+el.dataset.count * e);
-      const s = fmt(t) + (t >= +el.dataset.count ? (el.dataset.suffix || '') : '');
+      const s = (el.dataset.prefix || '') + fmt(t) + (t >= +el.dataset.count ? (el.dataset.suffix || '') : '');
       if (el.textContent !== s) el.textContent = s;
     });
-    gArc.setAttribute('stroke-dasharray', (75 * .82 * e).toFixed(2) + ' 100');
+    gArc.setAttribute('stroke-dasharray', (75 * clamp(+mCount.dataset.count / GOAL) * e).toFixed(2) + ' 100');
+    lastE = e;
   }
+
+  addEventListener('load', () => setTimeout(fetchMembers, 200), { once: true });
+  if (document.readyState === 'complete') setTimeout(fetchMembers, 200);
 
   // ---- reduced motion: static HUD, no scroll story ----
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -89,7 +115,7 @@
 
   function update(pv) {
     vid.style.opacity = shade.style.opacity = 1 - seg(pv, .6, .76);
-    cue.style.opacity = 1 - seg(pv, 0, .03);
+    cue.style.opacity = 1 - seg(pv, .29, .335);   // title, body and scroll cue stay until the hand-over
 
     caps.forEach(c => {
       const a = +c.dataset.a, b = +c.dataset.b;
