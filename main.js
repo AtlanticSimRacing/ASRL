@@ -161,7 +161,7 @@
       if (zoomI >= 0) {
         const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
-        ts = W < 700 ? clamp(.5 * W / w, 1.6, 2.6) : 1.28;
+        ts = W < 700 ? clamp(.35 * W / w, 1.4, 2.0) : 1.05;
         tx = -px * ts; ty = -py * ts;
         const lx = (ts - 1) * W / 2, ly = (ts - 1) * H / 2;
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
@@ -348,6 +348,8 @@
   const playIntro = () => { if (state === 'scrub') startForward(); };
   cue.addEventListener('click', playIntro);
   cue.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); playIntro(); } });
+
+  $('#backBtn').addEventListener('click', e => { e.stopPropagation(); if (state === 'open') startReverse(); });
 
   // menu links jump past the intro without playing it; the logo goes back to the start
   document.addEventListener('click', e => {
