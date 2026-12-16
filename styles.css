@@ -244,3 +244,8 @@ html.static{scroll-behavior:auto}
 .scr-l .bstat{width:calc(50% - var(--cu)*2);padding:calc(var(--cu)*3.5) 0;gap:calc(var(--cu)*3);box-sizing:border-box}
 .scr-l .k{font-size:calc(var(--cu)*3.7);letter-spacing:.1em}
 .scr-l .v{font-size:calc(var(--cu)*9)}
+
+/* power-down when we leave the car */
+.cockpit.off .scr.on{animation:crtoff .5s ease-in forwards}
+.cockpit.off .led{opacity:0;transition:opacity .12s}
+@keyframes crtoff{0%{opacity:1;transform:none;filter:none}35%{transform:scale(1,.012);filter:brightness(3)}70%{opacity:1;transform:scale(.03,.012);filter:brightness(5)}100%{opacity:0;transform:scale(0,0)}}

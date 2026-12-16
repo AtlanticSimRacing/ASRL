@@ -130,7 +130,8 @@
     setStats(seg(pv, .83, .95));
     const n = Math.floor(10 * seg(pv, .82, .95) + .001);
     leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
-    shake = seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
+    shake = state === 'reverse' ? 0 : seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
+    focus = pv >= .82 && state !== 'reverse';
     landed = pv >= PV_END - .005 && state !== 'reverse';
     cockpit.classList.toggle('live', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
@@ -151,23 +152,32 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let shake = 0, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let shake = 0, focus = false, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
     let tx = 0, ty = 0, ts = 1;
     if (landed) {
+      // base view: once the screens are on, ease in slightly so they become the focal point
+      let bs = 1.045, bx = 0, by = 0;
+      if (focus) {
+        const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
+        bs = W < 700 ? 1.7 : 1.22;
+        const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
+        bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);
+      }
       if (zoomI >= 0) {
         const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
         ts = W < 700 ? clamp(.35 * W / w, 1.4, 2.0) : 1.05;
+        if (focus) ts = Math.max(ts, bs * (W < 700 ? 1.15 : 1.05));
         tx = -px * ts; ty = -py * ts;
         const lx = (ts - 1) * W / 2, ly = (ts - 1) * H / 2;
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
       } else {
-        ts = 1.045;
-        tx = -mx * W * .02; ty = -my * H * .02;
+        ts = bs;
+        tx = bx - mx * W * .02; ty = by - my * H * .02;
       }
     }
     const k = zoomI >= 0 ? .12 : .08;
@@ -175,10 +185,11 @@
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
     let jx = 0, jy = 0;
-    if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * 3.2; jy = (Math.random() - .5) * 2 * shake * 3.2; }
+    if (state === 'reverse') shake = 0;
+    if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * 1.1; jy = (Math.random() - .5) * 2 * shake * 1.1; }
     world.style.setProperty('--cx', (cx + jx).toFixed(2) + 'px');
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
-    nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * 2).toFixed(1)}px)` : '';
+    nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .7).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
     if (!idle || shake > .01) camRaf = requestAnimationFrame(camLoop);
   };
@@ -275,12 +286,16 @@
     vid.pause();
     const t0 = performance.now();
     let out0 = 0, lastSeek = -9;
-    const T1 = 1000;                                   // HUD fades out first, then the car rewinds
+    const T1 = 600;                                    // screens + lights shut off first (no rumble), then the car rewinds
+    let cut = false;
+    cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = false; nav.style.transform = '';
+    if (!camRaf) camRaf = requestAnimationFrame(camLoop);
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
     const tick = now => {
       if (state !== 'reverse') return;
       const el = now - t0;
-      if (el < T1) update(PV_OPEN - (PV_OPEN - PV_END) * easeOut(el / T1));
+      if (el < T1) { /* screens powering down */ }
+      else if (!cut) { cut = true; update(PV_END); cockpit.classList.remove('off'); }
       else if (!out0) {
         const k = clamp((el - T1) / dur);
         const f = F_END - (F_END - F_DOOR) * k;
