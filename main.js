@@ -140,20 +140,21 @@
 
   // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
   const VW = 1872, VH = 1104;
-  let fr = { s: 1, ox: 0, oy: 0 }, v2a = { k: 1, tx: 0, ty: 0 };
+  let fr = { s: 1, ox: 0, oy: 0 }, v2a = { kx: 1, ky: 1, tx: 0, ty: 0 };
   function layout() {
     const W = sticky.clientWidth, H = sticky.clientHeight;
     const portrait = matchMedia('(max-aspect-ratio: 9/10)').matches;
     const s = portrait ? Math.min(W / VW, H / VH) : Math.max(W / VW, H / VH);
     const ox = (W - VW * s) * .5, oy = (H - VH * s) * (portrait ? .5 : .55);
     fr = { s, ox, oy };
-    // where clip 2's first frame must sit so its cockpit lines up with the last frame of clip 1 (measured: scale .9027, offset 42.3/71.0 in clip-1 pixels)
+    // where clip 2's first frame must sit so it lies exactly on clip 1's last frame
+    // (dense-registered: x scale .8707, y scale .9979, offset 76.0 / 42.6 in clip-1 pixels)
     {
       const q = matchMedia('(max-aspect-ratio: 9/10)').matches;
       const s2 = q ? Math.min(W / 1920, H / 1080) : Math.max(W / 1920, H / 1080);
       const ox2 = (W - 1920 * s2) * .5, oy2 = (H - 1080 * s2) * (q ? .5 : .55);
-      const kk = s * .9027 / s2;
-      v2a = { k: kk, tx: ox + s * 42.3 - kk * ox2, ty: oy + s * 71.0 - kk * oy2 };
+      const kx = s * .8707 / s2, ky = s * .9979 / s2;
+      v2a = { kx, ky, tx: ox + s * 76.0 - kx * ox2, ty: oy + s * 42.6 - ky * oy2 };
     }
     cockpit.style.cssText = `left:${ox}px;top:${oy}px;width:${VW * s}px;height:${VH * s}px;--cu:${s}px`;
   }
@@ -325,17 +326,17 @@
   let v2set = false;
   function loadV2() {
     if (v2set) return; v2set = true;
-    vid2.poster = 'poster2-start.jpg?v=2';
+    vid2.poster = 'poster2-start.jpg?v=3';
     vid2.preload = 'auto';
-    vid2.src = small ? 'intro2-sd.mp4?v=2' : 'intro2-hd.mp4?v=2';
+    vid2.src = small ? 'intro2-sd.mp4?v=3' : 'intro2-hd.mp4?v=3';
     vid2.load();
   }
   const setFrame2 = f => { if (vid2.readyState >= 1) { try { vid2.currentTime = Math.max(0, Math.min(f, F2_END)) / FPS2; } catch (e) {} } };
   // clip 2 starts lined up with clip 1's last frame, then the correction eases away as the camera leaves the car
   function alignV2(f) {
-    const u = smooth(clamp((f - 18) / 30));
+    const u = smooth(clamp((f - 12) / 34));
     vid2.style.transformOrigin = '0 0';
-    vid2.style.transform = u >= 1 ? '' : `translate(${(v2a.tx * (1 - u)).toFixed(2)}px,${(v2a.ty * (1 - u)).toFixed(2)}px) scale(${(1 + (v2a.k - 1) * (1 - u)).toFixed(5)})`;
+    vid2.style.transform = u >= 1 ? '' : `translate(${(v2a.tx * (1 - u)).toFixed(2)}px,${(v2a.ty * (1 - u)).toFixed(2)}px) scale(${(1 + (v2a.kx - 1) * (1 - u)).toFixed(5)},${(1 + (v2a.ky - 1) * (1 - u)).toFixed(5)})`;
   }
   function cockpitDark() { update(PV_END); cockpit.classList.remove('off'); }
   function leaveCockpit() {                           // screens power down, camera settles back
@@ -412,7 +413,7 @@
   function setExtInstant() {                           // menu jump past the intro: exterior shot, no animation
     loadV2();
     state = 'ext'; lock(false); setFrame(F_END); cockpitDark();
-    vid2.poster = 'poster2-end.jpg?v=2';
+    vid2.poster = 'poster2-end.jpg?v=3';
     vid2.classList.add('now'); vid2.style.opacity = 1; alignV2(F2_END);
     const seekEnd = () => { if (state === 'ext') setFrame2(F2_END); };
     if (vid2.readyState >= 1) seekEnd(); else vid2.addEventListener('loadedmetadata', seekEnd, { once: true });
