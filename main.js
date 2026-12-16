@@ -1,12 +1,6 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const seg = (p, a, b) => clamp((p - a) / (b - a));
-  const smooth = t => t * t * (3 - 2 * t);
-  const cubicIn = t => t * t * t;
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const lerpLog = (a, b, t) => Math.exp(lerp(Math.log(a), Math.log(b), t));
 
   // ---- links from config.js ----
   const LINKS = window.ASR_LINKS || {};
@@ -22,97 +16,99 @@
   }), { threshold: .15 });
   $$('.reveal').forEach(el => io.observe(el));
 
-  // ---- elements ----
-  const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
-  const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), bar = $('#bar'), cue = $('#cue');
-  const caps = $$('.cap');
-  const NS = 'http://www.w3.org/2000/svg';
+  // ---- page progress bar ----
+  const bar = $('#bar');
+  let barTick = 0;
+  const drawBar = () => {
+    barTick = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0).toFixed(2) + '%';
+  };
+  addEventListener('scroll', () => { if (!barTick) barTick = requestAnimationFrame(drawBar); }, { passive: true });
+  addEventListener('resize', drawBar);
+  drawBar();
 
-  // LEDs: 4 green, 4 red, 4 blue
-  const ledBox = $('#leds'); const leds = [];
+  // ---- dashboard lights: 4 green, 4 red, 4 blue ----
+  const ledBox = $('#leds'), leds = [];
   for (let i = 0; i < 12; i++) {
     const d = document.createElement('i');
     d.className = 'led ' + (i < 4 ? 'g' : i < 8 ? 'r' : 'b');
     ledBox.appendChild(d); leds.push(d);
   }
+  const lightUp = instant => leds.forEach((l, i) => instant ? l.classList.add('on') : setTimeout(() => l.classList.add('on'), 700 + i * 70));
 
-  // ---- reduced motion: static HUD, no scroll story ----
+  // ---- the door ----
+  const stage = $('#stage'), vid = $('#scene'), openBtn = $('#openBtn'), doorHit = $('.door-hit');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    document.documentElement.classList.add('static');
-    leds.forEach(l => l.classList.add('on'));
-    return;
-  }
+  const KEY = 'asr_door_open';
+  let state = 'idle', startedAt = 0, loaded = false;
 
-  // ---- video scrub: scroll progress -> frame of intro.mp4 (24 fps, 93 frames) ----
-  // [scroll progress, frame]: car in the pits -> door opens (.34-.5, matches the captions) -> into the cockpit
-  const FPS = 24;
-  const MAP = [[0, 0], [.34, 38], [.5, 62], [.76, 92]];
-  const frameAt = p => {
-    let i = 0;
-    while (i < MAP.length - 2 && p > MAP[i + 1][0]) i++;
-    const [p0, f0] = MAP[i], [p1, f1] = MAP[i + 1];
-    return lerp(f0, f1, clamp((p - p0) / (p1 - p0)));
+  const slowLink = (() => {
+    const c = navigator.connection;
+    return !!c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''));
+  })();
+
+  // small screens and data-saver get the lighter video
+  const videoSrc = () => (innerWidth <= 900 || slowLink) ? 'intro-sd.mp4?v=1' : 'intro-hd.mp4?v=1';
+  const loadVideo = () => {
+    if (loaded) return;
+    loaded = true;
+    vid.src = videoSrc();
+    vid.preload = 'auto';
+    vid.load();
   };
-  let lastT = -1;
-  const seek = p => {
-    const t = frameAt(p) / FPS;
-    if (Math.abs(t - lastT) < 0.5 / FPS) return;
-    lastT = t;
-    if (vid.readyState >= 1) vid.currentTime = t;
-  };
-  // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
-  const prime = () => { const pr = vid.play(); if (pr && pr.then) pr.then(() => vid.pause()).catch(() => {}); vid.pause(); };
-  vid.addEventListener('loadeddata', () => { prime(); lastT = -1; seek(cur < 0 ? 0 : cur); }, { once: true });
-  addEventListener('touchstart', prime, { once: true, passive: true });
-
-  function update(p) {
-    seek(p);
-
-    vid.style.opacity = shade.style.opacity = 1 - seg(p, .6, .76);
-    cue.style.opacity = 1 - seg(p, 0, .05);
-    bar.style.width = (p * 100).toFixed(2) + '%';
-
-    // captions
-    caps.forEach(c => {
-      const a = +c.dataset.a, b = +c.dataset.b;
-      const vin = smooth(seg(p, a, a + .04)), vout = smooth(seg(p, b - .04, b));
-      c.style.opacity = (vin * (1 - vout)).toFixed(3);
-      c.style.transform = `translateY(${((1 - vin) * 22 - vout * 22).toFixed(1)}px)`;
+  // quietly fetch the video once the page is done loading, so the click starts instantly
+  if (!slowLink && !reduced) {
+    addEventListener('load', () => {
+      if (window.requestIdleCallback) requestIdleCallback(loadVideo, { timeout: 2500 });
+      else setTimeout(loadVideo, 1200);
     });
-
-    // HUD
-    const ho = smooth(seg(p, .7, .82));
-    hud.style.opacity = ho;
-    hud.style.transform = `scale(${(1.3 - .3 * smooth(seg(p, .7, .86))).toFixed(4)})`;
-    hud.style.pointerEvents = ho > .9 ? 'auto' : 'none';
-    if (ho > .5) hud.removeAttribute('inert'); else hud.setAttribute('inert', '');
-
-    const hh = smooth(seg(p, .8, .87));
-    hudHead.style.opacity = hh; hudHead.style.transform = `translateY(${((1 - hh) * 14).toFixed(1)}px)`;
-    tiles.forEach((t, i) => {
-      const v = smooth(seg(p, .83 + i * .025, .91 + i * .025));
-      t.style.opacity = v; t.style.transform = `translateY(${((1 - v) * 28).toFixed(1)}px)`;
-    });
-    const n = Math.floor(12 * seg(p, .78, .95) + .001);
-    leds.forEach((l, i) => l.classList.toggle('on', i < n));
   }
 
-  // ---- smoothed scroll loop ----
-  let target = 0, cur = -1, raf = 0;
-  const read = () => {
-    const total = stage.offsetHeight - innerHeight;
-    target = clamp(-stage.getBoundingClientRect().top / total);
-    if (!raf) raf = requestAnimationFrame(loop);
+  const showMenu = instant => {
+    if (state === 'open') return;
+    state = 'open';
+    stage.classList.remove('opening');
+    stage.classList.add('open');
+    try { vid.pause(); } catch (e) {}
+    lightUp(instant);
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   };
-  function loop() {
-    raf = 0;
-    cur = cur < 0 ? target : cur + (target - cur) * .14;
-    if (Math.abs(target - cur) < .0002) cur = target;
-    update(cur);
-    if (cur !== target) raf = requestAnimationFrame(loop);
-  }
-  addEventListener('scroll', read, { passive: true });
-  addEventListener('resize', read);
-  read();
+
+  const openDoor = () => {
+    if (state !== 'idle') return;
+    if (reduced) { showMenu(); return; }
+    state = 'opening';
+    startedAt = performance.now();
+    stage.classList.add('opening');
+    loadVideo();
+
+    let playing = false, watchdog = 0;
+    const finish = () => { clearTimeout(watchdog); showMenu(); };
+    vid.addEventListener('ended', finish, { once: true });
+    vid.addEventListener('error', finish, { once: true });
+    vid.addEventListener('playing', () => {
+      playing = true;
+      stage.classList.add('playing');
+      clearTimeout(watchdog);
+      // safety net: never leave the visitor stuck if the video stalls part-way
+      watchdog = setTimeout(finish, ((vid.duration || 4) + 3) * 1000);
+    }, { once: true });
+    // if the video can't start within a few seconds, go straight to the menu
+    watchdog = setTimeout(() => { if (!playing) finish(); }, 4500);
+
+    const p = vid.play();
+    if (p && p.catch) p.catch(finish);
+  };
+
+  openBtn.addEventListener('click', openDoor);
+  doorHit.addEventListener('click', openDoor);
+  // tap / click / Esc while it plays = skip to the menu
+  stage.addEventListener('click', () => { if (state === 'opening' && performance.now() - startedAt > 700) showMenu(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && state === 'opening') showMenu(); });
+
+  // coming back (e.g. from the Contact page) goes straight to the menu, no replay
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) showMenu(true);
 })();

@@ -11,7 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261215f">
+<link rel="preload" as="image" imagesrcset="poster-sd.jpg 1280w, poster-hd.jpg 2560w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261215g">
 </head>
 <body>
 
@@ -43,31 +44,46 @@
 
 <main id="top">
 
-  <!-- ============ SCROLL STAGE: car → door → dashboard HUD ============ -->
+  <!-- ============ INTRO: car in the pits -> open the door -> dashboard menu ============ -->
   <section id="stage" class="stage" aria-label="Atlantic Sim Racing intro">
-    <div class="sticky">
-      <div class="bg" aria-hidden="true"></div>
+    <div class="bg" aria-hidden="true"></div>
 
-      <video id="scene" class="scene" src="intro-2560.mp4?v=1" poster="poster-2560.jpg?v=1" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <div class="shade" id="shade" aria-hidden="true"></div>
+    <!-- same shape as the video frame; sized like "cover" so the glow always sits on the door -->
+    <div class="media" id="media" aria-hidden="true">
+      <img class="still" src="poster-sd.jpg" srcset="poster-sd.jpg 1280w, poster-hd.jpg 2560w" sizes="100vw" width="1872" height="1104" alt="" fetchpriority="high" decoding="async">
+      <video id="scene" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+      <svg class="doorfx" id="doorfx" viewBox="0 0 1872 1104">
+        <defs><path id="doorShape" d="M706 398 L975 394 L1042 466 L1080 482 L1078 560 L1070 640 L1050 666 L770 668 L738 648 L728 612 L708 500 Z"/></defs>
+        <g class="pulse">
+          <use href="#doorShape" class="dg-fill"/>
+          <use href="#doorShape" class="dg dg-1"/>
+          <use href="#doorShape" class="dg dg-2"/>
+          <use href="#doorShape" class="dg dg-3"/>
+        </g>
+        <circle class="ring" cx="748" cy="520" r="13"/>
+        <circle class="ring r2" cx="748" cy="520" r="13"/>
+        <circle class="knob" cx="748" cy="520" r="8"/>
+        <use href="#doorShape" class="door-hit"/>
+      </svg>
+    </div>
+    <div class="shade" id="shade" aria-hidden="true"></div>
 
-      <!-- captions -->
-      <div class="cap cap-hero" data-a="-0.05" data-b="0.14">
-        <h1>Atlantic Canadian<br>Sim Racing</h1>
-        <p class="sub">An Online Community of Sim Racers from Atlantic Canada and Beyond</p>
-      </div>
+    <div class="cap cap-hero" id="hero">
+      <h1>Atlantic Canadian<br>Sim Racing</h1>
+      <p class="sub">An Online Community of Sim Racers from Atlantic Canada and Beyond</p>
+    </div>
 
-      <div class="cue" id="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    <button class="open-btn" id="openBtn" type="button"><span>Open the door</span></button>
 
-      <!-- HUD -->
-      <div class="hud" id="hud">
-        <div class="dash">
-          <div class="leds" id="leds" aria-hidden="true"></div>
-          <div class="hud-head" id="hudHead">
-            <img class="hud-logo" src="asrl-wordmark-white.png" alt="ASRL Sim Racing League" width="700" height="144">
-            <h2>Welcome to the Grid</h2>
-          </div>
-          <div class="tiles">
+    <!-- dashboard menu (shown once the door has opened) -->
+    <div class="hud" id="hud">
+      <div class="dash">
+        <div class="leds" id="leds" aria-hidden="true"></div>
+        <div class="hud-head" id="hudHead">
+          <img class="hud-logo" src="asrl-wordmark-white.png" alt="ASRL Sim Racing League" width="700" height="144">
+          <h2>Welcome to the Grid</h2>
+        </div>
+        <div class="tiles">
             <a class="tile" style="--c:#ff4d3d" data-link="youtube" href="#join">
               <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></span>
               <strong>Watch Live</strong><span>Catch the races on YouTube</span>
@@ -80,7 +96,6 @@
               <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
               <strong>Contact Us</strong><span>Questions, feedback or ideas</span>
             </a>
-          </div>
         </div>
       </div>
     </div>
@@ -110,10 +125,11 @@
 </main>
 
 <footer class="foot">
+  <p><a class="foot-link" href="contact.html">Contact us</a></p>
   <p>© <span id="year">2026</span> Atlantic Sim Racing. Not affiliated with iRacing.com Motorsport Simulations, LLC.</p>
 </footer>
 
-<script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261215f"></script>
+<script src="config.js?v=20261215g"></script>
+<script src="main.js?v=20261215g"></script>
 </body>
 </html>
