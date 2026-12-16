@@ -44,75 +44,203 @@
     return;
   }
 
-  // ---- video scrub: scroll progress -> frame of intro.mp4 (24 fps, 93 frames) ----
-  // [scroll progress, frame]: car in the pits -> door opens (.34-.5, matches the captions) -> into the cockpit
-  const FPS = 24;
-  const MAP = [[0, 0], [.34, 38], [.5, 62], [.76, 92]];
-  const frameAt = p => {
-    let i = 0;
-    while (i < MAP.length - 2 && p > MAP[i + 1][0]) i++;
-    const [p0, f0] = MAP[i], [p1, f1] = MAP[i + 1];
-    return lerp(f0, f1, clamp((p - p0) / (p1 - p0)));
+  // ---- story: scroll scrubs the car in; at the door, the rest plays on its own; scroll up to rewind ----
+  const FPS = 24, F_DOOR = 38, F_END = 92;
+  const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;   // "story position" used by the HUD / caption timings
+  const TAIL_MS = 900;                                 // HUD + LEDs settle after the video ends
+  const REV_SPEED = 1.7;                               // rewind plays a bit faster than real time
+  const pvOfFrame = f =>
+    f <= F_DOOR ? PV_DOOR * f / F_DOOR :
+    f <= 62 ? PV_DOOR + (f - F_DOOR) / 24 * .16 :
+    .5 + (Math.min(f, F_END) - 62) / 30 * .26;
+
+  let state = 'scrub';        // scrub | forward | reverse | open
+  let ready = false, justRev = false;
+  let target = 0, cur = 0, raf = 0;
+  const busy = () => state === 'forward' || state === 'reverse';
+  const geom = () => {
+    const top = stage.getBoundingClientRect().top + scrollY;
+    const total = stage.offsetHeight - innerHeight;
+    return { top, total, lockY: top + total };
   };
-  let lastT = -1;
-  const seek = p => {
-    const t = frameAt(p) / FPS;
-    if (Math.abs(t - lastT) < 0.5 / FPS) return;
-    lastT = t;
-    if (vid.readyState >= 1) vid.currentTime = t;
-  };
-  // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
-  const prime = () => { const pr = vid.play(); if (pr && pr.then) pr.then(() => vid.pause()).catch(() => {}); vid.pause(); };
-  vid.addEventListener('loadeddata', () => { prime(); lastT = -1; seek(cur < 0 ? 0 : cur); }, { once: true });
-  addEventListener('touchstart', prime, { once: true, passive: true });
+  const jump = y => scrollTo({ top: y, left: 0, behavior: 'instant' });
+  const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
 
-  function update(p) {
-    seek(p);
+  function update(pv) {
+    vid.style.opacity = shade.style.opacity = 1 - seg(pv, .6, .76);
+    cue.style.opacity = 1 - seg(pv, 0, .03);
+    bar.style.width = (clamp(pv / PV_OPEN) * 100).toFixed(2) + '%';
 
-    vid.style.opacity = shade.style.opacity = 1 - seg(p, .6, .76);
-    cue.style.opacity = 1 - seg(p, 0, .05);
-    bar.style.width = (p * 100).toFixed(2) + '%';
-
-    // captions
     caps.forEach(c => {
       const a = +c.dataset.a, b = +c.dataset.b;
-      const vin = smooth(seg(p, a, a + .04)), vout = smooth(seg(p, b - .04, b));
+      const vin = smooth(seg(pv, a, a + .04)), vout = smooth(seg(pv, b - .04, b));
       c.style.opacity = (vin * (1 - vout)).toFixed(3);
       c.style.transform = `translateY(${((1 - vin) * 22 - vout * 22).toFixed(1)}px)`;
     });
 
-    // HUD
-    const ho = smooth(seg(p, .7, .82));
+    const ho = smooth(seg(pv, .7, .82));
     hud.style.opacity = ho;
-    hud.style.transform = `scale(${(1.3 - .3 * smooth(seg(p, .7, .86))).toFixed(4)})`;
+    hud.style.transform = `scale(${(1.3 - .3 * smooth(seg(pv, .7, .86))).toFixed(4)})`;
     hud.style.pointerEvents = ho > .9 ? 'auto' : 'none';
     if (ho > .5) hud.removeAttribute('inert'); else hud.setAttribute('inert', '');
 
-    const hh = smooth(seg(p, .8, .87));
+    const hh = smooth(seg(pv, .8, .87));
     hudHead.style.opacity = hh; hudHead.style.transform = `translateY(${((1 - hh) * 14).toFixed(1)}px)`;
     tiles.forEach((t, i) => {
-      const v = smooth(seg(p, .83 + i * .025, .91 + i * .025));
+      const v = smooth(seg(pv, .83 + i * .025, .91 + i * .025));
       t.style.opacity = v; t.style.transform = `translateY(${((1 - v) * 28).toFixed(1)}px)`;
     });
-    const n = Math.floor(12 * seg(p, .78, .95) + .001);
+    const n = Math.floor(12 * seg(pv, .78, .95) + .001);
     leds.forEach((l, i) => l.classList.toggle('on', i < n));
   }
 
-  // ---- smoothed scroll loop ----
-  let target = 0, cur = -1, raf = 0;
-  const read = () => {
-    const total = stage.offsetHeight - innerHeight;
-    target = clamp(-stage.getBoundingClientRect().top / total);
-    if (!raf) raf = requestAnimationFrame(loop);
-  };
+  // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
+  const prime = () => { if (state !== 'scrub') return; const pr = vid.play(); if (pr && pr.then) pr.then(() => { if (state === 'scrub') vid.pause(); }).catch(() => {}); vid.pause(); };
+  vid.addEventListener('loadeddata', () => { prime(); drawScrub(); }, { once: true });
+  addEventListener('touchstart', prime, { once: true, passive: true });
+
+  // ---- scrub phase (scroll position -> frame 0..38) ----
+  let lastF = -1;
+  function drawScrub() {
+    const f = F_DOOR * cur;
+    if (Math.abs(f - lastF) >= .5) { lastF = f; setFrame(f); }
+    update(PV_DOOR * cur);
+  }
   function loop() {
     raf = 0;
-    cur = cur < 0 ? target : cur + (target - cur) * .14;
-    if (Math.abs(target - cur) < .0002) cur = target;
-    update(cur);
-    if (cur !== target) raf = requestAnimationFrame(loop);
+    cur += (target - cur) * .16;
+    if (Math.abs(target - cur) < .0005) cur = target;
+    drawScrub();
+    if (cur !== target && state === 'scrub') raf = requestAnimationFrame(loop);
   }
-  addEventListener('scroll', read, { passive: true });
-  addEventListener('resize', read);
-  read();
+
+  // ---- automatic phases ----
+  function lock(on) { document.documentElement.style.touchAction = on ? 'none' : ''; }
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+  function startForward() {
+    if (busy()) return;
+    state = 'forward'; lock(true);
+    const g = geom(); jump(g.lockY);
+    const f0 = clamp(F_DOOR * cur, 0, F_DOOR);
+    const t0 = performance.now();
+    let manual = false, tailAt = 0, startT = f0 / FPS;
+    setFrame(f0);
+    const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {});
+    const tick = now => {
+      if (state !== 'forward') return;
+      const el = (now - t0) / 1000;
+      let f;
+      if (!tailAt) {
+        const playing = !manual && !vid.paused && vid.currentTime > startT + .03;
+        if (playing) f = vid.currentTime * FPS;
+        else {
+          f = f0 + el * FPS;
+          if (el > .6) {                     // video isn't actually playing: drive it by seeking
+            if (!manual) { manual = true; vid.pause(); }
+            if (!vid.seeking) setFrame(Math.min(f, F_END));
+          }
+        }
+        if (f >= F_END - .3 || vid.ended || el > 8) { tailAt = now; vid.pause(); setFrame(F_END); f = F_END; }
+        update(pvOfFrame(f));
+      }
+      if (tailAt) {
+        const k = easeOut(clamp((now - tailAt) / TAIL_MS));
+        update(PV_END + (PV_OPEN - PV_END) * k);
+        if (k >= 1) { state = 'open'; lock(false); update(PV_OPEN); return; }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function startReverse() {
+    if (busy()) return;
+    state = 'reverse'; lock(true);
+    jump(geom().lockY);
+    vid.pause();
+    const t0 = performance.now();
+    const T1 = 600;                                   // HUD fades out first, then the car rewinds
+    const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
+    const tick = now => {
+      if (state !== 'reverse') return;
+      const el = now - t0;
+      if (el < T1) update(PV_OPEN - (PV_OPEN - PV_END) * easeOut(el / T1));
+      else {
+        const k = clamp((el - T1) / dur);
+        const f = F_END - (F_END - F_DOOR) * k;
+        if (!vid.seeking) setFrame(f);
+        update(pvOfFrame(f));
+        if (k >= 1) {
+          state = 'scrub'; lock(false); justRev = true;
+          cur = target = 1; lastF = -1; setFrame(F_DOOR); update(PV_DOOR);
+          return;
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function setOpenInstant() {
+    state = 'open'; lock(false); setFrame(F_END); update(PV_OPEN);
+  }
+  function toTop() {
+    state = 'scrub'; justRev = false; lock(false);
+    jump(0); cur = target = 0; lastF = -1; setFrame(0); update(0);
+  }
+
+  // ---- scroll handling ----
+  const nearEnd = () => { const g = geom(); return scrollY >= g.lockY - g.total * .02; };
+  function onScroll() {
+    const g = geom();
+    if (busy()) { if (Math.abs(scrollY - g.lockY) > 1) jump(g.lockY); return; }
+    if (state === 'open') {
+      if (scrollY < g.lockY - 2 && ready) { jump(g.lockY); startReverse(); }
+      return;
+    }
+    target = clamp((scrollY - g.top) / g.total);
+    if (!ready) { if (scrollY > g.lockY + 2) setOpenInstant(); }
+    else if (scrollY > g.lockY + 2 || (target >= .985 && !justRev)) { startForward(); return; }
+    if (target < .9) justRev = false;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+
+  // while the animation plays, hold the page still; at the door, a scroll-down starts it
+  addEventListener('wheel', e => {
+    if (busy()) { e.preventDefault(); return; }
+    if (state === 'scrub' && ready && e.deltaY > 0 && nearEnd()) { e.preventDefault(); startForward(); }
+  }, { passive: false });
+  let ty = 0;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (busy()) { if (e.cancelable) e.preventDefault(); return; }
+    if (state === 'scrub' && ready && ty - e.touches[0].clientY > 12 && nearEnd() && e.cancelable) { e.preventDefault(); startForward(); }
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    const k = e.key, keys = [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'];
+    if (!keys.includes(k) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (busy()) { e.preventDefault(); return; }
+    if (state === 'scrub' && ready && [' ', 'PageDown', 'ArrowDown', 'End'].includes(k) && nearEnd()) { e.preventDefault(); startForward(); }
+  });
+
+  // menu links jump past the intro without playing it; the logo goes back to the start
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href');
+    if (busy()) { e.preventDefault(); return; }
+    if (id === '#top' || id === '#') { e.preventDefault(); toTop(); return; }
+    const t = document.querySelector(id);
+    if (!t) return;
+    if (state === 'scrub' || scrollY < geom().lockY - 2) {
+      e.preventDefault(); setOpenInstant(); t.scrollIntoView({ behavior: 'instant' });
+    }
+  });
+
+  onScroll();
+  const go = () => setTimeout(() => { ready = true; onScroll(); }, 300);
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 })();
