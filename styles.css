@@ -23,15 +23,9 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:15px}
 .brand-logo{display:block;height:30px;width:auto}
 .socials{display:flex;align-items:center;gap:7px;margin-right:6px}
-.soc{position:relative;display:block;width:26px;height:26px;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.4,.64,1),filter .2s;z-index:1}
+.soc{display:block;width:26px;height:26px;border-radius:50%;transition:transform .2s,filter .2s}
 .soc img{display:block;width:100%;height:100%;border-radius:50%}
-/* hover: the circle lifts to the top of the header (same size) and its name appears under it, in white */
-.soc:hover,.soc:focus-visible{transform:translateY(-9px);filter:brightness(1.08);z-index:3;outline:none}
-.soc::after{content:attr(aria-label);position:absolute;left:50%;top:calc(100% + 3px);transform:translate(-50%,4px);opacity:0;pointer-events:none;white-space:nowrap;
-  font-family:var(--font-ui);font-size:11px;letter-spacing:.06em;line-height:1;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);
-  transition:opacity .2s,transform .3s cubic-bezier(.34,1.4,.64,1)}
-.soc:hover::after,.soc:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-@media (hover:none){.soc:hover{transform:none}.soc:hover::after{opacity:0}}
+.soc:hover,.soc:focus-visible{transform:translateY(-2px);filter:brightness(1.12)}
 @media (max-width:560px){.nav nav{gap:10px}.nav-about{display:none}.socials{gap:6px;margin-right:0}.soc{width:22px;height:22px}.pill{padding:6px 12px;font-size:13px}.brand-logo{height:24px}.nav{padding:0 12px}}
 @media (max-width:400px){.brand-logo{height:21px}.socials{gap:5px}.soc{width:21px;height:21px}.nav nav{gap:7px}.pill{padding:6px 10px;font-size:12.5px}}
 @media (max-width:340px){.brand-logo{height:17px}.socials{gap:3px}.soc{width:18px;height:18px}.nav nav{gap:5px}.pill{padding:5px 8px;font-size:12px}.nav{padding:0 8px}}
@@ -64,7 +58,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(1rem,2vw,1.25rem)}
 .cap h2{font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:-.02em;font-weight:650;line-height:1.1}
 
-.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
+.cue{cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
 .burn{position:relative;display:block}
 .cue-car{display:block;height:clamp(46px,7vh,62px);width:auto;filter:drop-shadow(0 0 4px #38cefc) drop-shadow(0 0 12px rgba(56,206,252,.8))}
 /* tyre smoke: puffs rise from the rear (top) corners of the car, which faces down the page */
@@ -177,3 +171,6 @@ html.static{scroll-behavior:auto}
 .back a:hover{color:var(--cyan)}
 .cap-hero h1{filter:drop-shadow(0 2px 16px rgba(0,0,0,.65))}
 @media (min-width:700px){.cap-hero .sub{max-width:min(92vw,820px);margin-top:12px}}
+
+.cue:hover .cue-car,.cue:focus-visible .cue-car{filter:drop-shadow(0 0 6px #38cefc) drop-shadow(0 0 20px rgba(56,206,252,1))}
+.cue:focus-visible{outline:none}

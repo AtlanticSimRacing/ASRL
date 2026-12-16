@@ -245,6 +245,11 @@
     if (state === 'scrub' && ready && [' ', 'PageDown', 'ArrowDown', 'End'].includes(k) && atTrigger()) { e.preventDefault(); startForward(); }
   });
 
+  // click / tap / Enter on the car or the SCROLL text plays the animation from wherever it is
+  const playIntro = () => { if (state === 'scrub') startForward(); };
+  cue.addEventListener('click', playIntro);
+  cue.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); playIntro(); } });
+
   // menu links jump past the intro without playing it; the logo goes back to the start
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href^="#"]');
