@@ -24,7 +24,7 @@
 
   // ---- elements ----
   const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
-  const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), bar = $('#bar'), cue = $('#cue');
+  const hud = $('#hud'), hudHead = $('#hudHead'), tiles = $$('.tile'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -78,7 +78,6 @@
   function update(pv) {
     vid.style.opacity = shade.style.opacity = 1 - seg(pv, .6, .76);
     cue.style.opacity = 1 - seg(pv, 0, .03);
-    bar.style.width = (clamp(pv / PV_OPEN) * 100).toFixed(2) + '%';
 
     caps.forEach(c => {
       const a = +c.dataset.a, b = +c.dataset.b;
