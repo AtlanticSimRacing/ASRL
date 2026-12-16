@@ -45,7 +45,8 @@
   }
 
   // ---- story: scroll scrubs the car in; at the door, the rest plays on its own; scroll up to rewind ----
-  const FPS = 24, F_DOOR = 34, F_END = 92;   // frame 34 = the door has just unlatched
+  const FPS = 24, F_DOOR = 32, F_END = 92;   // frame 32 = a moment before the door cracks open
+  const TRIG = .92;                               // hand over to the animation at 92% of the scroll-in
   const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;   // "story position" used by the HUD / caption timings
   const TAIL_MS = 900;                                 // HUD + LEDs settle after the video ends
   const REV_SPEED = 1.7;                               // rewind plays a bit faster than real time
@@ -54,7 +55,7 @@
     f <= 62 ? PV_DOOR + (f - F_DOOR) / (62 - F_DOOR) * .16 :
     .5 + (Math.min(f, F_END) - 62) / 30 * .26;
 
-  let holdY = 0;
+  let holdY = 0, swallow = false, lastWheel = 0;
   let state = 'scrub';        // scrub | forward | reverse | open
   let ready = false, justRev = false;
   let target = 0, cur = 0, raf = 0;
@@ -65,7 +66,7 @@
     return { top, total, lockY: top + total };
   };
   const jump = y => scrollTo({ top: y, left: 0, behavior: 'instant' });
-  const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
+  const setFrame = f => { if (vid.readyState >= 1) { try { if (vid.fastSeek && !vid.seeking) vid.fastSeek(f / FPS); else vid.currentTime = f / FPS; } catch (e) {} } };
 
   function update(pv) {
     vid.style.opacity = shade.style.opacity = 1 - seg(pv, .6, .76);
@@ -110,14 +111,19 @@
   function loop() {
     raf = 0;
     if (state !== 'scrub') return;
-    cur += (target - cur) * .16;
+    cur += (target - cur) * .3;
     if (Math.abs(target - cur) < .0005) cur = target;
     drawScrub();
     if (cur !== target && state === 'scrub') raf = requestAnimationFrame(loop);
   }
 
   // ---- automatic phases ----
-  function lock(on) { document.documentElement.style.touchAction = on ? 'none' : ''; }
+  function lock(on) {
+    const h = document.documentElement;
+    h.style.touchAction = on ? 'none' : '';
+    h.style.overflow = on ? 'hidden' : '';        // also stops any wheel-scroll that is still gliding
+    swallow = !on;                                 // after the animation, ignore the tail of the wheel spin
+  }
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const easeInOut = t => t * t * (3 - 2 * t);
 
@@ -197,7 +203,7 @@
   }
 
   // ---- scroll handling ----
-  const nearEnd = () => { const g = geom(); return scrollY >= g.lockY - g.total * .02; };
+  const nearEnd = () => { const g = geom(); return scrollY >= g.lockY - g.total * (1 - TRIG); };
   function onScroll() {
     const g = geom();
     if (busy()) { if (Math.abs(scrollY - holdY) > 1) jump(holdY); return; }
@@ -207,7 +213,7 @@
     }
     target = clamp((scrollY - g.top) / g.total);
     if (!ready) { if (scrollY > g.lockY + 2) setOpenInstant(); }
-    else if (scrollY > g.lockY + 2 || (target >= .985 && !justRev)) { startForward(); return; }
+    else if (scrollY > g.lockY + 2 || (target >= TRIG && !justRev)) { startForward(); return; }
     if (target < .9) justRev = false;
     if (!raf) raf = requestAnimationFrame(loop);
   }
@@ -216,7 +222,9 @@
 
   // while the animation plays, hold the page still; at the door, a scroll-down starts it
   addEventListener('wheel', e => {
+    const now = performance.now(), gap = now - lastWheel; lastWheel = now;
     if (busy()) { e.preventDefault(); return; }
+    if (swallow) { if (gap < 140) { e.preventDefault(); return; } swallow = false; }
     if (state === 'scrub' && ready && e.deltaY > 0 && nearEnd()) { e.preventDefault(); startForward(); }
   }, { passive: false });
   let ty = 0;
