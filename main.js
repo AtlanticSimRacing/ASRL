@@ -121,7 +121,6 @@
   function lock(on) {
     const h = document.documentElement;
     h.style.touchAction = on ? 'none' : '';
-    h.style.overflow = on ? 'hidden' : '';        // also stops any wheel-scroll that is still gliding
     swallow = !on;                                 // after the animation, ignore the tail of the wheel spin
   }
   const easeOut = t => 1 - Math.pow(1 - t, 3);
