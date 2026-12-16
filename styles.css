@@ -74,10 +74,10 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 @keyframes cueglow{0%,100%{opacity:.82}50%{opacity:1}}
 
 /* HUD */
-.hud{position:absolute;inset:0;display:grid;place-items:center;padding:76px 16px 24px;opacity:0;
-  background:radial-gradient(900px 500px at 50% 50%,rgba(56,206,252,.16),rgba(5,7,11,.0) 70%),#05070b}
+.hud{position:absolute;inset:0;display:grid;place-items:center;padding:76px 16px 24px;visibility:hidden}
+.hud::before{content:"";position:absolute;inset:0;opacity:var(--hb,0);background:radial-gradient(900px 500px at 50% 50%,rgba(56,206,252,.16),rgba(5,7,11,.0) 70%),#05070b}
 /* speedometer dash (modelled on a race-car display) */
-.dash{--w:min(760px,92vw,calc((100svh - 120px)*1.5));--u:calc(var(--w)/100);position:relative;width:var(--w);
+.dash{z-index:1;opacity:0;will-change:transform,opacity;--w:min(760px,92vw,calc((100svh - 120px)*1.5));--u:calc(var(--w)/100);position:relative;width:var(--w);
   padding:calc(var(--u)*2.2) calc(var(--u)*2.4) calc(var(--u)*2.6);border-radius:calc(var(--u)*4.2);
   background:linear-gradient(165deg,#22262b 0,#0d0f12 45%,#16191d 100%);border:1px solid #2d3238;
   box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 100px rgba(56,206,252,.13),inset 0 1px 0 rgba(255,255,255,.1)}
@@ -150,7 +150,9 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 /* reduced motion: skip the scroll story, show the HUD */
 .static .stage{height:100vh;height:100svh}
 .static .scene,.static .shade,.static .cap,.static .cue{display:none}
-.static .hud{opacity:1!important;transform:none!important}
+.static .hud{visibility:visible!important}
+.static .hud::before{opacity:1!important}
+.static .dash{opacity:1!important;transform:none!important}
 .static .reveal{opacity:1;transform:none;transition:none}
 html.static{scroll-behavior:auto}
 

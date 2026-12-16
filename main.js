@@ -24,7 +24,7 @@
 
   // ---- elements ----
   const stage = $('#stage'), vid = $('#scene'), shade = $('#shade');
-  const hud = $('#hud'), hudHead = $('#hudHead'), dzs = $$('.dz'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
+  const hud = $('#hud'), dash = $('#dash'), hudHead = $('#hudHead'), dzs = $$('.dz'), counters = $$('[data-count]'), gArc = $('#gArc'), cue = $('#cue');
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -85,7 +85,8 @@
   // ---- story: scroll zooms in for 12 frames, then the animation takes over; scroll up to rewind ----
   const FPS = 24, F_DOOR = 12, F_END = 92;          // hand over after 12 frames of scrolling
   const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;  // "story position" used by the HUD / caption timings
-  const TAIL_MS = 900;                               // HUD + LEDs settle after the video ends
+  const HOLD_MS = 1100;                              // sit in the driver's seat looking at the dash before it zooms out
+  const TAIL_MS = 1400;                               // HUD + LEDs settle after the video ends
   const REV_SPEED = 1.7;                             // rewind plays a bit faster than real time
   const SCRUB_FR = 60 / 160;                         // share of the pinned scroll used by the 12-frame zoom (rest is run-off)
   const pvOfFrame = f =>
@@ -114,7 +115,7 @@
   const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
 
   function update(pv) {
-    vid.style.opacity = shade.style.opacity = 1 - seg(pv, .6, .76);
+    vid.style.opacity = shade.style.opacity = 1 - seg(pv, .82, .93);   // the car stays visible while the dash zooms out of it
     cue.style.opacity = 1 - seg(pv, .29, .335);   // title, body and scroll cue stay until the hand-over
 
     caps.forEach(c => {
@@ -124,22 +125,41 @@
       c.style.transform = `translateY(${((1 - vin) * 22 - vout * 22).toFixed(1)}px)`;
     });
 
-    const ho = smooth(seg(pv, .7, .82));
-    hud.style.opacity = ho;
-    hud.style.transform = `scale(${(1.3 - .3 * smooth(seg(pv, .7, .86))).toFixed(4)})`;
-    hud.style.pointerEvents = ho > .9 ? 'auto' : 'none';
-    if (ho > .5) hud.removeAttribute('inert'); else hud.setAttribute('inert', '');
+    // the dash grows out of the real display in the final frame of the video
+    const zp = 1 - Math.pow(1 - seg(pv, .76, .93), 3), g = hudGeom();
+    hud.style.visibility = pv > .74 ? 'visible' : 'hidden';
+    hud.style.setProperty('--hb', smooth(seg(pv, .82, .93)).toFixed(3));
+    dash.style.opacity = smooth(seg(pv, .755, .8));
+    if (g) dash.style.transform = `translate(${(g.dx * (1 - zp)).toFixed(1)}px,${(g.dy * (1 - zp)).toFixed(1)}px) scale(${(g.k + (1 - g.k) * zp).toFixed(4)})`;
+    hud.style.pointerEvents = pv > .93 ? 'auto' : 'none';
+    if (pv > .9) hud.removeAttribute('inert'); else hud.setAttribute('inert', '');
 
-    const hh = smooth(seg(pv, .8, .87));
+    const hh = smooth(seg(pv, .83, .89));
     hudHead.style.opacity = hh; hudHead.style.transform = `translateY(${((1 - hh) * 14).toFixed(1)}px)`;
     dzs.forEach((t, i) => {
-      const v = smooth(seg(pv, .83 + i * .02, .9 + i * .02));
+      const v = smooth(seg(pv, .85 + i * .02, .92 + i * .02));
       t.style.opacity = v; t.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
     });
     setStats(1 - Math.pow(1 - seg(pv, .84, .95), 3));
     const n = Math.floor(12 * seg(pv, .78, .95) + .001);
     leds.forEach((l, i) => l.classList.toggle('on', i < n));
   }
+
+  // where the car's own dash display sits in the last video frame -> transform that maps our dash onto it
+  let hg = null;
+  function hudGeom() {
+    if (hg) return hg;
+    const W = hud.clientWidth, H = hud.clientHeight;
+    if (!W || !dash.offsetWidth) return null;
+    const portrait = matchMedia('(max-aspect-ratio: 9/10)').matches, vw = 1872, vh = 1104;
+    const s = portrait ? Math.min(W / vw, H / vh) : Math.max(W / vw, H / vh);
+    const ox = (W - vw * s) * .5, oy = (H - vh * s) * (portrait ? .5 : .55);
+    const cx = ox + 935 * s, cy = oy + 692 * s, tw = 275 * s;
+    const dw = dash.offsetWidth, dh = dash.offsetHeight;
+    hg = { dx: cx - (dash.offsetLeft + dw / 2), dy: cy - (dash.offsetTop + dh / 2), k: tw / dw };
+    return hg;
+  }
+  addEventListener('resize', () => { hg = null; });
 
   // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
   const prime = () => { if (state !== 'scrub') return; const pr = vid.play(); if (pr && pr.then) pr.then(() => { if (state === 'scrub') vid.pause(); }).catch(() => {}); vid.pause(); };
@@ -196,9 +216,9 @@
         update(pvOfFrame(f));
       }
       if (tailAt) {
-        const k = easeOut(clamp((now - tailAt) / TAIL_MS));
+        const k = easeOut(clamp((now - tailAt - HOLD_MS) / TAIL_MS));
         update(PV_END + (PV_OPEN - PV_END) * k);
-        if (k >= 1) {
+        if (now - tailAt >= HOLD_MS + TAIL_MS) {
           state = 'open'; lock(false); update(PV_OPEN);
           jump(geom().endY);                          // one invisible jump to the end of the pinned area
           return;
@@ -215,7 +235,7 @@
     vid.pause();
     const t0 = performance.now();
     let out0 = 0, lastSeek = -9;
-    const T1 = 600;                                   // HUD fades out first, then the car rewinds
+    const T1 = 1000;                                   // HUD fades out first, then the car rewinds
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
     const tick = now => {
       if (state !== 'reverse') return;
