@@ -113,7 +113,8 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
   90%{opacity:1;filter:brightness(1.1)}
   100%{opacity:1;transform:none;filter:none}}
 @keyframes crtflash{0%,24%{opacity:1}46%{opacity:.5}62%{opacity:.12}100%{opacity:0}}
-.scr{transition:box-shadow .25s,filter .25s}
+.scr{transition:box-shadow .25s,filter .25s,transform .3s ease-out}
+.cockpit.live .scr:hover,.scr:focus-visible{transform:scale(1.035);z-index:5}
 .scr:hover,.scr:focus-visible{filter:brightness(1.35) saturate(1.15);box-shadow:inset 0 0 calc(var(--cu)*14) rgba(56,206,252,.6),0 0 calc(var(--cu)*14) rgba(56,206,252,.9)}
 /* shift lights on the MoTeC (10 dots) */
 .leds{left:calc(var(--cu)*872);top:calc(var(--cu)*595);width:calc(var(--cu)*125);display:flex;justify-content:space-between;--u:calc(var(--cu)*1)}

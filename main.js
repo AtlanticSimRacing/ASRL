@@ -177,19 +177,19 @@
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
       } else {
         ts = bs;
-        tx = bx - mx * W * .02; ty = by - my * H * .02;
+        tx = bx - mx * W * .008; ty = by - my * H * .008;
       }
     }
-    const k = zoomI >= 0 ? .12 : .08;
+    const k = zoomI >= 0 ? .1 : .06;
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
     let jx = 0, jy = 0;
     if (state === 'reverse') shake = 0;
-    if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * 1.1; jy = (Math.random() - .5) * 2 * shake * 1.1; }
+    if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * .45; jy = (Math.random() - .5) * 2 * shake * .45; }
     world.style.setProperty('--cx', (cx + jx).toFixed(2) + 'px');
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
-    nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .7).toFixed(1)}px)` : '';
+    nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
     if (!idle || shake > .01) camRaf = requestAnimationFrame(camLoop);
   };
@@ -204,12 +204,8 @@
   let lastType = 'mouse';
   scrs.forEach((s, i) => {
     s.addEventListener('pointerdown', e => { lastType = e.pointerType || 'mouse'; });
-    s.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setZoom(i); });
-    s.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && zoomI === i) setZoom(-1); });
     s.addEventListener('click', () => { if (lastType !== 'mouse') setZoom(zoomI === i ? -1 : i); });
-    s.addEventListener('focus', () => { if (landed && s.matches(':focus-visible')) setZoom(i); });
-    s.addEventListener('blur', () => { if (zoomI === i) setZoom(-1); });
-  });
+      });
   document.addEventListener('pointerdown', e => { if (zoomI >= 0 && e.pointerType !== 'mouse' && !(e.target.closest && e.target.closest('.scr'))) setZoom(-1); });
 
   // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
