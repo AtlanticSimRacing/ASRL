@@ -5,7 +5,7 @@
 @font-face{font-family:"Eurostile";font-weight:700;font-style:italic;font-display:swap;src:url("fonts/Eurostile-BoldItalic.woff2") format("woff2")}
 /* the dot (U+00B7), em/en dashes are blank in EuroStyle, so those characters use the fallback font */
 @font-face{font-family:"EuroStyle";font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00B6,U+00B8-2012,U+2015-10FFFF;src:url("fonts/EuroStyle-Normal.woff2") format("woff2")}
-:root{
+:root{--cf:clamp(15px,min(1.7vw,2.9vh),26px);
   --bg:#05070b; --fg:#f5f7fa; --mute:#8b97a7; --line:rgba(255,255,255,.09);
   --cyan:#38cefc; --red:#ff4d3d;
   --font-ui:"EuroStyle","Eurostile",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -49,8 +49,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{--lw:clamp(300px,46vw,600px);top:auto;bottom:calc(31vh - var(--lw)*.1457 - 38px)}
-@media (max-aspect-ratio:9/10){.cap-hero{bottom:calc(clamp(46px,7vh,62px) + 3.8vh + 32px)}}
+.cap-hero{--lw:clamp(240px,min(46vw,74vh),600px);top:auto;bottom:calc(3.6vh + var(--cf)*3.4 + 24px)}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
@@ -336,9 +335,9 @@ html.static{scroll-behavior:auto}
 
 /* Drive Now button (modelled on the iRacing session button) */
 .cue{bottom:3.6vh;pointer-events:none;cursor:default}
-.drive{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;box-sizing:border-box;width:clamp(260px,26vw,400px);padding:.55em 1em;border-radius:.42em;background:#2e9e2f;border:1px solid #43b844;box-shadow:0 0 0 .22em rgba(38,39,45,.92),0 .3em 1em rgba(0,0,0,.55);color:#fff;white-space:nowrap;text-align:center;transition:filter .15s,transform .15s}
-.d-t{display:flex;align-items:center;gap:.5em;font-family:"Eurostile","Arial Narrow",sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.25);font-size:clamp(17px,1.7vw,26px);line-height:1.15}
-.d-s{margin-top:.85em;color:#fff;text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 16px rgba(0,11,26,.8);font-family:"Eurostile",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(10px,.95vw,14px);letter-spacing:.16em;line-height:1.2;white-space:nowrap}
+.drive{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;box-sizing:border-box;width:calc(var(--cf)*16);padding:.55em 1em;border-radius:.42em;background:#2e9e2f;border:1px solid #43b844;box-shadow:0 0 0 .22em rgba(38,39,45,.92),0 .3em 1em rgba(0,0,0,.55);color:#fff;white-space:nowrap;text-align:center;transition:filter .15s,transform .15s}
+.d-t{display:flex;align-items:center;gap:.5em;font-family:"Eurostile","Arial Narrow",sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.25);font-size:var(--cf);line-height:1.15}
+.d-s{margin-top:.85em;color:#fff;text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 16px rgba(0,11,26,.8);font-family:"Eurostile",sans-serif;font-weight:900;text-transform:uppercase;font-size:max(10px,calc(var(--cf)*.55));letter-spacing:.16em;line-height:1.2;white-space:nowrap}
 .drive{pointer-events:auto;cursor:pointer}
 .drive:hover{filter:brightness(1.12)}
 .drive:active{transform:scale(.98)}
