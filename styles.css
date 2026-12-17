@@ -497,3 +497,10 @@ html.static{scroll-behavior:auto}
 .t-tour{display:block;font-style:normal;font-family:var(--font);font-weight:400;font-size:clamp(8px,.72vw,10.5px);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);text-align:left;padding-left:2px;margin-top:.3em}
 .t-tour{text-shadow:0 1px 4px rgba(0,0,0,.65)}
 .trk .slide::after{background:linear-gradient(180deg,rgba(5,6,10,.62) 0,rgba(5,6,10,.08) 24%,rgba(5,6,10,.1) 52%,rgba(5,6,10,.78) 70%,rgba(5,6,10,.92) 100%)}
+
+/* back to round 1 */
+.t-back{flex:none;margin-left:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--cyan);background:rgba(56,206,252,.1);color:var(--cyan);font-family:"Eurostile",sans-serif;font-weight:900;font-size:11px;letter-spacing:.05em;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.t-back:hover{background:var(--cyan);color:#04121a}
+.trk.rew .slide{transform:translateX(-14%);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.trk.rew .slide.active{transform:none;transition:opacity .16s,transform .16s}
+.trk.rew .t-strip{transition-duration:.45s}

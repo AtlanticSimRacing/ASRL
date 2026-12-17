@@ -577,6 +577,7 @@
     let sx = null; const st = $(stageSel);
     st.addEventListener('pointerdown', e => { sx = e.clientX; });
     st.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+    gar._api = { go, cur: () => cur };
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
   };
   initGallery('#gar', '#garStage', '#gTabs', '#gPrev', '#gNext');
@@ -585,5 +586,13 @@
     strip.style.transform = 'translateX(' + Math.round(view.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2)) + 'px)';
   };
   initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', centerRound);
+  const trk = $('#trk'), back = $('#tBack');
+  let rewinding = false;
+  if (back) back.addEventListener('click', () => {            // slide all the way back to round 1: the card and the round buttons glide together
+    const api = trk._api; if (!api || rewinding || api.cur() === 0) return;
+    rewinding = true; trk.classList.add('rew');
+    const step = () => { const c = api.cur(); if (c <= 0) { setTimeout(() => { trk.classList.remove('rew'); rewinding = false; }, 250); return; } api.go(c - 1); setTimeout(step, 95); };
+    step();
+  });
   centerRound(); addEventListener('resize', centerRound); addEventListener('load', centerRound);
 })();
