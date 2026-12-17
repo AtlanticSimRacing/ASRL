@@ -155,7 +155,7 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let settled = false, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let settled = false, mw = 0, lastT = 0, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1, exitTween = null;
   const camLoop = () => {
     camRaf = 0;
@@ -185,8 +185,7 @@
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
       } else {
         ts = bs;
-        const mt = landed && settled;
-        tx = bx - (mt ? mx * W * .008 : 0); ty = by - (mt ? my * H * .008 : 0);
+        tx = bx - mx * W * .008 * mw; ty = by - my * H * .008 * mw;        // mouse-follow fades in only after the zoom-in has completely finished
       }
     }
     if (exitTween) {                                  // leaving the cockpit: ease the camera back to neutral over time (no sudden start)
@@ -198,12 +197,14 @@
       camRaf = requestAnimationFrame(camLoop);
       return;
     }
-    const k = zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && fcs < 1 ? (state === 'open' ? .14 : .2) : .06);
+    const k = zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && (fcs < 1 || !settled) && landed ? (state === 'open' ? .14 : .2) : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
     const was = settled;
-    settled = landed && fcs >= .995 && Math.abs(cs - bsv) < .01;
+    settled = landed && fcs >= .999 && Math.abs(cs - bsv) < .003;
+    const nowT = performance.now(), dtT = Math.min(60, nowT - (lastT || nowT)); lastT = nowT;
+    mw = settled ? Math.min(1, mw + dtT / 900) : 0;
     let jx = 0, jy = 0;
     if (state !== 'forward' && state !== 'open') shake = 0;
     if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * .45; jy = (Math.random() - .5) * 2 * shake * .45; }
@@ -211,7 +212,7 @@
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
     nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
-    if (!idle || shake > .01 || settled !== was) camRaf = requestAnimationFrame(camLoop);
+    if (!idle || shake > .01 || settled !== was || (settled && mw < 1)) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
   addEventListener('pointermove', e => {
