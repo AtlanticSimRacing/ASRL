@@ -154,20 +154,21 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let shake = 0, focus = 0, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1, exitTween = null;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
+    const fcs = state === 'open' ? focus * zs : focus;   // in the cockpit, scrolling up eases the zoom out before the exit plays
     let tx = 0, ty = 0, ts = 1;
-    if (landed || focus > 0) {
+    if (landed || fcs > 0) {
       // base view: once the screens are on, ease in slightly so they become the focal point
       let bs = 1, bx = 0, by = 0;
-      if (focus > 0) {
+      if (fcs > 0) {
         const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
         // as close as the window allows while all three screens (plus a little margin) stay in view
-        const full = clamp(Math.min(W * .93 / ((1348 - 625) * fr.s), H * .72 / ((767 - 593) * fr.s)), 1.2, 3.6);
-        bs = 1 + (full - 1) * focus;
+        const full = clamp(Math.min(W * .82 / ((1348 - 625) * fr.s), H * .72 / ((830 - 593) * fr.s)), 1.2, 3.6);
+        bs = 1 + (full - 1) * fcs;
         const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
         bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);
       }
@@ -175,7 +176,7 @@
         const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
         ts = W < 700 ? clamp(.35 * W / w, 1.4, 2.0) : 1.05;
-        if (focus > 0) ts = Math.max(ts, bs * (W < 700 ? 1.15 : 1.05));
+        if (fcs > 0) ts = Math.max(ts, bs * (W < 700 ? 1.15 : 1.05));
         tx = -px * ts; ty = -py * ts;
         const lx = (ts - 1) * W / 2, ly = (ts - 1) * H / 2;
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
@@ -193,7 +194,7 @@
       camRaf = requestAnimationFrame(camLoop);
       return;
     }
-    const k = zoomI >= 0 ? .1 : state === 'exit' ? .12 : (focus > 0 && focus < 1 ? .2 : .06);
+    const k = zoomI >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && fcs < 1 ? (state === 'open' ? .14 : .2) : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
@@ -313,7 +314,7 @@
 
   function startForward() {
     if (busy()) return;
-    state = 'forward'; lock(true); loadR();
+    state = 'forward'; lock(true); loadR(); zs = 1;
     // carry on from the frame already on screen; the page is NOT touched while it plays (nothing to fight with)
     const f0 = vid.readyState >= 2 ? clamp(vid.currentTime * FPS, 0, F_DOOR + 2) : F_DOOR * cur;
     const t0 = performance.now();
@@ -353,7 +354,7 @@
 
   function startReverse() {
     if (busy()) return;
-    state = 'reverse'; lock(true);
+    state = 'reverse'; lock(true); zs = 1;
     vid.pause();
     const t0 = performance.now();
     let out0 = 0, lastSeek = -9;
@@ -371,8 +372,11 @@
       else if (!out0) {
         const g = geom();
         if (useR && !rStarted) {                       // smooth rewind: play the reversed copy of the clip forwards
-          rStarted = true; setFrame(0);                // the main video parks on frame 0 underneath, ready for the hand-back
-          vidR.currentTime = 0; vidR.playbackRate = REV_SPEED; vidR.style.opacity = 1; const pr = vidR.play(); if (pr && pr.catch) pr.catch(() => {});
+          rStarted = true;
+          const show = () => { if (state === 'reverse') { vidR.style.opacity = 1; setFrame(0); } };   // only once its first frame is on screen, so nothing blinks
+          vidR.currentTime = 0; vidR.playbackRate = REV_SPEED;
+          if (vidR.requestVideoFrameCallback) vidR.requestVideoFrameCallback(show); else vidR.addEventListener('playing', show, { once: true });
+          const pr = vidR.play(); if (pr && pr.catch) pr.catch(() => {});
           jump(g.top + g.scrub);
         }
         if (useR) {
@@ -416,7 +420,9 @@
     if (busy()) return;                                // never fight the page while an animation runs
     const g = geom();
     if (state === 'open') {
-      if (scrollY < g.endY - 2 && ready) startReverse();
+      const Z = Math.min(innerHeight * .55, g.total * .4), z = clamp((scrollY - (g.endY - Z)) / Z);
+      zs = z * z * (3 - 2 * z); if (!camRaf) camRaf = requestAnimationFrame(camLoop);
+      if (z <= 0 && ready) startReverse();                // scrolled all the way out: now the car is exited
       return;
     }
     target = clamp((scrollY - g.top) / g.scrub);

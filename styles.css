@@ -49,17 +49,18 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{top:auto;bottom:calc(clamp(46px,7vh,62px) + 3.8vh + 32px)}
+.cap-hero{--lw:clamp(300px,46vw,600px);top:auto;bottom:calc(32vh - var(--lw)*.1457 - 38px)}
+@media (max-aspect-ratio:9/10){.cap-hero{bottom:calc(clamp(46px,7vh,62px) + 3.8vh + 32px)}}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
 .cap-hero{--h1:clamp(1.55rem,4.6vw,4.4rem)}
 .cap h1{font-size:var(--h1);line-height:1;letter-spacing:-.02em;font-weight:900;font-style:normal;
   background:linear-gradient(180deg,#fff,#9fb3c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(1rem,2vw,1.25rem)}
+.cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(.95rem,1.7vw,1.1rem)}
 .cap h2{font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:-.02em;font-weight:650;line-height:1.1}
 
-.cue{cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;bottom:3.8vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
+.cue{cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
 .burn{position:relative;display:block}
 .cue-car{display:block;height:clamp(46px,7vh,62px);width:auto;filter:drop-shadow(0 0 4px #38cefc) drop-shadow(0 0 12px rgba(56,206,252,.8))}
 /* tyre smoke: puffs rise from the rear (top) corners of the car, which faces down the page */
@@ -270,7 +271,7 @@ html.static{scroll-behavior:auto}
 /* power-down when we leave the car */
 .cockpit.off .scr.on{animation:crtoff .5s ease-in forwards}
 .cockpit.off .led{opacity:0;transition:opacity .12s}
-@keyframes crtoff{0%{opacity:1;transform:none;filter:none}35%{transform:scale(1,.012);filter:brightness(3)}70%{opacity:1;transform:scale(.03,.012);filter:brightness(5)}100%{opacity:0;transform:scale(0,0)}}
+@keyframes crtoff{0%{opacity:1;transform:none;filter:none}35%{transform:scale(1,.012);filter:brightness(1.7)}70%{opacity:1;transform:scale(.03,.012);filter:brightness(2.2)}100%{opacity:0;transform:scale(0,0)}}
 
 
 .dip{position:absolute;inset:0;background:#05070b;opacity:0;pointer-events:none;transition:opacity .4s ease}
@@ -293,13 +294,13 @@ html.static{scroll-behavior:auto}
 
 
 /* spotter-style notice above the steering wheel */
-.spot{position:absolute;left:calc(var(--cu)*799);top:calc(var(--cu)*920);width:calc(var(--cu)*270);box-sizing:border-box;display:flex;align-items:center;gap:calc(var(--cu)*6);padding:calc(var(--cu)*6) calc(var(--cu)*10);border-radius:calc(var(--cu)*7);background:rgba(24,25,30,.9);border:1px solid rgba(255,255,255,.1);box-shadow:0 calc(var(--cu)*2) calc(var(--cu)*8) rgba(0,0,0,.5);color:#ffd21f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:calc(var(--cu)*10);line-height:1.18;opacity:0;transform:translateY(calc(var(--cu)*5));transition:opacity .35s,transform .35s;pointer-events:none;z-index:6}
+.spot{position:absolute;left:calc(var(--cu)*799);top:calc(var(--cu)*792);width:calc(var(--cu)*270);box-sizing:border-box;display:flex;align-items:center;gap:calc(var(--cu)*6);padding:calc(var(--cu)*6) calc(var(--cu)*10);border-radius:calc(var(--cu)*7);background:rgba(24,25,30,.9);border:1px solid rgba(255,255,255,.1);box-shadow:0 calc(var(--cu)*2) calc(var(--cu)*8) rgba(0,0,0,.5);color:#ffd21f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:calc(var(--cu)*10);line-height:1.18;opacity:0;transform:translateY(calc(var(--cu)*5));transition:opacity .35s,transform .35s;pointer-events:none;z-index:6}
 .spot.show{opacity:1;transform:none}
 .spot svg{flex:none;width:calc(var(--cu)*20);height:calc(var(--cu)*20)}
 .static .spot{display:none}
 
 .cap h1.hero-logo{margin:0;font-size:0;line-height:0;letter-spacing:0}
-.hero-logo img{display:block;width:clamp(300px,50vw,700px);height:auto;margin:0 auto}
+.hero-logo img{display:block;width:var(--lw);height:auto;margin:0 auto}
 #sceneR{opacity:0}
 .static #sceneR{display:none}
 /* Exit Car: bold, arrow lined up with the text */
