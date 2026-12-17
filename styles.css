@@ -551,3 +551,5 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 .sp-h:first-of-type{margin-top:0}
 .sp-grid+.sp-h{margin-top:clamp(40px,6vw,64px)}
 .sp-in h2{margin:18px 0 8px;font-size:19px}
+.sp-btn{position:relative;overflow:hidden;padding:0}
+.sp-btn img{position:absolute;left:12%;top:12%;width:76%;height:76%;max-width:none;max-height:none;object-fit:contain}
