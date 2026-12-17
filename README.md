@@ -29,3 +29,6 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - HUD fade-in and tile timing: the `.7`–`.95` ranges in `update()`.
 
 Visitors with "reduce motion" turned on skip the scroll animation and get the HUD directly.
+
+## Track outlines (This Season section)
+Track outline paths are derived from Wikimedia Commons track maps (by Will Pittenger, Stl66dmk, Pitlane02 and others, CC BY-SA 3.0/4.0) via the pixelsonly-racing-circuits repo, and from bacinger/f1-circuits (MIT, OpenStreetMap data) for Circuit Gilles Villeneuve and the Red Bull Ring. Track photos are linked from iracing.com.
