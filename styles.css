@@ -333,3 +333,10 @@ html.static{scroll-behavior:auto}
 .e404 .flag{width:min(300px,64vw);height:auto;border-radius:6px;box-shadow:0 14px 50px -14px rgba(255,136,0,.35),0 0 0 1px rgba(255,255,255,.08)}
 .e404 h1{margin:clamp(22px,3.5vw,34px) 0 0;font-family:"Eurostile",var(--font-ui);font-weight:900;font-size:clamp(3.4rem,11vw,6.5rem);line-height:1;letter-spacing:.04em}
 .e404 p{margin:14px 0 0;color:var(--mute);font-size:clamp(1rem,2vw,1.25rem)}
+
+/* Drive Now button (modelled on the iRacing session button) */
+.cue{bottom:5vh}
+.drive{display:flex;align-items:center;justify-content:center;gap:.55em;min-width:clamp(190px,17vw,260px);padding:.78em 1.6em;border-radius:.5em;background:linear-gradient(#2fb236,#1f8f25);border:1px solid #46d14d;box-shadow:0 2px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(16px,1.35vw,21px);letter-spacing:.01em;white-space:nowrap;transition:filter .15s,transform .15s}
+.cue:hover .drive{filter:brightness(1.12)}
+.cue:active .drive{transform:scale(.98)}
+.cue:focus-visible .drive{outline:2px solid #fff;outline-offset:3px}
