@@ -509,7 +509,7 @@
     let pos = 0, setW = 0, cardW = 0, vel = 0, raf = 0, last = 0, mode = '', anim = null, dragging = false;
     const measure = () => { const r = orig.length, c1 = qt.children[0], c2 = qt.children[1]; cardW = c2.offsetLeft - c1.offsetLeft; setW = cardW * r; };
     const put = () => { while (pos < setW * .5) pos += setW; while (pos >= setW * 1.5) pos -= setW; qt.scrollLeft = pos; };
-    const init = () => { measure(); pos = setW - cardW * .8; put(); };       // start with cards faded in on both sides
+    const init = () => { measure(); pos = setW - (.4 * qt.children[0].offsetWidth + (cardW - qt.children[0].offsetWidth)); put(); };       // start with cards faded in on both sides
     init(); addEventListener('resize', () => { const f = pos / (setW || 1); measure(); pos = f * setW; put(); });
     addEventListener('load', init);
     const tick = t => {
@@ -580,9 +580,10 @@
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
   };
   initGallery('#gar', '#garStage', '#gTabs', '#gPrev', '#gNext');
-  initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', (i, tabs) => {   // glide the round strip so the current round sits in the middle
-    const strip = $('#tTabs'), view = strip.parentNode, t = tabs[i];
-    const max = Math.max(0, strip.scrollWidth - view.clientWidth);
-    strip.style.transform = 'translateX(' + (-Math.min(max, Math.max(0, t.offsetLeft + t.offsetWidth / 2 - view.clientWidth / 2))) + 'px)';
-  });
+  const centerRound = () => {   // glide the round strip so the current round sits in the middle (whole bubble visible)
+    const strip = $('#tTabs'), view = strip.parentNode, t = $('.g-tab.on', strip) || strip.firstElementChild;
+    strip.style.transform = 'translateX(' + Math.round(view.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2)) + 'px)';
+  };
+  initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', centerRound);
+  centerRound(); addEventListener('resize', centerRound); addEventListener('load', centerRound);
 })();
