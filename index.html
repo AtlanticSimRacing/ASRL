@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261217m">
+<link rel="stylesheet" href="styles.css?v=20261217o">
 </head>
 <body>
 
@@ -124,6 +124,50 @@
   </section>
 
   <!-- ============ REVIEWS ============ -->
+  <section id="garage" class="block" aria-label="Choose your car">
+    <div class="wrap">
+      <p class="eyebrow reveal">Garage</p>
+      <h2 class="big reveal">Choose Your Car</h2>
+      <div class="gar reveal" id="gar">
+        <div class="gar-stage" id="garStage">
+      <div class="slide active" data-name="LMP2" aria-hidden="false">
+        <img src="car-lmp2.jpg?v=2" alt="Dallara P217 LMP2 in ASRL livery" loading="lazy" draggable="false">
+        <div class="g-title"><b>LMP2</b><span>Dallara P217</span></div>
+        <div class="stats">
+          <div class="co" style="left:30%;--n:0"><i></i><div><strong>4.2L V8</strong><em>Gibson GK-428</em></div></div>
+          <div class="co" style="left:43%;--n:1"><i></i><div><strong>~600 hp</strong><em>Power</em></div></div>
+          <div class="co" style="left:57%;--n:2"><i></i><div><strong>950 kg</strong><em>Dry weight</em></div></div>
+          <div class="co" style="left:70%;--n:3"><i></i><div><strong>6-speed</strong><em>Sequential</em></div></div>
+        </div>
+      </div>
+      <div class="slide" data-name="GT3" aria-hidden="true">
+        <img src="car-gt3.jpg?v=2" alt="Ford Mustang GT3 in ASRL livery" loading="lazy" draggable="false">
+        <div class="g-title"><b>GT3</b><span>Class stats</span></div>
+        <div class="stats">
+          <div class="co" style="left:27%;--n:0"><i></i><div><strong>500–600 hp</strong><em>Power</em></div></div>
+          <div class="co" style="left:41%;--n:1"><i></i><div><strong>~1,300 kg</strong><em>Typical weight</em></div></div>
+          <div class="co" style="left:56%;--n:2"><i></i><div><strong>RWD</strong><em>Drivetrain</em></div></div>
+          <div class="co" style="left:70%;--n:3"><i></i><div><strong>Top-tier</strong><em>GT racing</em></div></div>
+        </div>
+      </div>
+      <div class="slide" data-name="GT4" aria-hidden="true">
+        <img src="car-gt4.jpg?v=2" alt="Porsche 718 Cayman GT4 in a race livery" loading="lazy" draggable="false">
+        <div class="g-title"><b>GT4</b><span>Class stats</span></div>
+        <div class="stats">
+          <div class="co" style="left:24%;--n:0"><i></i><div><strong>~400–450 hp</strong><em>Power</em></div></div>
+          <div class="co" style="left:41%;--n:1"><i></i><div><strong>~1,300–1,500 kg</strong><em>Typical weight</em></div></div>
+          <div class="co" style="left:58%;--n:2"><i></i><div><strong>RWD</strong><em>Drivetrain</em></div></div>
+          <div class="co" style="left:75%;--n:3"><i></i><div><strong>Entry-level</strong><em>GT racing</em></div></div>
+        </div>
+      </div>
+        </div>
+        <button type="button" class="g-arrow p" id="gPrev" aria-label="Previous car class">&#8249;</button>
+        <button type="button" class="g-arrow n" id="gNext" aria-label="Next car class">&#8250;</button>
+        <div class="g-tabs" id="gTabs"><button type="button" class="g-tab on">LMP2</button><button type="button" class="g-tab">GT3</button><button type="button" class="g-tab">GT4</button></div>
+      </div>
+    </div>
+  </section>
+
   <section id="reviews" class="block">
     <div class="wrap">
       <p class="eyebrow reveal">Testimonials</p>
@@ -174,6 +218,6 @@
 
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261217m"></script>
+<script src="main.js?v=20261217o"></script>
 </body>
 </html>

@@ -525,4 +525,19 @@
     qt.addEventListener('pointerup', end); qt.addEventListener('pointercancel', end);
     qt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') push(1); else if (e.key === 'ArrowLeft') push(-1); });
   }
+
+  // choose-your-car gallery
+  const gar = $('#gar');
+  if (gar) {
+    const slides = $$('#garStage .slide'), tabs = $$('#gTabs .g-tab'); let cur = 0;
+    const go = i => { cur = (i + slides.length) % slides.length; slides.forEach((s, k) => { s.classList.toggle('active', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); }); tabs.forEach((t, k) => t.classList.toggle('on', k === cur)); };
+    $('#gPrev').addEventListener('click', () => go(cur - 1));
+    $('#gNext').addEventListener('click', () => go(cur + 1));
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    gar.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); else if (e.key === 'ArrowRight') go(cur + 1); });
+    let sx = null; const st = $('#garStage');
+    st.addEventListener('pointerdown', e => { sx = e.clientX; });
+    st.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+    if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else gar.classList.add('seen');
+  }
 })();
