@@ -118,7 +118,7 @@
 
   function update(pv) {
     vid.style.opacity = 1; shade.style.opacity = 1 - seg(pv, .5, .74);   // the car stays visible; the shade lifts as we land
-    cue.style.opacity = 1 - seg(pv, .29, .335);   // title, body and scroll cue stay until the hand-over
+    cue.style.opacity = 1 - seg(pv, .29, .335); cue.classList.toggle('gone', pv >= .33);   // title, body and scroll cue stay until the hand-over
 
     caps.forEach(c => {
       const a = +c.dataset.a, b = +c.dataset.b;
@@ -154,13 +154,14 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let settled = false, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1, exitTween = null;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
     const fcs = state === 'open' ? focus * zs : focus;   // in the cockpit, scrolling up eases the zoom out before the exit plays
-    let tx = 0, ty = 0, ts = 1;
+    let tx = 0, ty = 0, ts = 1, bsv = 1;
+    const zi = settled ? zoomI : -1;                 // no hover-zoom or mouse-follow until the zoom-in has fully finished
     if (landed || fcs > 0) {
       // base view: once the screens are on, ease in slightly so they become the focal point
       let bs = 1, bx = 0, by = 0;
@@ -172,8 +173,9 @@
         const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
         bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);
       }
-      if (zoomI >= 0) {
-        const r = scrs[zoomI], w = r.offsetWidth, h = r.offsetHeight;
+      bsv = bs;
+      if (zi >= 0) {
+        const r = scrs[zi], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
         ts = W < 700 ? clamp(.35 * W / w, 1.4, 2.0) : 1.05;
         if (fcs > 0) ts = Math.max(ts, bs * (W < 700 ? 1.15 : 1.05));
@@ -182,7 +184,7 @@
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
       } else {
         ts = bs;
-        const mt = landed && fcs >= .995;                 // mouse-follow stays off while the zoom is still moving
+        const mt = landed && settled;
         tx = bx - (mt ? mx * W * .008 : 0); ty = by - (mt ? my * H * .008 : 0);
       }
     }
@@ -195,10 +197,12 @@
       camRaf = requestAnimationFrame(camLoop);
       return;
     }
-    const k = zoomI >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && fcs < 1 ? (state === 'open' ? .14 : .2) : .06);
+    const k = zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && fcs < 1 ? (state === 'open' ? .14 : .2) : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
+    const was = settled;
+    settled = landed && fcs >= .995 && Math.abs(cs - bsv) < .01;
     let jx = 0, jy = 0;
     if (state !== 'forward' && state !== 'open') shake = 0;
     if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * .45; jy = (Math.random() - .5) * 2 * shake * .45; }
@@ -206,7 +210,7 @@
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
     nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
-    if (!idle || shake > .01) camRaf = requestAnimationFrame(camLoop);
+    if (!idle || shake > .01 || settled !== was) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
   addEventListener('pointermove', e => {
@@ -362,7 +366,7 @@
     const T1 = 600;                                    // screens + lights shut off first (no rumble), then the car rewinds
     let cut = false, rStarted = false;
     const useR = rLoaded && vidR.readyState >= 3;
-    closeFs(); resetSwitches(); cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
+    closeFs(); resetSwitches(); cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; settled = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
     const tick = now => {
@@ -456,8 +460,9 @@
 
   // click / tap / Enter on the car or the SCROLL text plays the animation from wherever it is
   const playIntro = () => { if (state === 'scrub') startForward(); };
-  cue.addEventListener('click', playIntro);
-  cue.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); playIntro(); } });
+  const driveBtn = $('#driveBtn');
+  driveBtn.addEventListener('click', playIntro);
+  driveBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); playIntro(); } });
 
 
   // menu links jump past the intro without playing it; the logo goes back to the start
