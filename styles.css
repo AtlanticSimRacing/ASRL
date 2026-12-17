@@ -736,3 +736,6 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 .dr-l,.dr-v{transition:color .2s}
 .dr:hover .dr-l,.dr:focus-visible .dr-l{font-weight:900;color:#fff}
 .dr:hover .dr-v,.dr:focus-visible .dr-v{font-weight:900}
+
+/* v110e: age graph title */
+.a-l{margin:16px 0 8px}
