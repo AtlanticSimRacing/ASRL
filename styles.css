@@ -504,3 +504,7 @@ html.static{scroll-behavior:auto}
 .trk.rew .slide{transform:translateX(-14%);transition:opacity .16s,transform .16s,visibility 0s .16s}
 .trk.rew .slide.active{transform:none;transition:opacity .16s,transform .16s}
 .trk.rew .t-strip{transition-duration:.45s}
+
+/* round buttons carry the flag of the host country on their right end */
+.trk .t-strip .g-tab{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 0 0 14px;overflow:hidden}
+.trk .t-strip .g-tab .fl{align-self:stretch;width:38px;background:var(--f) center/cover no-repeat;opacity:.95}
