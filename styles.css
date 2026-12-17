@@ -526,3 +526,6 @@ html.static{scroll-behavior:auto}
 .ir-logo i{font-style:italic;color:#e3262d;margin-right:.02em}
 .ir-logo{color:#fff;-webkit-text-fill-color:#fff}
 .ir-logo i{-webkit-text-fill-color:#e3262d}
+
+/* iRacing logo image, inline in the garage title */
+img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;margin-left:.12em;transform:none;-webkit-text-fill-color:initial}
