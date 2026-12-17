@@ -283,11 +283,26 @@
     $$('[data-act="sw' + i + '"]').forEach(b => { b.classList.toggle('off', off); const t = b.querySelector('.t'); if (t) t.textContent = (off ? 'Turn on' : 'Turn off') + ' Screen ' + i; });
   }
   const resetSwitches = () => { hideSpot(); [1, 2].forEach(i => { if (scrs[i].classList.contains('sw-off')) setSwitch(i, false); }); };
+  // slow, eased page glide (the browser's own smooth scroll is too quick over a long distance)
+  let glideRaf = 0;
+  const glideTo = y => {
+    cancelAnimationFrame(glideRaf);
+    const y0 = scrollY, d = y - y0, dur = Math.min(2200, Math.max(1100, Math.abs(d) * .9)), t0 = performance.now();
+    const root = document.documentElement; root.style.scrollBehavior = 'auto';
+    const stop = () => { cancelAnimationFrame(glideRaf); root.style.scrollBehavior = ''; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); };
+    addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // ease in-out
+      scrollTo(0, y0 + d * e);
+      if (p < 1) glideRaf = requestAnimationFrame(step); else stop();
+    };
+    glideRaf = requestAnimationFrame(step);
+  };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
     e.stopPropagation();
     const a = b.dataset.act;
-    if (a === 'more') { e.preventDefault(); const w = $('#why'); if (w) scrollTo({ top: w.getBoundingClientRect().top + scrollY - 60, behavior: 'smooth' }); return; }
+    if (a === 'more') { e.preventDefault(); const w = $('#why'); if (w) glideTo(w.getBoundingClientRect().top + scrollY - 60); return; }
     if (a === 'exit') { if (state === 'open') { closeFs(); startReverse(); } }
     else if (a === 'sw1' || a === 'sw2') { const i = +a.slice(2); if (state === 'open' && cockpit.classList.contains('live')) setSwitch(i, !scrs[i].classList.contains('sw-off')); }
   });
