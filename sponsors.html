@@ -11,7 +11,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218zn">
+<link rel="stylesheet" href="styles.css?v=20261218zp">
 </head>
 <body class="page-contact page-sponsors">
 
@@ -119,7 +119,7 @@
         <button type="button" class="mb" data-v="302000" style="--c:#e1306c" aria-label="Instagram: 302,000+ views">
           <span class="mb-val"><b data-n="302000">302,000</b>+</span>
           <span class="mb-col"><i></i></span>
-          <span class="mb-lab">Instagram</span>
+          <span class="mb-lab">Instagram<small>528+ followers</small></span>
         </button>
         <button type="button" class="mb" data-v="162000" style="--c:#ff5a1f" aria-label="Reddit: 162,000+ views">
           <span class="mb-val"><b data-n="162000">162,000</b>+</span>
@@ -129,23 +129,29 @@
         <button type="button" class="mb" data-v="81000" style="--c:#ff2a2a" aria-label="YouTube: 81,000+ views">
           <span class="mb-val"><b data-n="81000">81,000</b>+</span>
           <span class="mb-col"><i></i></span>
-          <span class="mb-lab">YouTube</span>
+          <span class="mb-lab">YouTube<small id="ytSubs"><span class="ytn">160+</span> subscribers<span class="live-b" hidden><i></i>LIVE</span></small></span>
         </button>
         <button type="button" class="mb" data-v="11000" style="--c:#2f7bff" aria-label="Facebook: 11,000+ views">
           <span class="mb-val"><b data-n="11000">11,000</b>+</span>
           <span class="mb-col"><i></i></span>
-          <span class="mb-lab">Facebook</span>
+          <span class="mb-lab">Facebook<small>113 followers</small></span>
         </button>
         </div>
+        <p class="sp-note">Bar heights use a compressed scale so smaller platforms stay visible. Numbers show the real totals.</p>
         <p class="sp-read" id="mbRead" aria-live="polite">Hover or tap a bar to see its share of total views.</p>
       </div>
 
       <div class="sp-demo">
         <h3 class="sp-mh">Who&rsquo;s watching</h3>
-        <p class="sp-ms">Audience age breakdown</p>
+        <p class="sp-ms">Audience age and gender breakdown</p>
         <div class="demo-grid">
           <div class="demo-card" id="dYT">
-            <h4>YouTube <span>ages</span></h4>
+            <h4>YouTube <span>based on viewers</span></h4>
+            <div class="yt-tog" role="tablist" aria-label="YouTube audience">
+              <button type="button" class="on" role="tab" aria-selected="true" data-pane="all">All</button>
+              <button type="button" role="tab" aria-selected="false" data-pane="live">Live Streams</button>
+            </div>
+            <div class="yt-pane" data-pane="all">
           <div class="dr" tabindex="0" data-pct="17.9"><span class="dr-l">13-17</span><span class="dr-t"><i style="--p:17.9"></i></span><span class="dr-v">17.9%</span></div>
           <div class="dr" tabindex="0" data-pct="19.2"><span class="dr-l">18-24</span><span class="dr-t"><i style="--p:19.2"></i></span><span class="dr-v">19.2%</span></div>
           <div class="dr" tabindex="0" data-pct="37.8"><span class="dr-l">25-34</span><span class="dr-t"><i style="--p:37.8"></i></span><span class="dr-v">37.8%</span></div>
@@ -154,13 +160,28 @@
           <div class="dr" tabindex="0" data-pct="1.2"><span class="dr-l">55-64</span><span class="dr-t"><i style="--p:1.2"></i></span><span class="dr-v">1.2%</span></div>
           <div class="dr" tabindex="0" data-pct="0"><span class="dr-l">65+</span><span class="dr-t"><i style="--p:0"></i></span><span class="dr-v">0%</span></div>
             <div class="gender" tabindex="0" aria-label="YouTube gender: male 94.6%, female 5.4%">
-              <span class="g-l">Gender</span>
+              <span class="g-l">Viewer gender</span>
               <span class="g-bar"><i class="gm" style="--p:94.6"><em>Male 94.6%</em></i><i class="gf" style="--p:5.4"></i></span>
               <span class="g-f">Female 5.4%</span>
             </div>
+            </div>
+            <div class="yt-pane" data-pane="live" hidden>
+          <div class="dr" tabindex="0" data-pct="0"><span class="dr-l">13-17</span><span class="dr-t"><i style="--p:0"></i></span><span class="dr-v">0%</span></div>
+          <div class="dr" tabindex="0" data-pct="0"><span class="dr-l">18-24</span><span class="dr-t"><i style="--p:0"></i></span><span class="dr-v">0%</span></div>
+          <div class="dr" tabindex="0" data-pct="57.8"><span class="dr-l">25-34</span><span class="dr-t"><i style="--p:57.8"></i></span><span class="dr-v">57.8%</span></div>
+          <div class="dr" tabindex="0" data-pct="33.8"><span class="dr-l">35-44</span><span class="dr-t"><i style="--p:33.8"></i></span><span class="dr-v">33.8%</span></div>
+          <div class="dr" tabindex="0" data-pct="8.4"><span class="dr-l">45-54</span><span class="dr-t"><i style="--p:8.4"></i></span><span class="dr-v">8.4%</span></div>
+          <div class="dr" tabindex="0" data-pct="0"><span class="dr-l">55-64</span><span class="dr-t"><i style="--p:0"></i></span><span class="dr-v">0%</span></div>
+          <div class="dr" tabindex="0" data-pct="0"><span class="dr-l">65+</span><span class="dr-t"><i style="--p:0"></i></span><span class="dr-v">0%</span></div>
+            <div class="gender" tabindex="0" aria-label="YouTube live stream gender: male 100%, female 0%">
+              <span class="g-l">Viewer gender</span>
+              <span class="g-bar"><i class="gm" style="--p:100"><em>Male 100%</em></i><i class="gf" style="--p:0"></i></span>
+              <span class="g-f">Female 0%</span>
+            </div>
+            </div>
           </div>
           <div class="demo-card" id="dIG">
-            <h4>Instagram <span>ages</span></h4>
+            <h4>Instagram <span>based on followers</span></h4>
           <div class="dr" tabindex="0" data-pct="10.6"><span class="dr-l">13-17</span><span class="dr-t"><i style="--p:10.6"></i></span><span class="dr-v">10.6%</span></div>
           <div class="dr" tabindex="0" data-pct="25.1"><span class="dr-l">18-24</span><span class="dr-t"><i style="--p:25.1"></i></span><span class="dr-v">25.1%</span></div>
           <div class="dr" tabindex="0" data-pct="33.5"><span class="dr-l">25-34</span><span class="dr-t"><i style="--p:33.5"></i></span><span class="dr-v">33.5%</span></div>
@@ -168,6 +189,11 @@
           <div class="dr" tabindex="0" data-pct="10.0"><span class="dr-l">45-54</span><span class="dr-t"><i style="--p:10.0"></i></span><span class="dr-v">10.0%</span></div>
           <div class="dr" tabindex="0" data-pct="4.3"><span class="dr-l">55-64</span><span class="dr-t"><i style="--p:4.3"></i></span><span class="dr-v">4.3%</span></div>
           <div class="dr" tabindex="0" data-pct="1.4"><span class="dr-l">65+</span><span class="dr-t"><i style="--p:1.4"></i></span><span class="dr-v">1.4%</span></div>
+            <div class="gender" tabindex="0" aria-label="Instagram gender: male 96.4%, female 3.6%">
+              <span class="g-l">Follower gender</span>
+              <span class="g-bar"><i class="gm" style="--p:96.4"><em>Male 96.4%</em></i><i class="gf" style="--p:3.6"></i></span>
+              <span class="g-f">Female 3.6%</span>
+            </div>
           </div>
         </div>
       </div>
@@ -188,6 +214,7 @@ document.querySelectorAll('.sp-btn').forEach(function(b){b.addEventListener('cli
 })});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script src="config.js?v=20261218zp"></script>
 <script>
 (function(){
   /* rotating audience word: letters blur out and the next word blurs in */
@@ -211,12 +238,26 @@ document.getElementById('year').textContent=new Date().getFullYear();
   function count(el){var to=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
   var total=+document.querySelector('.sp-total b').dataset.n,max=302000;
   var wrap=document.getElementById('mbWrap');
-  function grow(){wrap.classList.add('go');[].forEach.call(document.querySelectorAll('.sp-metrics [data-n]'),count);[].forEach.call(document.querySelectorAll('.mb'),function(b){b.querySelector('i').style.height=(+b.dataset.v/max*100)+'%'})}
+  function grow(){wrap.classList.add('go');[].forEach.call(document.querySelectorAll('.sp-metrics [data-n]'),count);[].forEach.call(document.querySelectorAll('.mb'),function(b){b.querySelector('i').style.height=(Math.log(1+b.dataset.v/1000)/Math.log(1+max/1000)*100)+'%'})}
   function growD(){document.querySelector('.sp-demo').classList.add('go')}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e,o){if(e[0].isIntersecting){grow();o.disconnect()}},{threshold:.3}).observe(wrap);
     new IntersectionObserver(function(e,o){if(e[0].isIntersecting){growD();o.disconnect()}},{threshold:.2}).observe(document.querySelector('.demo-grid'));
   }else{grow();growD()}
+  /* YouTube All / Live Streams toggle */
+  var ytc=document.getElementById('dYT');
+  [].forEach.call(ytc.querySelectorAll('.yt-tog button'),function(btn){btn.addEventListener('click',function(){
+    [].forEach.call(ytc.querySelectorAll('.yt-tog button'),function(x){var on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+    [].forEach.call(ytc.querySelectorAll('.yt-pane'),function(p){var show=p.dataset.pane===btn.dataset.pane;p.hidden=!show;
+      if(show){var bars=p.querySelectorAll('.dr-t i,.g-bar i');[].forEach.call(bars,function(i){i.style.transition='none';i.style.width='0'});void p.offsetWidth;[].forEach.call(bars,function(i){i.style.transition='';i.style.width=''})}});
+  })});
+  /* live YouTube subscriber count (needs a key in config.js; otherwise keeps the typed 160+) */
+  (function(){var cfg=window.ASR_YT;if(!cfg||!cfg.apiKey)return;var el=document.getElementById('ytSubs');if(!el)return;
+    var n=el.querySelector('.ytn'),badge=el.querySelector('.live-b');
+    function load(){fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle='+encodeURIComponent(cfg.handle)+'&key='+encodeURIComponent(cfg.apiKey))
+      .then(function(r){return r.json()}).then(function(d){var st=d&&d.items&&d.items[0]&&d.items[0].statistics;
+        if(!st||st.hiddenSubscriberCount)return;n.textContent=(+st.subscriberCount).toLocaleString('en-US');badge.hidden=false}).catch(function(){})}
+    load();setInterval(load,300000)})();
   /* interactive readout */
   var read=document.getElementById('mbRead'),def=read.textContent;
   [].forEach.call(document.querySelectorAll('.mb'),function(b){
