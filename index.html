@@ -15,12 +15,14 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261219k">
+<link rel="stylesheet" href="styles.css?v=20261219l">
+<script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body>
+<div class="pt" id="pt" aria-hidden="true"><div class="pt-p"><img class="pt-l" src="asrl-wordmark-white.png" alt="" width="700" height="144"></div></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Atlantic Sim Racing home">
+  <a class="brand" href="index.html" aria-label="Atlantic Sim Racing home">
     <img class="brand-logo" src="asrl-wordmark-white.png" alt="ASRL Sim Racing League" width="700" height="144">
   </a>
   <nav>
@@ -102,6 +104,17 @@
       <div class="spot" id="spot" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14.5v-2.5a7.5 7.5 0 0 1 15 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="2.6" y="13" width="4.2" height="6.4" rx="1.8" fill="currentColor"/><rect x="17.2" y="13" width="4.2" height="6.4" rx="1.8" fill="currentColor"/><path d="M19.4 19.4c0 1.7-1.6 2.4-4.2 2.4h-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="spotT"></span></div>
       <div class="cue" id="cue"><span class="drive" id="driveBtn" role="button" tabindex="0" aria-label="Drive Now"><span class="d-t"><svg viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M2.6 10.6C6 10 9 10.4 10 12M21.4 10.6C18 10 15 10.4 14 12M12 14.6V21.6"/></svg>Drive Now</span></span><span class="d-s">or Scroll to Enter</span></div>
 
+    </div>
+  </section>
+
+  <!-- ============ CAR UNVEIL ============ -->
+  <section id="unveil" class="block unveil" aria-label="The ASRL car">
+    <div class="wrap">
+      <div class="uv" id="uv">
+        <img class="uv-c" src="car-reveal.jpg" alt="The ASRL GT3 car in its blue livery, sliding through a corner" width="1800" height="1093" loading="lazy" draggable="false">
+        <canvas class="uv-t" id="uvT" aria-hidden="true"></canvas>
+        <span class="uv-hint" id="uvHint">Move your cursor over the car</span>
+      </div>
     </div>
   </section>
 
@@ -357,6 +370,8 @@
 
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261219k"></script>
+<script src="main.js?v=20261219l"></script>
+<script src="unveil.js?v=20261219l" defer></script>
+<script src="transition.js?v=20261219l" defer></script>
 </body>
 </html>

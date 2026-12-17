@@ -11,12 +11,14 @@
 <meta name="description" content="Get in touch with Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261219k">
+<link rel="stylesheet" href="styles.css?v=20261219l">
+<script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact">
+<div class="pt" id="pt" aria-hidden="true"><div class="pt-p"><img class="pt-l" src="asrl-wordmark-white.png" alt="" width="700" height="144"></div></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Atlantic Sim Racing home">
+  <a class="brand" href="index.html" aria-label="Atlantic Sim Racing home">
     <img class="brand-logo" src="asrl-wordmark-white.png" alt="ASRL Sim Racing League" width="700" height="144">
   </a>
   <nav>
@@ -133,5 +135,6 @@
   if (left && Date.now() - left.t > STALE_MS) deliver(left);
 })();
 </script>
+<script src="transition.js?v=20261219l" defer></script>
 </body>
 </html>
