@@ -513,3 +513,9 @@ html.static{scroll-behavior:auto}
 .fl-de{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDUgMyI+CiAgPGRlc2M+CiAgICBGbGFnIG9mIEdlcm1hbnkKICA8L2Rlc2M+CiAgPHBhdGggaWQ9ImJsYWNrX3N0cmlwZSIgZmlsbD0iIzAwMCIgZD0iTTAgMGg1djNIMHoiLz4KICA8cGF0aCBpZD0icmVkX3N0cmlwZSIgZmlsbD0iI2QwMCIgZD0iTTAgMWg1djJIMHoiLz4KICA8cGF0aCBpZD0iZ29sZF9zdHJpcGUiIGZpbGw9IiNmZmNlMDAiIGQ9Ik0wIDJoNXYxSDB6Ii8+Cjwvc3ZnPgo=")}
 .fl-at{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgOSA2Ij48cGF0aCBmaWxsPSIjZWQyOTM5IiBkPSJNMCAwaDl2NkgweiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDJoOXYySDB6Ii8+PC9zdmc+")}
 
+
+/* round pills: the flag IS the right end of the button — no border/fill behind it, nothing glows past its edge */
+.trk .t-strip .g-tab{border:0;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.04)}
+.trk .t-strip .g-tab:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.trk .t-strip .g-tab.on{box-shadow:none;background:linear-gradient(var(--cyan),var(--cyan)) left center/calc(100% - 38px) 100% no-repeat}
+.trk .t-strip .g-tab .fl{opacity:1;position:relative;margin-left:-1px}
