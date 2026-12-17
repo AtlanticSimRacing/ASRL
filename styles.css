@@ -520,3 +520,9 @@ html.static{scroll-behavior:auto}
 .trk .t-strip .g-tab.on{box-shadow:none;background:linear-gradient(var(--cyan),var(--cyan)) left center/calc(100% - 38px) 100% no-repeat}
 .trk .t-strip .g-tab .fl{opacity:1;position:relative;margin-left:-1px}
 .trk .t-strip .g-tab .fl-ca{width:52px;background-size:cover}
+
+/* iRacing text wordmark, inline in the garage title */
+.ir-logo{display:inline-block;font-style:italic;font-weight:900;letter-spacing:-.01em;text-transform:none;white-space:nowrap;transform:skewX(-6deg)}
+.ir-logo i{font-style:italic;color:#e3262d;margin-right:.02em}
+.ir-logo{color:#fff;-webkit-text-fill-color:#fff}
+.ir-logo i{-webkit-text-fill-color:#e3262d}
