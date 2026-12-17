@@ -562,13 +562,13 @@
       if (onGo) onGo(cur, tabs);
       clearTimeout(showT); showT = setTimeout(() => slides[cur].classList.add('show'), 100);     // the stat titles animate in 0.1 s after the change
     };
-    $(prevSel).addEventListener('click', () => go(cur - 1));
-    $(nextSel).addEventListener('click', () => go(cur + 1));
+    $(prevSel)?.addEventListener('click', () => go(cur - 1));
+    $(nextSel)?.addEventListener('click', () => go(cur + 1));
     tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
     slides.forEach(sl => {                                  // a stat's line draws out only while its text is hovered
-      const ls = $$('.lines line', sl), ds = $$('.dot', sl);
+      const ls = $$('.lines line', sl), ds = $$('.dot', sl), hot = (a, n, v) => a[n] && a[n].classList.toggle('hot', v);
       $$('.co', sl).forEach((c, n) => {
-        const on = v => { ls[n].classList.toggle('hot', v); ds[n].classList.toggle('hot', v); };
+        const on = v => { hot(ls, n, v); hot(ds, n, v); };
         c.addEventListener('mouseenter', () => on(true)); c.addEventListener('mouseleave', () => on(false));
         c.addEventListener('focusin', () => on(true)); c.addEventListener('focusout', () => on(false));
       });
