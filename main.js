@@ -550,21 +550,21 @@
   }
 
   // gallery (cars + tracks share one implementation)
-  const initGallery = (root, stageSel, tabSel, prevSel, nextSel, tabTargets) => {
+  const initGallery = (root, stageSel, tabSel, prevSel, nextSel, onGo) => {
     const gar = $(root);
     if (!gar) return;
     const slides = $$(stageSel + ' .slide'), tabs = $$(tabSel + ' .g-tab'); let cur = 0;
     let showT = 0;
-    const tabOf = i => tabTargets ? tabTargets.reduce((r, f, k) => (i >= f ? k : r), 0) : i;
     const go = i => {
       cur = (i + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle('active', k === cur); s.classList.remove('show'); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
-      tabs.forEach((t, k) => t.classList.toggle('on', k === tabOf(cur)));
+      tabs.forEach((t, k) => t.classList.toggle('on', k === cur));
+      if (onGo) onGo(cur, tabs);
       clearTimeout(showT); showT = setTimeout(() => slides[cur].classList.add('show'), 100);     // the stat titles animate in 0.1 s after the change
     };
     $(prevSel).addEventListener('click', () => go(cur - 1));
     $(nextSel).addEventListener('click', () => go(cur + 1));
-    tabs.forEach((t, k) => t.addEventListener('click', () => go(tabTargets ? tabTargets[k] : k)));
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
     slides.forEach(sl => {                                  // a stat's line draws out only while its text is hovered
       const ls = $$('.lines line', sl), ds = $$('.dot', sl);
       $$('.co', sl).forEach((c, n) => {
@@ -580,5 +580,9 @@
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
   };
   initGallery('#gar', '#garStage', '#gTabs', '#gPrev', '#gNext');
-  initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', [0, 5, 7]);
+  initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', (i, tabs) => {   // glide the round strip so the current round sits in the middle
+    const strip = $('#tTabs'), view = strip.parentNode, t = tabs[i];
+    const max = Math.max(0, strip.scrollWidth - view.clientWidth);
+    strip.style.transform = 'translateX(' + (-Math.min(max, Math.max(0, t.offsetLeft + t.offsetWidth / 2 - view.clientWidth / 2))) + 'px)';
+  });
 })();
