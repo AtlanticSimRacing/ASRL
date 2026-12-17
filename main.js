@@ -581,6 +581,7 @@
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
   };
   initGallery('#gar', '#garStage', '#gTabs', '#gPrev', '#gNext');
+  $('#tTabs').parentNode.addEventListener('scroll', e => { e.target.scrollLeft = 0; });   // the browser must not scroll the strip itself when a half-hidden round is clicked
   const centerRound = () => {   // glide the round strip so the current round sits in the middle (whole bubble visible)
     const strip = $('#tTabs'), view = strip.parentNode, t = $('.g-tab.on', strip) || strip.firstElementChild;
     strip.style.transform = 'translateX(' + Math.round(view.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2)) + 'px)';
@@ -588,11 +589,25 @@
   initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', centerRound);
   const trk = $('#trk'), back = $('#tBack');
   let rewinding = false;
-  if (back) back.addEventListener('click', () => {            // slide all the way back to round 1: the card and the round buttons glide together
-    const api = trk._api; if (!api || rewinding || api.cur() === 0) return;
-    rewinding = true; trk.classList.add('rew');
-    const step = () => { const c = api.cur(); if (c <= 0) { setTimeout(() => { trk.classList.remove('rew'); rewinding = false; }, 250); return; } api.go(c - 1); setTimeout(step, 95); };
-    step();
+  if (back) back.addEventListener('click', () => {            // one long smooth slide back to round 1: the card and the round buttons travel together
+    const api = trk._api, slides = $$('#trkStage .slide'), strip = $('#tTabs'), tabs = $$('.g-tab', strip);
+    if (!api || rewinding || api.cur() === 0) return;
+    rewinding = true;
+    const from = slides[api.cur()], to = slides[0], D = 1200, ease = 'cubic-bezier(.65,0,.35,1)';
+    to.style.transition = 'none'; to.style.opacity = '1'; to.style.visibility = 'visible'; to.style.transform = 'translateX(-100%)';
+    from.style.transition = 'none'; from.style.transform = 'none';
+    void to.offsetWidth;
+    to.style.transition = from.style.transition = 'transform ' + D + 'ms ' + ease;
+    to.style.transform = 'none'; from.style.transform = 'translateX(100%)';
+    tabs.forEach((t, k) => t.classList.toggle('on', k === 0));
+    strip.style.transition = 'transform ' + D + 'ms ' + ease; centerRound();
+    setTimeout(() => {
+      from.style.transition = 'none'; from.style.opacity = '0'; from.style.visibility = 'hidden';
+      api.go(0);
+      setTimeout(() => { to.removeAttribute('style'); from.removeAttribute('style'); strip.style.transition = ''; rewinding = false; }, 80);
+    }, D + 30);
   });
+  const sizeBack = () => { const r = $$('#tTabs .g-tab').pop(); if (r && back) back.style.width = r.offsetWidth + 'px'; };
+  sizeBack(); addEventListener('load', sizeBack);
   centerRound(); addEventListener('resize', centerRound); addEventListener('load', centerRound);
 })();
