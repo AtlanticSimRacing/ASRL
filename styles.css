@@ -49,7 +49,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{top:auto;bottom:clamp(124px,16vh,156px)}
+.cap-hero{top:auto;bottom:clamp(150px,19vh,215px)}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
@@ -59,7 +59,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .cap .sub{margin:18px auto 0;max-width:40ch;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);font-size:clamp(1rem,2vw,1.25rem)}
 .cap h2{font-size:clamp(1.6rem,4.2vw,3rem);letter-spacing:-.02em;font-weight:650;line-height:1.1}
 
-.cue{cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
+.cue{cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
 .burn{position:relative;display:block}
 .cue-car{display:block;height:clamp(46px,7vh,62px);width:auto;filter:drop-shadow(0 0 4px #38cefc) drop-shadow(0 0 12px rgba(56,206,252,.8))}
 /* tyre smoke: puffs rise from the rear (top) corners of the car, which faces down the page */
@@ -260,9 +260,9 @@ html.static{scroll-behavior:auto}
 .rstats .bstat{flex:1;width:100%;box-sizing:border-box;padding:0;gap:calc(var(--cu)*1.5);justify-content:center;transition:flex-grow .3s ease,border-color .25s,box-shadow .25s,background .25s;min-height:0}
 .rstats .bstat:hover{flex-grow:2.3;border-color:#38cefc;background:#0d1a22;box-shadow:inset 0 0 calc(var(--cu)*6) rgba(56,206,252,.35)}
 .scr-r .gauge .g-k{font-size:calc(var(--u)*2.15)}
-.scr-r .rstats .k{font-size:calc(var(--cu)*6.6);letter-spacing:.06em;transition:font-size .3s}
+.scr-r .rstats .k{font-size:calc(var(--cu)*7.6);letter-spacing:.06em;transition:font-size .3s}
 .scr-r .rstats .v{font-size:calc(var(--cu)*16);transition:font-size .3s}
-.rstats .bstat:hover .k{font-size:calc(var(--cu)*7.6)}
+.rstats .bstat:hover .k{font-size:calc(var(--cu)*8.2)}
 .rstats .bstat:hover .v{font-size:calc(var(--cu)*18.5)}
 .scr-l .k{font-size:calc(var(--cu)*3.7);letter-spacing:.1em}
 .scr-l .v{font-size:calc(var(--cu)*9)}
@@ -298,3 +298,18 @@ html.static{scroll-behavior:auto}
 .spot.show{opacity:1;transform:none}
 .spot svg{flex:none;width:calc(var(--cu)*20);height:calc(var(--cu)*20)}
 .static .spot{display:none}
+
+.cap h1.hero-logo{margin:0;font-size:0;line-height:0;letter-spacing:0}
+.hero-logo img{display:block;width:min(46vw,520px);height:auto;margin:0 auto}
+#sceneR{opacity:0}
+.static #sceneR{display:none}
+/* Exit Car: bold, arrow lined up with the text */
+.back{font-family:"Eurostile",var(--font-ui);font-weight:900}
+.back span{display:block;padding-top:.06em}
+.back svg{position:relative;top:calc(var(--cu)*-1.2)}
+/* screen 2: easier to read green labels, bigger hover zoom */
+.scr-r .k,.scr-r .rstats .k{color:#6dff91;font-family:"Eurostile",var(--font-ui);font-weight:900;text-shadow:0 0 calc(var(--cu)*2.2) rgba(75,227,107,.55)}
+.scr-r .rstats .k{letter-spacing:.04em}
+.scr-r .gauge .g-k{font-size:calc(var(--u)*2.25);letter-spacing:.03em}
+.rstats .bstat{position:relative;transform-origin:100% 50%;transition:flex-grow .3s ease,transform .3s ease,border-color .25s,box-shadow .25s,background .25s}
+.rstats .bstat:hover{flex-grow:2.6;transform:scale(1.3);z-index:4;background:#0a1820}

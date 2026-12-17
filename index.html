@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261216y">
+<link rel="stylesheet" href="styles.css?v=20261217a">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
       </a>
     </div>
     <a class="nav-about" href="#about">About</a>
-    <a class="pill" href="#join">Join us</a>
+    <a class="pill" href="#join">Join the ASRL</a>
   </nav>
 </header>
 
@@ -49,6 +49,7 @@
 
       <div class="world" id="world">
       <video id="scene" class="scene" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video id="sceneR" class="scene" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <!-- cockpit screens (positioned over the car's 3 displays in the final frame) -->
       <div class="cockpit" id="cockpit">
         <div class="leds" id="leds" aria-hidden="true"></div>
@@ -90,7 +91,7 @@
 
       <!-- captions -->
       <div class="cap cap-hero" data-a="-0.05" data-b="0.335">
-        <h1>Sim Racing for<br>Atlantic Canadians</h1>
+        <h1 class="hero-logo"><img src="asrl-logo-hero.png?v=1" alt="ASRL: Sim Racing for Atlantic Canadians" width="1400" height="204"></h1>
         <p class="sub">An Online Community of Sim Racers from Atlantic Canada and Beyond</p>
       </div>
 
@@ -150,6 +151,6 @@
 
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261216y"></script>
+<script src="main.js?v=20261217a"></script>
 </body>
 </html>

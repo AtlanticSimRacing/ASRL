@@ -100,6 +100,8 @@
   vid.poster = small ? 'poster-sd.jpg?v=2' : 'poster-hd.jpg?v=2';
   vid.src = small ? 'intro-sd.mp4?v=2' : 'intro-hd.mp4?v=2';
   vid.load();
+  const vidR = $('#sceneR'); let rLoaded = false;
+  const loadR = () => { if (rLoaded) return; rLoaded = true; vidR.src = small ? 'intro-rev-sd.mp4?v=1' : 'intro-rev-hd.mp4?v=1'; vidR.load(); };
 
   let state = 'scrub';        // scrub | forward | reverse | open | exit | exitrev | ext
   let ready = false, swallow = false, lastWheel = 0;
@@ -131,7 +133,7 @@
     const n = Math.floor(10 * seg(pv, .82, .95) + .001);
     leds.forEach((l, i) => { l.classList.toggle('show', pv >= .8); l.classList.toggle('on', i < n); });
     shake = (state !== 'forward' && state !== 'open') ? 0 : seg(pv, .755, .775) * (1 - seg(pv, .835, .885));   // engine start rumble
-    { const t = clamp((pv - .68) / (.95 - .68)); focus = (state !== 'forward' && state !== 'open') ? 0 : t * t * (3 - 2 * t); }   // one continuous push-in that begins while the car is still arriving
+    { const t = clamp((pv - .76) / (.91 - .76)); focus = (state !== 'forward' && state !== 'open') ? 0 : t * t * (3 - 2 * t); }   // one continuous push-in that begins while the car is still arriving
     landed = pv >= PV_END - .005 && (state === 'forward' || state === 'open');
     cockpit.classList.toggle('live', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
@@ -310,7 +312,7 @@
 
   function startForward() {
     if (busy()) return;
-    state = 'forward'; lock(true);
+    state = 'forward'; lock(true); loadR();
     // carry on from the frame already on screen; the page is NOT touched while it plays (nothing to fight with)
     const f0 = vid.readyState >= 2 ? clamp(vid.currentTime * FPS, 0, F_DOOR + 2) : F_DOOR * cur;
     const t0 = performance.now();
@@ -355,7 +357,8 @@
     const t0 = performance.now();
     let out0 = 0, lastSeek = -9;
     const T1 = 600;                                    // screens + lights shut off first (no rumble), then the car rewinds
-    let cut = false;
+    let cut = false, rStarted = false;
+    const useR = rLoaded && vidR.readyState >= 3;
     closeFs(); resetSwitches(); cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
@@ -365,11 +368,27 @@
       if (el < T1) { /* screens powering down */ }
       else if (!cut) { cut = true; update(PV_END); cockpit.classList.remove('off'); }
       else if (!out0) {
-        const k = clamp((el - T1) / dur);
-        const f = F_END - (F_END - F_DOOR) * k;
-        if (!vid.seeking && Math.abs(f - lastSeek) >= 1) { lastSeek = f; setFrame(f); }
-        update(pvOfFrame(f));
-        if (k >= 1) { out0 = now; setFrame(F_DOOR); }
+        const g = geom();
+        if (useR && !rStarted) {                       // smooth rewind: play the reversed copy of the clip forwards
+          rStarted = true; setFrame(0);                // the main video parks on frame 0 underneath, ready for the hand-back
+          vidR.currentTime = 0; vidR.playbackRate = REV_SPEED; vidR.style.opacity = 1; const pr = vidR.play(); if (pr && pr.catch) pr.catch(() => {});
+          jump(g.top + g.scrub);
+        }
+        if (useR) {
+          const f = clamp(F_END - vidR.currentTime * FPS, 0, F_END);
+          update(pvOfFrame(f));
+          if (f <= F_DOOR) jump(g.top + g.scrub * f / F_DOOR);
+          if (vidR.ended || f <= .2) {
+            vidR.pause(); vid.style.opacity = 1; vidR.style.opacity = 0;
+            state = 'scrub'; lock(false); cur = target = 0; jump(0); lastF = -1; update(0); return;
+          }
+        } else {
+          const k = clamp((el - T1) / dur);
+          const f = F_END - (F_END - F_DOOR) * k;
+          if (!vid.seeking && Math.abs(f - lastSeek) >= 1) { lastSeek = f; setFrame(f); }
+          update(pvOfFrame(f));
+          if (k >= 1) { out0 = now; setFrame(F_DOOR); }
+        }
       }
       if (out0) {                                      // glide back to the top of the page
         const g = geom(), OUT_MS = 900;
@@ -383,7 +402,7 @@
   }
 
   // menu jump past the intro: show the cockpit with the screens on, no animation
-  function setOpenInstant() { state = 'open'; lock(false); setFrame(F_END); cockpit.classList.remove('off'); update(PV_OPEN); }
+  function setOpenInstant() { loadR(); state = 'open'; lock(false); setFrame(F_END); cockpit.classList.remove('off'); update(PV_OPEN); }
 
   function toTop() {
     state = 'scrub'; lock(false);
