@@ -165,7 +165,8 @@
       let bs = 1, bx = 0, by = 0;
       if (focus > 0) {
         const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
-        const full = W < 700 ? 1.9 : 1.36;
+        // as close as the window allows while all three screens (plus a little margin) stay in view
+        const full = clamp(Math.min(W * .93 / ((1348 - 625) * fr.s), H * .72 / ((767 - 593) * fr.s)), 1.2, 3.6);
         bs = 1 + (full - 1) * focus;
         const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
         bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);

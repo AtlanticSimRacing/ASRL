@@ -49,7 +49,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
 .cap{position:absolute;left:0;right:0;text-align:center;padding:0 24px;opacity:0;pointer-events:none;will-change:opacity,transform}
-.cap-hero{top:auto;bottom:calc(clamp(46px,7vh,62px) + 3.8vh + 20px)}
+.cap-hero{top:auto;bottom:calc(clamp(46px,7vh,62px) + 3.8vh + 32px)}
 .cap-low{bottom:11vh;text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .cap-logo{display:block;height:clamp(36px,6.5vh,60px);width:auto;margin:0 auto 18px;filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:14px}
@@ -200,7 +200,7 @@ html.static{scroll-behavior:auto}
 @media (max-width:820px){.tiles{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.tiles{grid-template-columns:1fr}}
 /* about + join */
-#about .eyebrow{font-size:clamp(16px,1.6vw,21px);margin-bottom:18px}
+#about .eyebrow,#reviews .eyebrow{font-size:clamp(16px,1.6vw,21px);margin-bottom:18px}
 .lead+.lead{margin-top:1.1em}
 #about .big,#why .big{font-size:clamp(1.5rem,4.1vw,3rem)}
 
@@ -253,7 +253,7 @@ html.static{scroll-behavior:auto}
 .swb.off i{background:transparent;box-shadow:none;border:calc(var(--cu)*.9) solid #7b8791;box-sizing:border-box}
 /* right screen: title, speedometer + stats */
 .scr-r{flex-direction:column;justify-content:flex-start;gap:calc(var(--cu)*3);padding:calc(var(--cu)*4.5) calc(var(--cu)*4.5) calc(var(--cu)*4)}
-.rtitle{font-family:var(--font-ui);text-transform:uppercase;font-size:calc(var(--cu)*6.6);letter-spacing:.14em;padding-left:.14em;color:#bfe9ff;line-height:1;text-shadow:0 0 calc(var(--cu)*4) rgba(56,206,252,.6);width:100%;text-align:center;padding-bottom:calc(var(--cu)*2.4);border-bottom:1px solid rgba(56,206,252,.35)}
+.rtitle{font-family:var(--font-ui);text-transform:uppercase;font-size:calc(var(--cu)*7.2);font-family:"Eurostile",var(--font-ui);font-weight:900;letter-spacing:.08em;padding-left:.08em;color:#bfe9ff;line-height:1;text-shadow:0 0 calc(var(--cu)*4) rgba(56,206,252,.6);width:100%;text-align:center;padding-bottom:calc(var(--cu)*2.4);border-bottom:1px solid rgba(56,206,252,.35)}
 .rrow{display:flex;gap:calc(var(--cu)*5);flex:1;min-height:0;width:100%;align-items:center}
 .scr-r .gauge{--u:calc(var(--cu)*3);flex:none;margin:0;transition:transform .12s;cursor:pointer}
 .rstats{display:flex;flex-direction:column;gap:calc(var(--cu)*2.5);flex:1;min-width:0;align-self:stretch}
@@ -312,9 +312,9 @@ html.static{scroll-behavior:auto}
 /* reviews */
 #reviews{padding-top:clamp(24px,4vw,48px)}
 #reviews .big{font-size:clamp(1.5rem,4.1vw,3rem);margin-bottom:clamp(22px,3vw,34px)}
-.quotes{column-count:3;column-gap:14px}
-.quote{break-inside:avoid;margin:0 0 14px;padding:clamp(18px,2.2vw,26px);border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.qcol{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.quote{margin:0;padding:clamp(18px,2.2vw,26px);border-radius:22px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative}
 .quote::before{content:"\201C";display:block;font-family:Georgia,serif;font-size:3.2rem;line-height:.55;height:1.5rem;color:var(--cyan)}
 .quote p{margin:0;font-size:clamp(.95rem,1.25vw,1.05rem);line-height:1.5;color:var(--fg)}
-@media (max-width:900px){.quotes{column-count:2}}
-@media (max-width:560px){.quotes{column-count:1}}
+@media (max-width:900px){.quotes{grid-template-columns:1fr}.qcol{justify-content:flex-start}}
