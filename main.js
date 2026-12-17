@@ -85,6 +85,7 @@
   // ---- story: scroll zooms in for 12 frames, then the animation takes over; scroll up to rewind ----
   const FPS = 24, F_DOOR = 12, F_END = 92;          // hand over after 12 frames of scrolling
   const PV_DOOR = .34, PV_END = .76, PV_OPEN = .95;  // "story position" used by the HUD / caption timings
+  const TAIL_D = (900 + 2800) * .75;               // arrival -> fully zoomed: 25% quicker than before
   const HOLD_MS = 900;                              // sit in the driver's seat looking at the dash before the screens switch on
   const TAIL_MS = 2800;                               // screens switch on one by one after the hold
   const REV_SPEED = 1.7;                             // rewind plays a bit faster than real time
@@ -343,10 +344,10 @@
         update(pvOfFrame(f));
       }
       if (tailAt) {
-        const h = clamp((now - tailAt) / HOLD_MS), k = clamp((now - tailAt - HOLD_MS) / TAIL_MS);
-        // the push-in keeps drifting through the hold, so the arrival and the push-in read as one motion
-        update(k > 0 ? .80 + (PV_OPEN - .80) * k : PV_END + (.80 - PV_END) * h);
-        if (now - tailAt >= HOLD_MS + TAIL_MS) {
+        const u = clamp((now - tailAt) / TAIL_D);
+        // one constant-speed glide from the arrival pose to the fully zoomed cockpit (the camera's own easing smooths the ends)
+        update(PV_END + (PV_OPEN - PV_END) * u);
+        if (u >= 1) {
           state = 'open'; lock(false); update(PV_OPEN);
           jump(geom().endY);                          // one invisible jump to the end of the pinned area
           return;
