@@ -359,14 +359,17 @@ html.static{scroll-behavior:auto}
 .g-title b{display:block;font-weight:900;font-size:clamp(1.6rem,4vw,3.2rem);line-height:1;letter-spacing:-.01em}
 .g-title span{display:block;margin-top:.4em;font-size:clamp(11px,1.15vw,15px);letter-spacing:.2em;text-transform:uppercase;color:#7fe0ff;font-weight:400;display:inline-block;padding:.35em .7em;border-radius:6px;background:rgba(5,8,14,.62);text-shadow:none}
 .lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
-.lines line{stroke:var(--cyan);stroke-width:.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px rgba(56,206,252,.8));transition:stroke-dashoffset .55s ease-out}
+.lines line{stroke:var(--cyan);stroke-width:.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px rgba(56,206,252,.8));transition:stroke-dashoffset .5s ease-out}
 .dot{position:absolute;z-index:3;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);opacity:0;transition:opacity .3s}
 .co{position:absolute;z-index:3;top:78.5%;transform:translateX(-50%);width:clamp(110px,17%,220px);text-align:center}
 .co>div{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
 .co strong{display:block;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(.8rem,1.5vw,1.3rem);line-height:1.05;white-space:nowrap;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .co em{display:block;margin-top:.3em;font-style:normal;font-size:clamp(8.5px,.9vw,12px);letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:#b9c6d2;text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.gar.seen .slide.active .dot{opacity:1;transition-delay:calc(.35s + var(--n)*.14s)}
-.gar.seen .slide.active .lines line{stroke-dashoffset:0;transition-delay:calc(.45s + var(--n)*.14s)}
+.dot.hot{opacity:1}
+.lines line.hot{stroke-dashoffset:0}
+.co{cursor:default;padding:10px 0 14px;margin-top:-10px}
+.co:hover strong{color:var(--cyan)}
+.co strong{transition:color .2s}
 .gar.seen .slide.active .co>div{opacity:1;transform:none;transition-delay:calc(.95s + var(--n)*.14s)}
 .g-arrow{position:absolute;top:50%;z-index:5;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,11,16,.6);backdrop-filter:blur(4px);color:#fff;font-size:28px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .g-arrow:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(56,206,252,.12)}

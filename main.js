@@ -539,6 +539,14 @@
     $('#gPrev').addEventListener('click', () => go(cur - 1));
     $('#gNext').addEventListener('click', () => go(cur + 1));
     tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    slides.forEach(sl => {                                  // a stat's line draws out only while its text is hovered
+      const ls = $$('.lines line', sl), ds = $$('.dot', sl);
+      $$('.co', sl).forEach((c, n) => {
+        const on = v => { ls[n].classList.toggle('hot', v); ds[n].classList.toggle('hot', v); };
+        c.addEventListener('mouseenter', () => on(true)); c.addEventListener('mouseleave', () => on(false));
+        c.addEventListener('focusin', () => on(true)); c.addEventListener('focusout', () => on(false));
+      });
+    });
     gar.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); else if (e.key === 'ArrowRight') go(cur + 1); });
     let sx = null; const st = $('#garStage');
     st.addEventListener('pointerdown', e => { sx = e.clientX; });
