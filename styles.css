@@ -338,7 +338,7 @@ html.static{scroll-behavior:auto}
 .cue{bottom:3.6vh}
 .drive{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;box-sizing:border-box;width:clamp(260px,26vw,400px);padding:.55em 1em;border-radius:.42em;background:#2e9e2f;border:1px solid #43b844;box-shadow:0 0 0 .22em rgba(38,39,45,.92),0 .3em 1em rgba(0,0,0,.55);color:#fff;white-space:nowrap;text-align:center;transition:filter .15s,transform .15s}
 .d-t{display:flex;align-items:center;gap:.5em;font-family:"Eurostile","Arial Narrow",sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.25);font-size:clamp(17px,1.7vw,26px);line-height:1.15}
-.d-s{margin-top:.85em;color:#fff;text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 16px rgba(0,11,26,.8);font-family:"Roboto Mono","SF Mono",Menlo,Consolas,"Liberation Mono",ui-monospace,monospace;font-weight:700;font-size:clamp(10.5px,.95vw,14.5px);letter-spacing:.01em;line-height:1.2;opacity:.95}
+.d-s{margin-top:.85em;color:#fff;text-shadow:0 0 3px #000b1a,0 0 8px rgba(0,11,26,.95),0 0 16px rgba(0,11,26,.8);font-family:"Eurostile",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(10px,.95vw,14px);letter-spacing:.16em;line-height:1.2;white-space:nowrap}
 .cue:hover .drive{filter:brightness(1.12)}
 .cue:active .drive{transform:scale(.98)}
 .cue:focus-visible .drive{outline:2px solid #fff;outline-offset:5px}
