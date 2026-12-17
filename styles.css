@@ -494,6 +494,6 @@ html.static{scroll-behavior:auto}
 @media (min-width:901px){.track{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%)}}
 
 .trk .g-title{gap:4px}
-.t-tour{display:block;font-style:normal;font-family:"Eurostile",sans-serif;font-weight:400;font-size:clamp(9px,.85vw,12px);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);text-shadow:0 1px 8px rgba(0,0,0,.85);text-align:left;padding-left:2px}
-.t-tour{text-shadow:0 0 6px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8);font-weight:700}
-.trk .slide::after{background:linear-gradient(180deg,rgba(5,6,10,.78) 0,rgba(5,6,10,.45) 14%,rgba(5,6,10,.08) 30%,rgba(5,6,10,.1) 52%,rgba(5,6,10,.78) 70%,rgba(5,6,10,.92) 100%)}
+.t-tour{display:block;font-style:normal;font-family:var(--font);font-weight:400;font-size:clamp(8px,.72vw,10.5px);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);text-align:left;padding-left:2px;margin-top:.3em}
+.t-tour{text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.trk .slide::after{background:linear-gradient(180deg,rgba(5,6,10,.62) 0,rgba(5,6,10,.08) 24%,rgba(5,6,10,.1) 52%,rgba(5,6,10,.78) 70%,rgba(5,6,10,.92) 100%)}
