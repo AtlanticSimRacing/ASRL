@@ -318,3 +318,10 @@ html.static{scroll-behavior:auto}
 .quote::before{content:"\201C";display:block;font-family:Georgia,serif;font-size:3.2rem;line-height:.55;height:1.5rem;color:var(--cyan)}
 .quote p{margin:0;font-size:clamp(.95rem,1.25vw,1.05rem);line-height:1.5;color:var(--fg)}
 @media (max-width:900px){.quotes{grid-template-columns:1fr}.qcol{justify-content:flex-start}}
+
+/* 404 page */
+.e404{display:flex;align-items:center;justify-content:center;text-align:center}
+.e404 .wrap{display:flex;flex-direction:column;align-items:center;width:min(560px,100% - 40px)}
+.e404 .flag{width:min(300px,64vw);height:auto;border-radius:6px;box-shadow:0 14px 50px -14px rgba(255,136,0,.35),0 0 0 1px rgba(255,255,255,.08)}
+.e404 h1{margin:clamp(22px,3.5vw,34px) 0 0;font-family:"Eurostile",var(--font-ui);font-weight:900;font-size:clamp(3.4rem,11vw,6.5rem);line-height:1;letter-spacing:.04em}
+.e404 p{margin:14px 0 0;color:var(--mute);font-size:clamp(1rem,2vw,1.25rem)}
