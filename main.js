@@ -182,7 +182,8 @@
         tx = clamp(tx, -lx, lx); ty = clamp(ty, -ly, ly);
       } else {
         ts = bs;
-        tx = bx - (landed ? mx * W * .008 : 0); ty = by - (landed ? my * H * .008 : 0);
+        const mt = landed && fcs >= .995;                 // mouse-follow stays off while the zoom is still moving
+        tx = bx - (mt ? mx * W * .008 : 0); ty = by - (mt ? my * H * .008 : 0);
       }
     }
     if (exitTween) {                                  // leaving the cockpit: ease the camera back to neutral over time (no sudden start)
@@ -476,4 +477,17 @@
   onScroll();
   const go = () => setTimeout(() => { ready = true; onScroll(); }, 300);
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+
+  // testimonials carousel: arrows, mouse drag, touch swipe (native)
+  const qt = $('#qtrack');
+  if (qt) {
+    const step = () => { const c = qt.querySelector('.quote'); return (c ? c.offsetWidth + 14 : 300) * 2; };
+    $('#qprev').addEventListener('click', () => qt.scrollBy({ left: -step(), behavior: 'smooth' }));
+    $('#qnext').addEventListener('click', () => qt.scrollBy({ left: step(), behavior: 'smooth' }));
+    let down = false, sx = 0, sl = 0;
+    qt.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = qt.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; qt.classList.add('drag'); qt.scrollLeft = sl - (e.clientX - sx); });
+    addEventListener('pointerup', () => { if (!down) return; down = false; qt.classList.remove('drag'); });
+    qt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') qt.scrollBy({ left: step() / 2, behavior: 'smooth' }); else if (e.key === 'ArrowLeft') qt.scrollBy({ left: -step() / 2, behavior: 'smooth' }); });
+  }
 })();

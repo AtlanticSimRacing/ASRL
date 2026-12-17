@@ -11,30 +11,27 @@
 <meta name="description" content="Get in touch with Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261217f">
+<link rel="stylesheet" href="styles.css?v=20261217h">
 </head>
 <body class="page-contact">
 
 <header class="nav">
-  <a class="brand" href="index.html" aria-label="Atlantic Sim Racing home">
+  <a class="brand" href="#top" aria-label="Atlantic Sim Racing home">
     <img class="brand-logo" src="asrl-wordmark-white.png" alt="ASRL Sim Racing League" width="700" height="144">
   </a>
   <nav>
     <div class="socials">
-      <a class="soc" data-link="discord" href="https://discord.com/invite/7rqwjRKNhr" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17.5h-8l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11.5" r="1.2" fill="currentColor"/></svg>
+      <a class="soc" data-link="discord" href="https://discord.com/invite/7rqwjRKNhr" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img src="icons/discord.png" alt="" width="26" height="26">
       </a>
-      <a class="soc" data-link="youtube" href="https://www.youtube.com/@AtlanticSimRacing" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>
+      <a class="soc" data-link="youtube" href="https://www.youtube.com/@AtlanticSimRacing" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="icons/youtube.png" alt="" width="26" height="26">
       </a>
-      <a class="soc" data-link="instagram" href="https://www.instagram.com/atlanticsimracing/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+      <a class="soc" data-link="instagram" href="https://www.instagram.com/atlanticsimracing/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="icons/instagram.png" alt="" width="26" height="26">
       </a>
-      <a class="soc" data-link="facebook" href="https://www.facebook.com/atlanticsimracing/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H7.9v3h2.6V21z" fill="currentColor"/></svg>
+      <a class="soc" data-link="facebook" href="https://www.facebook.com/atlanticsimracing/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img src="icons/facebook.png" alt="" width="26" height="26">
       </a>
     </div>
     <a class="nav-about" href="index.html#about">About</a>
+    <a class="nav-about" href="contact.html">Contact</a>
     <a class="pill" href="index.html#join">Join Us</a>
   </nav>
 </header>
@@ -63,7 +60,7 @@
       <p class="fstatus" id="fstatus" role="status" aria-live="polite"></p>
     </form>
 
-    <p class="back"><a href="index.html">&larr; Back to home</a></p>
+    <p class="backhome"><a href="index.html">&larr; Back to home</a></p>
   </div>
 </main>
 
@@ -113,16 +110,21 @@
     if (!m.name || !m.contact || !m.message) { say('Please fill in your name, contact info and a message.', 'err'); return; }
     if (d._honey) { say('Thanks! Your message is on its way.', 'ok'); form.reset(); return; }   // bot: pretend success
 
-    // instant feedback, then deliver in the background
-    say('Thanks! Your message is on its way.', 'ok');
+    // "Sending..." for 2 seconds, then the thanks message; delivery carries on in the background
+    const btn = document.getElementById('sendBtn');
+    btn.disabled = true; btn.textContent = 'Sending...'; say('Sending...', '');
     form.reset();
     store.set(m);
-    deliver(m).then(ok => {
-      if (ok) return;
-      // could not send: put their text back so nothing is lost
-      form.name.value = m.name; form.contact.value = m.contact; form.message.value = m.message;
+    let failed = false, shown = false;
+    const showErr = () => {
+      form.name.value = m.name; form.contact.value = m.contact; form.message.value = m.message;     // could not send: put their text back
       say('Sorry, that didn\u2019t send. Your message is still here, so please try again, or email us at ' + TO + '.', 'err');
-    });
+    };
+    deliver(m).then(ok => { if (ok) return; failed = true; if (shown) showErr(); });
+    setTimeout(() => {
+      shown = true; btn.disabled = false; btn.textContent = 'Send';
+      if (failed) showErr(); else say('Thanks! Your message is on its way.', 'ok');
+    }, 2000);
   });
 
   // if the page was closed before a message finished sending, quietly try again later

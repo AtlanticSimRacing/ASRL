@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261217f">
+<link rel="stylesheet" href="styles.css?v=20261217h">
 </head>
 <body>
 
@@ -54,7 +54,6 @@
       <!-- cockpit screens (positioned over the car's 3 displays in the final frame) -->
       <div class="cockpit" id="cockpit">
         <div class="leds" id="leds" aria-hidden="true"></div>
-        <div class="spot" id="spot" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14.5v-2.5a7.5 7.5 0 0 1 15 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="2.6" y="13" width="4.2" height="6.4" rx="1.8" fill="currentColor"/><rect x="17.2" y="13" width="4.2" height="6.4" rx="1.8" fill="currentColor"/><path d="M19.4 19.4c0 1.7-1.6 2.4-4.2 2.4h-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="spotT"></span></div>
         <div class="scr scr-l" data-i="0" tabindex="0">
           <button class="back" id="backBtn" data-act="exit" type="button" aria-label="Exit the car"><span>Exit Car</span><svg viewBox="125 112 482 366" aria-hidden="true"><g transform="translate(736 0) scale(-1 1)"><path d="M345 123 140 252Q133 258 140 264L328 393 342 317C470 312 540 360 580 462Q586 470 596 468Q606 465 604 450C596 290 500 215 348 204Z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></g></svg></button>
           <button class="swb" data-act="sw1" type="button"><i></i><span class="t">Turn off Screen 1</span></button>
@@ -96,6 +95,7 @@
         <p class="sub">An Online Community of Sim Racers from Atlantic Canada and Beyond</p>
       </div>
 
+      <div class="spot" id="spot" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14.5v-2.5a7.5 7.5 0 0 1 15 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="2.6" y="13" width="4.2" height="6.4" rx="1.8" fill="currentColor"/><rect x="17.2" y="13" width="4.2" height="6.4" rx="1.8" fill="currentColor"/><path d="M19.4 19.4c0 1.7-1.6 2.4-4.2 2.4h-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="spotT"></span></div>
       <div class="cue" id="cue" role="button" tabindex="0" aria-label="Scroll to enter"><div class="burn"><img class="cue-car" src="car-cue.png?v=3" alt="" width="44" height="88"><span class="smoke l"><i style="--d:0;--x:-3"></i><i style="--d:0.3;--x:-9"></i><i style="--d:0.6;--x:-5"></i><i style="--d:0.9;--x:-12"></i><i style="--d:1.2;--x:-7"></i></span><span class="smoke r"><i style="--d:0.15;--x:3"></i><i style="--d:0.45;--x:9"></i><i style="--d:0.75;--x:5"></i><i style="--d:1.05;--x:12"></i><i style="--d:1.35;--x:7"></i></span><span class="cue-text">Scroll to Enter</span></div></div>
 
     </div>
@@ -128,22 +128,19 @@
     <div class="wrap">
       <p class="eyebrow reveal">Testimonials</p>
       <h2 class="big reveal">What Our Drivers Are Saying</h2>
-      <div class="quotes reveal">
-        <div class="qcol">
+      <div class="carousel reveal">
+        <div class="track" id="qtrack" tabindex="0" role="region" aria-label="Driver testimonials">
           <figure class="quote"><p>Lots of fun, clean racing.</p></figure>
           <figure class="quote"><p>It’s been amazing, learned a lot and it was great talking to and getting to know everyone.</p></figure>
           <figure class="quote"><p>Great experience. Very respectful racing, awesome community, dedicated admins.</p></figure>
-        </div>
-        <div class="qcol">
           <figure class="quote"><p>As my introduction to iRacing and league racing in general, my experience in the ASRL couldn’t have been more welcoming.</p></figure>
           <figure class="quote"><p>Everyone has been so supportive and eager to see others do well, especially at the start when I had no idea how the platform ran, got a lot of great tips from the guys.</p></figure>
           <figure class="quote"><p>It has been nothing but a blast from start to finish.</p></figure>
-        </div>
-        <div class="qcol">
           <figure class="quote"><p>Great broadcast guys. So enjoyable to watch.</p></figure>
           <figure class="quote"><p>It’s awesome seeing local drivers compete at this level. These guys are all super competitive.</p></figure>
           <figure class="quote"><p>Awesome job from our commentary team...it was a great stream!</p></figure>
         </div>
+        <div class="qnav"><button type="button" class="qbtn" id="qprev" aria-label="Previous testimonials">&#8249;</button><button type="button" class="qbtn" id="qnext" aria-label="Next testimonials">&#8250;</button></div>
       </div>
     </div>
   </section>
@@ -177,6 +174,6 @@
 
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261217f"></script>
+<script src="main.js?v=20261217h"></script>
 </body>
 </html>
