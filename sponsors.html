@@ -11,7 +11,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261219b">
+<link rel="stylesheet" href="styles.css?v=20261219e">
 </head>
 <body class="page-contact page-sponsors">
 
@@ -43,9 +43,9 @@
     <div class="sp-new">
       <p class="sp-sub sp-orig">Put your business in front of <span class="sp-rot" id="spRot" aria-live="polite">sim racers</span></p>
       <div class="sp-hero" id="spHero">
-        <div class="sh"><b data-n="290">290</b><span>Members</span></div>
-        <div class="sh"><b data-n="801">801</b><span>Followers</span></div>
-        <div class="sh"><b data-n="82">82</b><span>Registered Drivers</span></div>
+        <div class="sh" tabindex="0"><b data-n="290">290</b><span class="sl"><i class="l1">Members</i><i class="l2">Discord Members</i></span></div>
+        <div class="sh" tabindex="0"><b data-n="801">801</b><span class="sl"><i class="l1">Followers</i><i class="l2">Followers across all platforms</i></span></div>
+        <div class="sh" tabindex="0"><b data-n="82">82</b><span class="sl"><i class="l1">Registered Drivers</i><i class="l2">Registered iRacing Drivers</i></span></div>
       </div>
     <div class="sp-metrics">
       <h3 class="sp-mh">Our Reach</h3>
@@ -72,7 +72,7 @@
       <p class="sp-read" id="mbRead" aria-live="polite">Hover a bar for details.</p>
     </div>
     <div class="sp-demo">
-      <h3 class="sp-mh">Who&rsquo;s watching</h3>
+      <h3 class="sp-mh">Who&rsquo;s Watching?</h3>
       <p class="sp-ms">Audience age and gender breakdown</p>
       <div class="plat-tog" role="tablist" aria-label="Audience platform">
         <button type="button" class="on" role="tab" aria-selected="true" data-plat="dYT">YouTube</button>
@@ -255,7 +255,7 @@ document.querySelectorAll('.sp-btn').forEach(function(b){b.addEventListener('cli
 })});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-<script src="config.js?v=20261219b"></script>
+<script src="config.js?v=20261219e"></script>
 <script>
 (function(){
   /* rotating audience word: letters blur out and the next word blurs in */
@@ -313,12 +313,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
   function tween(to){var from=+tn.textContent.replace(/,/g,'')||0,t0=null,id=++tok;
     function f(t){if(id!==tok)return;t0=t0||t;var p=Math.min((t-t0)/320,1);tn.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
   [].forEach.call(document.querySelectorAll('.mb'),function(b){
+    var bar=b.querySelector('.mb-col i');
     function on(){[].forEach.call(document.querySelectorAll('.mb'),function(x){x.classList.toggle('sel',x===b);x.classList.toggle('dim',x!==b)});
       var v=+b.dataset.v,sub=b.dataset.sub?b.dataset.sub+', ':'';
       read.innerHTML='<b>'+b.dataset.name+'</b>: '+sub+fmt(v)+'+ Views'+(b.dataset.live?' <span class="live-b"><i></i>LIVE</span>':'');
       tl.textContent=b.dataset.name+' views';tween(v)}
     function off(){[].forEach.call(document.querySelectorAll('.mb'),function(x){x.classList.remove('sel','dim')});read.textContent=def;tl.textContent='total views';tween(total)}
-    b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off);
+    bar.addEventListener('mouseenter',on);b.addEventListener('focus',on);bar.addEventListener('mouseleave',off);b.addEventListener('blur',off);
   });
 })();
 </script>

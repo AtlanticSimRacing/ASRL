@@ -702,3 +702,16 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 .sp-btn img[src*="simbot"]{left:7%;width:86%}
 
 .sp-title{margin-bottom:34px}
+
+/* sponsors v7 */
+.sp-title{justify-content:center;margin-bottom:46px}
+.mb,.mb-col{pointer-events:none}
+.mb-col i{pointer-events:auto;cursor:default}
+.sh{cursor:default;transform-origin:50% 100%;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s,background .25s;min-height:84px}
+.sh .sl{position:relative;display:block;margin-top:5px;min-height:2.4em}
+.sh .sl i{font-style:normal;display:block}
+.sh .sl .l2{display:none}
+.sh:hover,.sh:focus-visible{transform:scale(1.22);border-color:var(--cyan);box-shadow:0 10px 30px rgba(56,206,252,.28);z-index:3;outline:none}
+.sh:hover .l1,.sh:focus-visible .l1{display:none}
+.sh:hover .l2,.sh:focus-visible .l2{display:block;color:#fff}
+.sp-btn img[src*="erc"]{border-radius:12px}
