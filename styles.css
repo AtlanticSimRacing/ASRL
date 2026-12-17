@@ -519,3 +519,4 @@ html.static{scroll-behavior:auto}
 .trk .t-strip .g-tab:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .trk .t-strip .g-tab.on{box-shadow:none;background:linear-gradient(var(--cyan),var(--cyan)) left center/calc(100% - 38px) 100% no-repeat}
 .trk .t-strip .g-tab .fl{opacity:1;position:relative;margin-left:-1px}
+.trk .t-strip .g-tab .fl-ca{width:52px;background-size:cover}
