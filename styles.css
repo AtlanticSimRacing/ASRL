@@ -335,8 +335,10 @@ html.static{scroll-behavior:auto}
 .e404 p{margin:14px 0 0;color:var(--mute);font-size:clamp(1rem,2vw,1.25rem)}
 
 /* Drive Now button (modelled on the iRacing session button) */
-.cue{bottom:5vh}
-.drive{display:flex;align-items:center;justify-content:center;gap:.55em;min-width:clamp(190px,17vw,260px);padding:.78em 1.6em;border-radius:.5em;background:linear-gradient(#2fb236,#1f8f25);border:1px solid #46d14d;box-shadow:0 2px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(16px,1.35vw,21px);letter-spacing:.01em;white-space:nowrap;transition:filter .15s,transform .15s}
+.cue{bottom:4.2vh}
+.drive{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.18em;box-sizing:border-box;width:clamp(260px,26vw,400px);padding:.5em 1em .55em;border-radius:.42em;background:#2e9e2f;border:1px solid #43b844;box-shadow:0 0 0 .22em rgba(38,39,45,.92),0 .3em 1em rgba(0,0,0,.55);color:#fff;white-space:nowrap;text-align:center;transition:filter .15s,transform .15s}
+.d-t{display:flex;align-items:center;gap:.5em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:clamp(19px,1.9vw,29px);line-height:1.15}
+.d-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:700;font-size:clamp(10.5px,.95vw,14.5px);letter-spacing:.01em;line-height:1.2;opacity:.95}
 .cue:hover .drive{filter:brightness(1.12)}
 .cue:active .drive{transform:scale(.98)}
-.cue:focus-visible .drive{outline:2px solid #fff;outline-offset:3px}
+.cue:focus-visible .drive{outline:2px solid #fff;outline-offset:5px}
