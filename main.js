@@ -549,20 +549,22 @@
     qt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') push(1); else if (e.key === 'ArrowLeft') push(-1); });
   }
 
-  // choose-your-car gallery
-  const gar = $('#gar');
-  if (gar) {
-    const slides = $$('#garStage .slide'), tabs = $$('#gTabs .g-tab'); let cur = 0;
+  // gallery (cars + tracks share one implementation)
+  const initGallery = (root, stageSel, tabSel, prevSel, nextSel, tabTargets) => {
+    const gar = $(root);
+    if (!gar) return;
+    const slides = $$(stageSel + ' .slide'), tabs = $$(tabSel + ' .g-tab'); let cur = 0;
     let showT = 0;
+    const tabOf = i => tabTargets ? tabTargets.reduce((r, f, k) => (i >= f ? k : r), 0) : i;
     const go = i => {
       cur = (i + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle('active', k === cur); s.classList.remove('show'); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
-      tabs.forEach((t, k) => t.classList.toggle('on', k === cur));
-      clearTimeout(showT); showT = setTimeout(() => slides[cur].classList.add('show'), 100);     // the four stat titles animate in 0.1 s after the change
+      tabs.forEach((t, k) => t.classList.toggle('on', k === tabOf(cur)));
+      clearTimeout(showT); showT = setTimeout(() => slides[cur].classList.add('show'), 100);     // the stat titles animate in 0.1 s after the change
     };
-    $('#gPrev').addEventListener('click', () => go(cur - 1));
-    $('#gNext').addEventListener('click', () => go(cur + 1));
-    tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    $(prevSel).addEventListener('click', () => go(cur - 1));
+    $(nextSel).addEventListener('click', () => go(cur + 1));
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(tabTargets ? tabTargets[k] : k)));
     slides.forEach(sl => {                                  // a stat's line draws out only while its text is hovered
       const ls = $$('.lines line', sl), ds = $$('.dot', sl);
       $$('.co', sl).forEach((c, n) => {
@@ -572,9 +574,11 @@
       });
     });
     gar.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); else if (e.key === 'ArrowRight') go(cur + 1); });
-    let sx = null; const st = $('#garStage');
+    let sx = null; const st = $(stageSel);
     st.addEventListener('pointerdown', e => { sx = e.clientX; });
     st.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
-  }
+  };
+  initGallery('#gar', '#garStage', '#gTabs', '#gPrev', '#gNext');
+  initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', [0, 5, 7]);
 })();
