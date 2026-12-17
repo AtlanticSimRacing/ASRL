@@ -535,7 +535,13 @@
   const gar = $('#gar');
   if (gar) {
     const slides = $$('#garStage .slide'), tabs = $$('#gTabs .g-tab'); let cur = 0;
-    const go = i => { cur = (i + slides.length) % slides.length; slides.forEach((s, k) => { s.classList.toggle('active', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); }); tabs.forEach((t, k) => t.classList.toggle('on', k === cur)); };
+    let showT = 0;
+    const go = i => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle('active', k === cur); s.classList.remove('show'); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+      tabs.forEach((t, k) => t.classList.toggle('on', k === cur));
+      clearTimeout(showT); showT = setTimeout(() => slides[cur].classList.add('show'), 100);     // the four stat titles animate in 0.1 s after the change
+    };
     $('#gPrev').addEventListener('click', () => go(cur - 1));
     $('#gNext').addEventListener('click', () => go(cur + 1));
     tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
@@ -551,6 +557,6 @@
     let sx = null; const st = $('#garStage');
     st.addEventListener('pointerdown', e => { sx = e.clientX; });
     st.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
-    if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else gar.classList.add('seen');
+    if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
   }
 })();

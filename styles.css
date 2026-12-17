@@ -370,7 +370,8 @@ html.static{scroll-behavior:auto}
 .co{cursor:default;padding:10px 0 14px;margin-top:-10px}
 .co:hover strong{color:var(--cyan)}
 .co strong{transition:color .2s}
-.gar.seen .slide.active .co>div{opacity:1;transform:none;transition-delay:calc(.95s + var(--n)*.14s)}
+.slide.show .co>div{opacity:1;transform:none;transition-delay:calc(var(--n)*.09s)}
+.ap{display:inline-block;transform:translateY(.2em)}
 .g-arrow{position:absolute;top:50%;z-index:5;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,11,16,.6);backdrop-filter:blur(4px);color:#fff;font-size:28px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .g-arrow:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(56,206,252,.12)}
 .g-arrow.p{left:14px}.g-arrow.n{right:14px}
