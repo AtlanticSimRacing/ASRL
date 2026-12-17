@@ -731,3 +731,8 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 /* v110c: Canada flag cropped to the same size as the others */
 .trk .slide .t-flag.fl-ca{width:27px;background-size:cover;background-position:center}
 @media(max-width:820px){.trk .slide .t-flag.fl-ca{width:22px}}
+
+/* v110d: bold the age range and percentage on hover */
+.dr-l,.dr-v{transition:color .2s}
+.dr:hover .dr-l,.dr:focus-visible .dr-l{font-weight:900;color:#fff}
+.dr:hover .dr-v,.dr:focus-visible .dr-v{font-weight:900}
