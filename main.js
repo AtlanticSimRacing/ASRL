@@ -478,16 +478,51 @@
   const go = () => setTimeout(() => { ready = true; onScroll(); }, 300);
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 
-  // testimonials carousel: arrows, mouse drag, touch swipe (native)
+  // testimonials carousel: endless loop, smooth arrow push, drag with momentum
   const qt = $('#qtrack');
   if (qt) {
-    const step = () => { const c = qt.querySelector('.quote'); return (c ? c.offsetWidth + 14 : 300) * 2; };
-    $('#qprev').addEventListener('click', () => qt.scrollBy({ left: -step(), behavior: 'smooth' }));
-    $('#qnext').addEventListener('click', () => qt.scrollBy({ left: step(), behavior: 'smooth' }));
-    let down = false, sx = 0, sl = 0;
-    qt.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = qt.scrollLeft; });
-    addEventListener('pointermove', e => { if (!down) return; qt.classList.add('drag'); qt.scrollLeft = sl - (e.clientX - sx); });
-    addEventListener('pointerup', () => { if (!down) return; down = false; qt.classList.remove('drag'); });
-    qt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') qt.scrollBy({ left: step() / 2, behavior: 'smooth' }); else if (e.key === 'ArrowLeft') qt.scrollBy({ left: -step() / 2, behavior: 'smooth' }); });
+    const orig = [...qt.children];
+    for (let k = 0; k < 2; k++) orig.forEach(c => { const n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true'); qt.appendChild(n); });
+    let pos = 0, setW = 0, cardW = 0, vel = 0, raf = 0, last = 0, mode = '', anim = null, dragging = false;
+    const measure = () => { const r = orig.length, c1 = qt.children[0], c2 = qt.children[1]; cardW = c2.offsetLeft - c1.offsetLeft; setW = cardW * r; };
+    const put = () => { while (pos < setW * .5) pos += setW; while (pos >= setW * 1.5) pos -= setW; qt.scrollLeft = pos; };
+    const init = () => { measure(); pos = setW - cardW * .8; put(); };       // start with cards faded in on both sides
+    init(); addEventListener('resize', () => { const f = pos / (setW || 1); measure(); pos = f * setW; put(); });
+    addEventListener('load', init);
+    const tick = t => {
+      const dt = Math.min(48, t - (last || t)); last = t;
+      if (mode === 'anim') {
+        const k = Math.min(1, (t - anim.t0) / anim.dur), e = 1 - Math.pow(1 - k, 3);
+        pos = anim.from + (anim.to - anim.from) * e; if (k >= 1) mode = '';
+      } else if (mode === 'fling') {
+        pos += vel * dt; vel *= Math.pow(.94, dt / 16.7);                   // friction
+        if (Math.abs(vel) < .02) mode = '';
+      }
+      put();
+      if (mode) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+    };
+    const run = m => { mode = m; last = 0; if (!raf) raf = requestAnimationFrame(tick); };
+    const push = dir => { measure(); anim = { from: pos, to: pos + dir * cardW * 2, t0: performance.now(), dur: 700 }; run('anim'); };
+    $('#qprev').addEventListener('click', () => push(-1));
+    $('#qnext').addEventListener('click', () => push(1));
+    let sx = 0, sp = 0, hist = [];
+    qt.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; mode = ''; vel = 0; sx = e.clientX; sp = pos; hist = [[performance.now(), e.clientX]];
+      qt.classList.add('drag'); try { qt.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    qt.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      pos = sp - (e.clientX - sx); put();
+      const n = performance.now(); hist.push([n, e.clientX]); while (hist.length > 2 && n - hist[0][0] > 90) hist.shift();
+    });
+    const end = () => {
+      if (!dragging) return; dragging = false; qt.classList.remove('drag');
+      const n = performance.now(), h = hist.filter(p => n - p[0] < 120);
+      if (h.length > 1) { const a = h[0], b = h[h.length - 1]; vel = -(b[1] - a[1]) / Math.max(1, b[0] - a[0]); }
+      if (Math.abs(vel) > .05) run('fling');
+    };
+    qt.addEventListener('pointerup', end); qt.addEventListener('pointercancel', end);
+    qt.addEventListener('keydown', e => { if (e.key === 'ArrowRight') push(1); else if (e.key === 'ArrowLeft') push(-1); });
   }
 })();
