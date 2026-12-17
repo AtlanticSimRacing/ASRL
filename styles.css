@@ -715,3 +715,15 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 .sh:hover .l1,.sh:focus-visible .l1{display:none}
 .sh:hover .l2,.sh:focus-visible .l2{display:block;color:#fff}
 .sp-btn img[src*="erc"]{border-radius:12px}
+
+/* v110: flag moves off the round buttons to the top-right corner of the track box */
+.trk .t-strip .g-tab{padding:0 14px;overflow:visible;border:0;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.04)}
+.trk .t-strip .g-tab.on{background:var(--cyan);box-shadow:none}
+.trk .slide .t-flag{position:absolute;top:12px;right:12px;z-index:3;width:54px;height:36px;border-radius:6px;background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.45);pointer-events:none}
+.trk .slide .t-flag.fl-ca{width:72px}
+@media(max-width:820px){.trk .slide .t-flag{order:-2;top:10px;right:10px;width:44px;height:30px}.trk .slide .t-flag.fl-ca{width:58px}}
+
+/* v110b: flag badge half size, shadowed edges */
+.trk .slide .t-flag{width:27px;height:18px;border-radius:3px;box-shadow:inset 0 0 5px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.35),0 2px 10px 2px rgba(0,0,0,.7)}
+.trk .slide .t-flag.fl-ca{width:36px}
+@media(max-width:820px){.trk .slide .t-flag{width:22px;height:15px}.trk .slide .t-flag.fl-ca{width:29px}}
