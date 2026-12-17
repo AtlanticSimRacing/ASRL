@@ -670,3 +670,20 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 .plat-tog button{all:unset;cursor:pointer;padding:10px 26px;border-radius:999px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:15px;letter-spacing:.04em;color:var(--mute);transition:background .2s,color .2s}
 .plat-tog button:hover{color:#fff}
 .plat-tog button.on{background:var(--cyan);color:#04121a;box-shadow:0 0 18px rgba(56,206,252,.45)}
+
+/* header Sponsor link */
+.nav-sponsor{display:inline-flex;align-items:center;gap:.4em;color:var(--cyan)!important;-webkit-text-fill-color:var(--cyan)}
+.nav-sponsor .sp-ico{height:1.05em}
+.nav-sponsor:hover{filter:brightness(1.2)}
+/* sponsors v5 */
+.sp-title{font-size:max(1.2rem,calc(clamp(1.9rem,5vw,3.6rem)/2.2));margin-bottom:12px}
+.sp-title .sp-ico{height:.95em}
+.g-bar .gf{background:var(--navy)}
+.g-f{color:var(--navy)}
+.sp-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,28px);max-width:900px;margin:0 auto clamp(22px,3.5vw,36px)}
+.sh{padding:clamp(16px,2.6vw,28px) 10px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.03)}
+.sh b{display:block;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(2rem,5.4vw,4rem);line-height:1;color:var(--cyan);font-variant-numeric:tabular-nums}
+.sh span{display:block;margin-top:8px;font-size:clamp(11px,1.5vw,15px);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mb-wrap{height:500px}
+.mb-ico{top:8px}
+@media (max-width:820px){.mb-wrap{height:430px}}

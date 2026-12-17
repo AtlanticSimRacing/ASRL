@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sponsors | Atlantic Sim Racing</title>
+<title>Sponsor | Atlantic Sim Racing</title>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=4">
@@ -11,7 +11,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218zv">
+<link rel="stylesheet" href="styles.css?v=20261218zw">
 </head>
 <body class="page-contact page-sponsors">
 
@@ -31,8 +31,8 @@
       </a>
     </div>
     <a class="nav-about" href="index.html#about">About</a>
-    <a class="nav-about" href="sponsors.html">Sponsors</a>
     <a class="nav-about" href="contact.html">Contact</a>
+    <a class="nav-about nav-sponsor" href="sponsors.html"><span class="sp-ico" aria-hidden="true"></span>Sponsor</a>
     <a class="pill" href="index.html#join">Join Us</a>
   </nav>
 </header>
@@ -42,8 +42,13 @@
     <h1 class="big sp-title"><span class="sp-ico" role="img" aria-hidden="true"></span><span>Sponsor the ASRL</span></h1>
     <div class="sp-new">
       <p class="sp-sub sp-orig">Put your business in front of <span class="sp-rot" id="spRot" aria-live="polite">sim racers</span></p>
+      <div class="sp-hero" id="spHero">
+        <div class="sh"><b data-n="290">290</b><span>Members</span></div>
+        <div class="sh"><b data-n="801">801</b><span>Followers</span></div>
+        <div class="sh"><b data-n="82">82</b><span>Registered Drivers</span></div>
+      </div>
     <div class="sp-metrics">
-      <h3 class="sp-mh">Our reach</h3>
+      <h3 class="sp-mh">Our Reach</h3>
       <p class="sp-ms">Total views, May 2026 to present</p>
       <div class="sp-total"><b id="totN" data-n="579000">579,000</b>+ <span id="totL">total views</span></div>
       <div class="mb-wrap" id="mbWrap">
@@ -210,11 +215,11 @@ document.querySelectorAll('.sp-btn').forEach(function(b){b.addEventListener('cli
 })});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-<script src="config.js?v=20261218zv"></script>
+<script src="config.js?v=20261218zw"></script>
 <script>
 (function(){
   /* rotating audience word: letters blur out and the next word blurs in */
-  var words=["sim racers","motorsport fans","Atlantic Canadians","tech enthusiasts","active members","car enthusiasts","gamers","repeat viewers"];
+  var words=["sim racers","motorsport fans","Atlantic Canadians","tech enthusiasts","active members","car enthusiasts","PC gamers","repeat viewers"];
   var box=document.getElementById('spRot'),idx=0,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function build(w){var d=document.createElement('span');d.className='rw';d.setAttribute('aria-hidden','true');
     for(var i=0;i<w.length;i++){var c=document.createElement('span');c.textContent=w[i]===' '?'\u00a0':w[i];d.appendChild(c)}return d}
@@ -234,7 +239,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
   function count(el){var to=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
   var total=+document.querySelector('.sp-total b').dataset.n,max=302000;
   var wrap=document.getElementById('mbWrap');
-  function grow(){wrap.classList.add('go');[].forEach.call(document.querySelectorAll('.sp-metrics [data-n]'),count);[].forEach.call(document.querySelectorAll('.mb'),function(b){var i=b.querySelector('i'),h=Math.max(+b.dataset.v/max*100,1.6);i.style.height=h+'%';b.classList.toggle('sm',h<17)})}
+  function grow(){wrap.classList.add('go');[].forEach.call(document.querySelectorAll('.sp-metrics [data-n]'),count);[].forEach.call(document.querySelectorAll('.mb'),function(b){var i=b.querySelector('i'),h=Math.max(+b.dataset.v/max*100,1.6);i.style.height=h+'%';b.classList.toggle('sm',h<8)})}
+  (function(){var h=document.getElementById('spHero');function go(){[].forEach.call(h.querySelectorAll('[data-n]'),count)}
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.4}).observe(h);else go()})();
   function growD(){document.querySelector('.sp-demo').classList.add('go')}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e,o){if(e[0].isIntersecting){grow();o.disconnect()}},{threshold:.3}).observe(wrap);
