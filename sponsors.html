@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218a">
+<link rel="stylesheet" href="styles.css?v=20261218b">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -56,8 +56,14 @@
       <p class="sp-sub sp-orig">Put your business in front of <span class="sp-rot" id="spRot" aria-live="polite">sim racers</span></p>
       <div class="sp-hero" id="spHero">
         <div class="sh sh-map" tabindex="0"><b data-n="4">4</b><span class="sl"><i class="l1">Provinces</i><i class="l2">Atlantic Provinces</i></span></div>
-        <div class="sh" tabindex="0"><b data-n="290">290</b><span class="sl"><i class="l1">Members</i><i class="l2">Discord Members</i></span></div>
-        <div class="sh sh-ring" data-ring tabindex="0"><b class="plus" data-n="1000">1000</b><span class="sl"><i class="l1">Followers</i><i class="l2">Total Followers</i></span></div>
+        <div class="sh sh-ser" tabindex="0"><b data-n="2">2</b><span class="sl"><i class="l1">Series</i><i class="l2">Series Completed</i></span>
+        </div>
+        <div class="sh sh-ring" data-ring tabindex="0"><b class="plus" data-n="1000">1000</b><span class="sl"><i class="l1">Fans</i><i class="l2">Connected Fans</i></span></div>
+        <div class="sp-seas" aria-label="Summer Series and Fall Series">
+          <i class="ss-stem"></i><i class="ss-dot"></i><i class="ss-bar"></i><i class="ss-up ss-l"></i><i class="ss-up ss-r"></i>
+          <span class="ss-chip ss-sum"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun-r" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></g><circle cx="12" cy="12" r="4.3" fill="currentColor"/></svg>Summer Series</span>
+          <span class="ss-chip ss-fall"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="leaf" fill="currentColor" d="M12 1.5l2 4 2.9-1-.8 4.6 3.6-1.8-.7 3.3 2.4 1-4.9 3.6 1.1 2.4-5-.6V22.5h-1.2v-4.9l-5 .6 1.1-2.4-4.9-3.6 2.4-1-.7-3.3 3.6 1.8-.8-4.6 2.9 1z"/></svg>Fall Series</span>
+        </div>
       </div>
     <div class="sp-metrics">
       <h3 class="sp-mh">Our Reach</h3>
@@ -369,7 +375,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script src="globe-data.js?v=20261218a" defer></script>
-<script src="globe.js?v=20261218o" defer></script>
+<script src="globe.js?v=20261218p" defer></script>
 <script src="transition.js?v=20261220n" defer></script>
+<script>(function(){var s=document.querySelector('.sp-seas');if(!s)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!('IntersectionObserver' in window)){s.classList.add('on');return}
+new IntersectionObserver(function(e){e.forEach(function(x){s.classList.toggle('on',x.isIntersecting)})},{threshold:.6}).observe(s)})();</script>
 </body>
 </html>

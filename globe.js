@@ -168,7 +168,7 @@
       gr.addColorStop(0,'rgba(56,206,252,.20)');gr.addColorStop(.7,'rgba(20,70,140,.16)');gr.addColorStop(1,'rgba(56,206,252,.34)');
       rr();ctx.fillStyle='rgba(4,10,20,.9)';ctx.fill();ctx.fillStyle=gr;ctx.fill();
       ctx.save();rr();ctx.clip();
-      ctx.lineWidth=.7;ctx.strokeStyle='rgba(56,206,252,.26)';ctx.beginPath();
+      ctx.lineWidth=1.1;ctx.strokeStyle='rgba(56,206,252,.3)';ctx.beginPath();
       for(k=1;k<7;k++){var p=x0+2*r*k/7;ctx.moveTo(p,x0);ctx.lineTo(p,x0+2*r);ctx.moveTo(x0,p);ctx.lineTo(x0+2*r,p)}ctx.stroke();
       // logos in a fixed 2 x 2 layout, gentle shared sway
       var cells=[[c-r*.47,c-r*.47],[c+r*.47,c-r*.47],[c-r*.47,c+r*.47],[c+r*.47,c+r*.47]],order=[0,1,2,3],sz=r*.66,T=sz*.17,ph=RM?.35:Math.sin(clk*.7)*.5,cs=Math.cos(ph),sn=Math.sin(ph);

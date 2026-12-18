@@ -982,3 +982,30 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 
 .af-logo.af-ir{background:#0F1F43;border-color:#0F1F43}
 @media (min-width:700px){.af-lead{max-width:none;white-space:nowrap;font-size:clamp(14px,2vw,1.3rem);width:max-content;margin-left:50%;transform:translateX(-50%);text-align:center}}
+
+/* sponsors: season split above the Series tile */
+.sp-sub.sp-orig{margin-bottom:calc(clamp(30px,5vw,54px) + 96px)}
+.sh-ser{position:relative}
+.sp-seas{position:absolute;left:50%;bottom:100%;width:min(440px,92vw);height:92px;transform:translateX(-50%);pointer-events:none;z-index:-1;color:var(--cyan)}
+.sp-seas i{position:absolute;display:block;background:var(--cyan);box-shadow:0 0 8px rgba(56,206,252,.7)}
+.ss-stem{left:50%;bottom:0;width:1.5px;height:20px;margin-left:-.75px;transform-origin:50% 100%;transform:scaleY(0);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.ss-dot{left:50%;bottom:19px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;opacity:0;transition:opacity .2s .3s}
+.ss-bar{left:25%;right:25%;bottom:26px;height:1.5px;transform:scaleX(0);transition:transform .4s cubic-bezier(.4,0,.2,1) .35s}
+.ss-up{bottom:26px;width:1.5px;height:20px;transform-origin:50% 0;transform:scaleY(0);transition:transform .3s cubic-bezier(.4,0,.2,1) .72s}
+.ss-up{transform-origin:50% 0;top:auto;bottom:26px}
+.ss-l{left:25%;margin-left:-.75px}.ss-r{left:75%;margin-left:-.75px}
+.ss-chip{position:absolute;bottom:46px;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border:1px solid rgba(56,206,252,.55);border-radius:999px;background:rgba(13,16,21,.92);box-shadow:0 0 14px rgba(56,206,252,.22);font:900 clamp(10px,1.5vw,12px)/1 "Eurostile",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .35s 1s,transform .45s cubic-bezier(.2,.9,.3,1.2) 1s}
+.ss-chip svg{width:18px;height:18px;flex:none}
+.ss-sum{left:25%;translate:-50% 0;color:#fff}.ss-sum svg{color:#ffc83d;filter:drop-shadow(0 0 5px rgba(255,200,61,.7))}
+.ss-fall{left:75%;translate:-50% 0}.ss-fall svg{color:#ff7a2f;filter:drop-shadow(0 0 5px rgba(255,122,47,.7))}
+.sp-seas.on .ss-stem{transform:scaleY(1)}.sp-seas.on .ss-dot{opacity:1;animation:ssP 1.8s 1s infinite}
+.sp-seas.on .ss-bar{transform:scaleX(1)}.sp-seas.on .ss-up{transform:scaleY(1)}
+.sp-seas.on .ss-chip{opacity:1;transform:none}
+.sp-seas:not(.on) .ss-stem,.sp-seas:not(.on) .ss-bar,.sp-seas:not(.on) .ss-up{transition-duration:.2s;transition-delay:0s}
+.sp-seas:not(.on) .ss-chip{transition:opacity .2s,transform .2s;transition-delay:0s}
+.sun-r{transform-origin:12px 12px;animation:ssSpin 14s linear infinite}
+.leaf{transform-origin:12px 22px;animation:ssSway 3.4s ease-in-out infinite}
+@keyframes ssSpin{to{transform:rotate(360deg)}}
+@keyframes ssSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes ssP{0%,100%{box-shadow:0 0 6px rgba(56,206,252,.7)}50%{box-shadow:0 0 14px rgba(56,206,252,1)}}
+@media (prefers-reduced-motion:reduce){.sun-r,.leaf,.ss-dot{animation:none}.sp-seas *{transition:none!important}}
