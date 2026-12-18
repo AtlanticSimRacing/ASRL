@@ -982,3 +982,11 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 
 .af-logo.af-ir{background:#0F1F43;border-color:#0F1F43}
 @media (min-width:700px){.af-lead{max-width:none;white-space:nowrap;font-size:clamp(14px,2vw,1.3rem);width:max-content;margin-left:50%;transform:translateX(-50%);text-align:center}}
+
+/* iRacing tile: the driver "moves" on hover */
+.af-swap{position:relative;display:block;max-height:62%;line-height:0}
+.af-logo.af-ir .af-swap img.a{display:block;max-height:100%;transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.af-logo.af-ir .af-swap img.b{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.08);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.af-logo.af-ir:hover .af-swap img.b{opacity:1;transform:scale(1)}
+.af-logo.af-ir:hover .af-swap img.a{opacity:0;transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.af-logo.af-ir .af-swap img{transition:none}}
