@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218b">
+<link rel="stylesheet" href="styles.css?v=20261218c">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -377,7 +377,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
 <script src="globe-data.js?v=20261218a" defer></script>
 <script src="globe.js?v=20261218p" defer></script>
 <script src="transition.js?v=20261220n" defer></script>
-<script>(function(){var s=document.querySelector('.sp-seas');if(!s)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!('IntersectionObserver' in window)){s.classList.add('on');return}
-new IntersectionObserver(function(e){e.forEach(function(x){s.classList.toggle('on',x.isIntersecting)})},{threshold:.6}).observe(s)})();</script>
+<script>(function(){var s=document.querySelector('.sp-seas'),t=document.querySelector('.sh-ser');if(!s||!t)return;var touch=window.matchMedia&&matchMedia('(hover:none)').matches;
+function on(){s.classList.add('on')}function off(){s.classList.remove('on')}
+if(touch){t.addEventListener('click',function(e){e.stopPropagation();s.classList.toggle('on')});document.addEventListener('click',off)}
+else{t.addEventListener('mouseenter',on);t.addEventListener('mouseleave',off);t.addEventListener('focus',on);t.addEventListener('blur',off)}})();</script>
 </body>
 </html>
