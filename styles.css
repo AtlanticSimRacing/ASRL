@@ -782,3 +782,24 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 @keyframes learnBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 .static .learn{display:none}
 @media (prefers-reduced-motion:reduce){.learn .chev{animation:none}}
+
+/* ===== affiliates ===== */
+.nav-dd{position:relative;display:flex;align-items:center;height:84px}
+.nav-dd .dd{position:absolute;top:calc(100% - 14px);left:50%;transform:translate(-50%,8px);min-width:230px;padding:8px;border-radius:14px;background:rgba(10,14,20,.96);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;display:flex;flex-direction:column}
+.nav-dd:hover .dd,.nav-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav nav .nav-dd .dd a{padding:10px 14px;border-radius:9px;color:var(--fg);font-size:14px;white-space:nowrap;transition:background .15s,color .15s}
+.nav nav .nav-dd .dd a:hover,.nav nav .nav-dd .dd a:focus-visible{background:rgba(56,206,252,.14);color:var(--cyan);outline:none}
+@media (max-width:560px){.nav-dd{display:none}}
+.affiliates .big{text-align:center}
+.affiliates .lead{text-align:center;margin-bottom:34px}
+.af-list{display:flex;flex-direction:column;gap:20px;max-width:900px;margin:0 auto}
+.af-card{display:flex;align-items:center;gap:28px;padding:24px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:border-color .25s,box-shadow .3s}
+.af-card:hover{border-color:var(--cyan);box-shadow:0 0 28px rgba(56,206,252,.25)}
+.af-logo{flex:none;width:170px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.af-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.af-body h2{margin:0 0 8px;font-size:1.5rem}
+.af-body p{margin:0 0 16px;color:var(--mute);line-height:1.55}
+@media (max-width:640px){.af-card{flex-direction:column;align-items:flex-start;gap:18px}.af-logo{width:130px}}
+.af-wm{font-family:"Eurostile",sans-serif;font-weight:900;font-style:italic;font-size:1.05rem;line-height:1.15;letter-spacing:.02em;text-align:center;color:#fff}
+.af-tag{color:var(--cyan)!important;font-family:var(--font-ui);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin:0 0 10px!important}
+.affiliates .lead{max-width:none}
