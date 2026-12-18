@@ -133,6 +133,10 @@
       for(k=0;k<=128;k+=21){gx.moveTo(k+.5,0);gx.lineTo(k+.5,128);gx.moveTo(0,k+.5);gx.lineTo(128,k+.5)}gx.stroke();
       gx.globalCompositeOperation='destination-in';gx.drawImage(m,0,0);fx.drawImage(G,0,0);
       fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0);fx.globalCompositeOperation='source-over';
+      var DT=document.createElement('canvas');DT.width=DT.height=128;var dtx=DT.getContext('2d');dtx.fillStyle='rgba(56,206,252,.8)';
+      for(k=3;k<128;k+=8)for(var q=3+((k>>3)&1)*4;q<128;q+=8)dtx.fillRect(q-1.2,k-1.2,2.4,2.4);
+      dtx.globalCompositeOperation='destination-in';dtx.drawImage(m,0,0);fx.drawImage(DT,0,0); // dot matrix like the globe's land
+      fx.globalCompositeOperation='source-atop';var wg=fx.createLinearGradient(0,0,128,128);wg.addColorStop(0,'rgba(255,255,255,.55)');wg.addColorStop(.55,'rgba(255,255,255,.12)');wg.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=wg;fx.fillRect(0,0,128,128);fx.globalCompositeOperation='source-over'; // white highlight like the globe's Atlantic provinces
       fx.globalCompositeOperation='source-atop';fx.fillStyle='rgba(5,15,30,.26)';for(k=0;k<128;k+=4)fx.fillRect(0,k,128,1.5);fx.globalCompositeOperation='source-over';
       fx.globalAlpha=1;fx.drawImage(O,0,0);fx.drawImage(O,0,0);
       return {face:F,side:S,mask:m}}
