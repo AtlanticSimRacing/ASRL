@@ -119,7 +119,15 @@
   /* ---------- orbiting 3D logos (no ring, no extras) ---------- */
   if(folTile){
     var N=6,TAU=Math.PI*2,logos=[null,null,null,null],swc=document.createElement('canvas'),sw;swc.width=swc.height=128;sw=swc.getContext('2d');
-    function shade(m){ // same recipe as the globe: dark navy body, fine light-blue grid + outline, scan lines
+    function holes(m){ // enclosed gaps of a glyph (eyes, play triangle, lens), found by flood fill from the border
+      var d=m.getContext('2d').getImageData(0,0,128,128).data,seen=new Uint8Array(16384),out=document.createElement('canvas'),ox=out.getContext('2d'),od=ox.createImageData(128,128),q,i,j,n,st,edge,pix;
+      out.width=out.height=128;
+      for(i=0;i<16384;i++){if(seen[i]||d[i*4+3]>=128)continue;st=[i];seen[i]=1;pix=[];edge=false;
+        while(st.length){n=st.pop();pix.push(n);var x=n&127,y=n>>7;if(x===0||y===0||x===127||y===127)edge=true;
+          var nb=[x>0?n-1:-1,x<127?n+1:-1,y>0?n-128:-1,y<127?n+128:-1];for(j=0;j<4;j++){var t=nb[j];if(t>=0&&!seen[t]&&d[t*4+3]<128){seen[t]=1;st.push(t)}}}
+        if(!edge&&pix.length>12&&pix.length<1100)for(j=0;j<pix.length;j++){od.data[pix[j]*4]=od.data[pix[j]*4+1]=od.data[pix[j]*4+2]=255;od.data[pix[j]*4+3]=255}}
+      ox.putImageData(od,0,0);return out}
+    function shade(m,det){ // same recipe as the globe: dark navy body, fine light-blue grid + outline, scan lines
       var k,O=document.createElement('canvas'),F=document.createElement('canvas'),S=document.createElement('canvas'),ox=O.getContext('2d'),fx,sx,gr,G;
       O.width=O.height=F.width=F.height=S.width=S.height=128;fx=F.getContext('2d');sx=S.getContext('2d');
       for(k=0;k<12;k++){ox.drawImage(m,Math.cos(k*Math.PI/6)*1.3,Math.sin(k*Math.PI/6)*1.3)}
@@ -133,10 +141,12 @@
       for(k=0;k<=128;k+=21){gx.moveTo(k+.5,0);gx.lineTo(k+.5,128);gx.moveTo(0,k+.5);gx.lineTo(128,k+.5)}gx.stroke();
       gx.globalCompositeOperation='destination-in';gx.drawImage(m,0,0);fx.drawImage(G,0,0);
       fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0);fx.globalCompositeOperation='source-over';
-      var DT=document.createElement('canvas');DT.width=DT.height=128;var dtx=DT.getContext('2d');dtx.fillStyle='rgba(56,206,252,.8)';
-      for(k=3;k<128;k+=8)for(var q=3+((k>>3)&1)*4;q<128;q+=8)dtx.fillRect(q-1.2,k-1.2,2.4,2.4);
-      dtx.globalCompositeOperation='destination-in';dtx.drawImage(m,0,0);fx.drawImage(DT,0,0); // dot matrix like the globe's land
-      fx.globalCompositeOperation='source-atop';var wg=fx.createLinearGradient(0,0,128,128);wg.addColorStop(0,'rgba(255,255,255,.55)');wg.addColorStop(.55,'rgba(255,255,255,.12)');wg.addColorStop(1,'rgba(255,255,255,0)');fx.fillStyle=wg;fx.fillRect(0,0,128,128);fx.globalCompositeOperation='source-over'; // white highlight like the globe's Atlantic provinces
+      // white details, like the globe's white Atlantic provinces: the logo's inner shapes (eyes, play triangle, lens, "f") glow white
+      var H=det||holes(m),W=document.createElement('canvas'),wx,R2=document.createElement('canvas'),rx2;W.width=W.height=R2.width=R2.height=128;wx=W.getContext('2d');rx2=R2.getContext('2d');
+      for(k=0;k<12;k++){rx2.drawImage(H,Math.cos(k*Math.PI/6)*1.4,Math.sin(k*Math.PI/6)*1.4)}
+      rx2.globalCompositeOperation='destination-out';rx2.drawImage(H,0,0);rx2.globalCompositeOperation='source-in';rx2.fillStyle='#fff';rx2.fillRect(0,0,128,128);
+      wx.fillStyle='rgba(255,255,255,.55)';wx.fillRect(0,0,128,128);wx.globalCompositeOperation='destination-in';wx.drawImage(H,0,0);wx.globalCompositeOperation='source-over';wx.drawImage(R2,0,0);
+      fx.globalCompositeOperation='source-over';fx.shadowColor='#fff';fx.shadowBlur=5;fx.drawImage(W,0,0);fx.shadowBlur=0;
       fx.globalCompositeOperation='source-atop';fx.fillStyle='rgba(5,15,30,.26)';for(k=0;k<128;k+=4)fx.fillRect(0,k,128,1.5);fx.globalCompositeOperation='source-over';
       fx.globalAlpha=1;fx.drawImage(O,0,0);fx.drawImage(O,0,0);
       return {face:F,side:S,mask:m}}
@@ -145,9 +155,12 @@
     (function(){var m=mask(),x=m.getContext('2d');x.fillStyle='#fff';x.beginPath();
       var X=6,Y=26,w=116,h=76,r=24;x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();
       x.moveTo(50,46);x.lineTo(50,82);x.lineTo(84,64);x.closePath();x.fill('evenodd');logos[2]=shade(m)})();
-    function fromImg(n,idx,invert){var im=new Image();im.onload=function(){var m=mask(),x=m.getContext('2d');x.drawImage(im,0,0,128,128);
-      try{var d=x.getImageData(0,0,128,128),p=d.data,i,l,a;for(i=0;i<p.length;i+=4){l=Math.min(p[i],p[i+1],p[i+2]);a=Math.min(1,Math.max(0,(l-120)/90));
-        p[i+3]=Math.round(p[i+3]*(invert?1-a:a));p[i]=p[i+1]=p[i+2]=255}x.putImageData(d,0,0);if(invert){var m2=mask();m2.getContext('2d').drawImage(m,64-42,64-42,84,84);m=m2}logos[idx]=shade(m)}catch(e){}};im.src='icons/'+n+'.png'}
+    function fromImg(n,idx,invert){var im=new Image();im.onload=function(){var m=mask(),x=m.getContext('2d'),det=null;x.drawImage(im,0,0,128,128);
+      try{var d=x.getImageData(0,0,128,128),p=d.data,i,l,a,dd=invert?x.createImageData(128,128):null;for(i=0;i<p.length;i+=4){l=Math.min(p[i],p[i+1],p[i+2]);a=Math.min(1,Math.max(0,(l-120)/90));
+        if(dd){dd.data[i]=dd.data[i+1]=dd.data[i+2]=255;dd.data[i+3]=Math.round(p[i+3]*a)}
+        p[i+3]=Math.round(p[i+3]*(invert?1-a:a));p[i]=p[i+1]=p[i+2]=255}x.putImageData(d,0,0);
+        if(invert){var m2=mask(),dc=mask();dc.getContext('2d').putImageData(dd,0,0);m2.getContext('2d').drawImage(m,64-42,64-42,84,84);det=mask();det.getContext('2d').drawImage(dc,64-42,64-42,84,84);m=m2}
+        logos[idx]=shade(m,det)}catch(e){}};im.src='icons/'+n+'.png'}
     fromImg('discord',0);fromImg('instagram',1);fromImg('facebook',3,true);
     function logosDraw(ctx,cv,st){
       var e=st.e,clk=st.clk,curD=st.D,dpr=st.dpr,i,j,k;
