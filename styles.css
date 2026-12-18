@@ -1012,3 +1012,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 @keyframes ssSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @keyframes ssSw{from{transform:translateY(0)}to{transform:translateY(48px)}}
 @media (prefers-reduced-motion:reduce){.sun-r,.leaf,.ss-chip::after{animation:none}.sp-seas *{transition:none!important}}
+
+/* female share: grey instead of navy */
+.g-bar .gf{background:#7d8794}
+.g-f{color:#a3abb6}
