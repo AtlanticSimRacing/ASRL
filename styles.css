@@ -926,11 +926,13 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .subchk input:checked + .cbox .m1{transition:stroke-dashoffset .38s cubic-bezier(.4,0,.2,1),opacity 0s}
 
 /* 4 Provinces tile: hover shows the Atlantic Canada map */
-.sh-pop{position:absolute;left:50%;top:calc(100% + 14px);width:280px;padding:14px 14px 12px;border-radius:18px;background:rgba(7,11,17,.97);border:1px solid var(--cyan);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 30px rgba(56,206,252,.22);opacity:0;visibility:hidden;transform:translate(-50%,-8px) scale(.74);transform-origin:50% 0;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .22s;pointer-events:none;text-align:center}
-.sh-map:hover .sh-pop,.sh-map:focus-visible .sh-pop{opacity:1;visibility:visible;transform:translate(-50%,0) scale(.82)}
-.sh-pop svg{width:100%;height:auto;display:block;overflow:hidden;border-radius:10px}
-.sh-pop .mp-ctx{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.38);stroke-width:1.1;stroke-linejoin:round}
-.sh-pop .mp-hl{fill:var(--cyan);stroke:#bff1ff;stroke-width:.9;stroke-linejoin:round;opacity:0;transition:opacity .35s}
-.sh-map:hover .mp-hl,.sh-map:focus-visible .mp-hl{opacity:.95;transition-delay:var(--d,0s)}
-.sh-pop small{display:block;margin-top:9px;font-size:10.5px;line-height:1.35;color:var(--mute);letter-spacing:.04em}
-.sh-pop svg{filter:drop-shadow(0 0 6px rgba(56,206,252,.25))}
+
+/* holographic globe (sponsors hero) */
+.gl-ov{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
+.gl-ov.on{opacity:1;visibility:visible}
+.gl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gl-ln{fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(56,206,252,.9))}
+.gl-d1,.gl-d2{fill:#fff;filter:drop-shadow(0 0 6px var(--cyan))}
+.gl-d2{opacity:0;transition:opacity .2s}
+.gl-c{position:absolute;filter:drop-shadow(0 0 22px rgba(56,206,252,.28))}
+.gl-cap{position:absolute;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfeeff;text-shadow:0 0 8px rgba(56,206,252,.9);font-weight:700}
