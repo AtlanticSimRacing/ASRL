@@ -1016,3 +1016,10 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 /* female share: grey instead of navy */
 .g-bar .gf{background:#7d8794}
 .g-f{color:#a3abb6}
+
+/* platform colours: YouTube age bars red, Instagram bars orange > pink > purple, to match the views graph */
+#dYT .dr-t i{background:linear-gradient(90deg,#a81414,#ff2a2a)}
+#dYT .dr:hover .dr-t i,#dYT .dr:focus-visible .dr-t i{box-shadow:0 0 14px rgba(255,42,42,.6)}
+#dIG .dr-t i{background:linear-gradient(90deg,#ff8a2b,#e1306c 50%,#9b3fd6)}
+#dIG .dr:hover .dr-t i,#dIG .dr:focus-visible .dr-t i{box-shadow:0 0 14px rgba(225,48,108,.6)}
+.mb[data-name="Instagram"] .mb-col i{background:linear-gradient(0deg,#ff8a2b,#e1306c 50%,#9b3fd6)}
