@@ -938,3 +938,31 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .gl-cap{position:absolute;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfeeff;text-shadow:0 0 8px rgba(56,206,252,.9);font-weight:700}
 
 .sh b.plus::after{content:'+'}
+
+/* case study */
+.sp-case-h{text-align:center;margin-top:clamp(36px,5vw,56px)}
+.sp-case{max-width:900px;margin:0 auto clamp(40px,6vw,70px);padding:clamp(22px,3.5vw,38px);border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.03);text-align:left}
+.cs-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.cs-head img{width:84px;height:84px;object-fit:contain;border-radius:16px;background:#0d1015;padding:8px;border:1px solid var(--line)}
+.cs-head div{flex:1;min-width:180px}
+.cs-head h3{margin:0;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(20px,2.4vw,26px);color:#fff}
+.cs-head p{margin:4px 0 0;color:var(--cyan);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.cs-intro{color:var(--mute);line-height:1.6;margin:0 0 22px}
+.cs-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,32px)}
+.cs-col h4,.cs-sub{margin:0 0 10px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.cs-col ul{margin:0;padding-left:18px;color:#e9eef5;line-height:1.7}
+.cs-col p{margin:0 0 10px;color:#e9eef5;line-height:1.6}
+.cs-take{color:var(--mute)!important}.cs-take b{color:#fff}
+.cs-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.cs-stat{padding:16px 12px;border-radius:16px;text-align:center}
+.cs-stat b{display:block;font-family:"Eurostile",sans-serif;font-weight:900;font-size:28px;color:var(--cyan)}
+.cs-stat span{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.cs-sub{margin-top:6px}
+.cs-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cs-proof figure{margin:0;aspect-ratio:4/3;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center}
+.cs-plus{font-size:30px;line-height:1;color:var(--cyan)}
+.cs-proof figcaption{font-size:12px;color:var(--mute)}
+.cs-quote{margin:18px 0 0;padding:16px 18px;border-radius:16px}.cs-quote p{margin:0;color:var(--mute);font-style:italic}
+.cs-ph{border:1px dashed rgba(56,206,252,.4);background:rgba(56,206,252,.04)}
+.cs-col li.cs-ph{border:0;background:none;color:var(--mute);list-style:'+  '}
+@media(max-width:700px){.cs-cols,.cs-stats,.cs-proof{grid-template-columns:1fr}.cs-proof figure{aspect-ratio:16/9}}
