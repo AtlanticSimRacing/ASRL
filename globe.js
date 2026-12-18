@@ -130,7 +130,7 @@
       x.moveTo(50,46);x.lineTo(50,82);x.lineTo(84,64);x.closePath();x.fill('evenodd');logos[2]=shade(m)})();
     function fromImg(n,idx,invert){var im=new Image();im.onload=function(){var m=mask(),x=m.getContext('2d');x.drawImage(im,0,0,128,128);
       try{var d=x.getImageData(0,0,128,128),p=d.data,i,l,a;for(i=0;i<p.length;i+=4){l=Math.min(p[i],p[i+1],p[i+2]);a=Math.min(1,Math.max(0,(l-120)/90));
-        p[i+3]=Math.round(p[i+3]*(invert?1-a:a));p[i]=p[i+1]=p[i+2]=255}x.putImageData(d,0,0);logos[idx]=shade(m)}catch(e){}};im.src='icons/'+n+'.png'}
+        p[i+3]=Math.round(p[i+3]*(invert?1-a:a));p[i]=p[i+1]=p[i+2]=255}x.putImageData(d,0,0);if(invert){var m2=mask();m2.getContext('2d').drawImage(m,64-54,64-54,108,108);m=m2}logos[idx]=shade(m)}catch(e){}};im.src='icons/'+n+'.png'}
     fromImg('discord',0);fromImg('instagram',1);fromImg('facebook',3,true);
     function logosDraw(ctx,cv,st){
       var e=st.e,clk=st.clk,curD=st.D,dpr=st.dpr,i,j;
@@ -138,7 +138,7 @@
       var g=sm((e-.28)/.45);if(g<=0)return;ctx.setTransform(dpr,0,0,dpr,0,0);
       var c=curD/2,rx=c*.6,ry=rx*.34,sc=.86+.14*g,fl=RM?1:(.94+.06*Math.sin(clk*29)*Math.sin(clk*6.1)),items=[];
       ctx.translate(c*(1-sc),c*(1-sc));ctx.scale(sc,sc);
-      for(i=0;i<4;i++){var th=(RM?0:clk*.9)+i*TAU/4;items.push({x:c+rx*Math.cos(th),y:c+ry*Math.sin(th),d:(Math.sin(th)+1)/2,i:i,ph:th-Math.PI/2})}
+      for(i=0;i<4;i++){var th=(RM?0:clk*.9)+i*TAU/4;items.push({x:c+rx*Math.cos(th),y:c+ry*Math.sin(th),d:(Math.sin(th)+1)/2,i:i,ph:.95*Math.cos(th)})}
       items.sort(function(a,b){return a.d-b.d});
       for(i=0;i<4;i++){var o=items[i],L=logos[o.i];if(!L)continue;
         var sz=curD*.32*(.78+.34*o.d),T=sz*.2,cs=Math.cos(o.ph),sn=Math.sin(o.ph),wx=Math.max(.07,Math.abs(cs)),by=o.y-(RM?0:Math.sin(clk*1.5+o.i)*2);
