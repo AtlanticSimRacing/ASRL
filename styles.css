@@ -997,7 +997,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
  box-shadow:0 0 14px rgba(56,206,252,.4),inset 0 0 10px rgba(56,206,252,.18);
  font:900 clamp(10px,1.5vw,12px)/1 "Eurostile",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);white-space:nowrap;opacity:0;transform:translateY(8px) scale(.94);
  transition:opacity .22s .42s,transform .3s cubic-bezier(.2,.9,.3,1.1) .42s}
-.ss-chip::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(5,15,30,.26) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(56,206,252,.16) 0 1px,transparent 1px 21px);pointer-events:none}
+.ss-chip::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(5,15,30,.26) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(56,206,252,.3) 0 1.4px,transparent 1.4px 34px),repeating-linear-gradient(0deg,rgba(56,206,252,.3) 0 1.4px,transparent 1.4px 34px);pointer-events:none}
 .ss-chip::after{content:"";position:absolute;left:0;right:0;height:14px;top:-14px;background:linear-gradient(180deg,rgba(56,206,252,0),rgba(56,206,252,.25),rgba(56,206,252,0));animation:ssSw 2.6s linear infinite}
 .ss-chip svg{position:relative;width:18px;height:18px;flex:none;color:#fff;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px rgba(56,206,252,.9))}
 .ss-sum{left:25%;translate:-50% 0}.ss-fall{left:75%;translate:-50% 0}

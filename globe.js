@@ -169,7 +169,7 @@
       rr();ctx.fillStyle='rgba(4,10,20,.9)';ctx.fill();ctx.fillStyle=gr;ctx.fill();
       ctx.save();rr();ctx.clip();
       ctx.lineWidth=1.1;ctx.strokeStyle='rgba(56,206,252,.3)';ctx.beginPath();
-      for(k=1;k<7;k++){var p=x0+2*r*k/7;ctx.moveTo(p,x0);ctx.lineTo(p,x0+2*r);ctx.moveTo(x0,p);ctx.lineTo(x0+2*r,p)}ctx.stroke();
+      for(k=1;k<5;k++){var p=x0+2*r*k/5;ctx.moveTo(p,x0);ctx.lineTo(p,x0+2*r);ctx.moveTo(x0,p);ctx.lineTo(x0+2*r,p)}ctx.stroke();
       // logos in a fixed 2 x 2 layout, gentle shared sway
       var cells=[[c-r*.47,c-r*.47],[c+r*.47,c-r*.47],[c-r*.47,c+r*.47],[c+r*.47,c+r*.47]],order=[0,1,2,3],sz=r*.66,T=sz*.17,ph=RM?.35:Math.sin(clk*.7)*.5,cs=Math.cos(ph),sn=Math.sin(ph);
       for(i=0;i<4;i++){var L=logos[order[i]];if(!L)continue;var cx2=cells[i][0],by=cells[i][1]-(RM?0:Math.sin(clk*1.4+i*1.3)*1.8),jj,face,zz;
