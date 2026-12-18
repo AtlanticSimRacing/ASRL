@@ -26,7 +26,7 @@
         else{gx=B.right-OV;if(gx+Dd>W-4){Dd=Math.max(112,W-4-gx);gx=Math.min(gx,W-4-Dd)}}
         gy=Math.max(8,Math.min(H-Dd-8,T.bottom-Dd*.16));gcx=gx+Dd/2;gcy=gy+Dd/2;
         sx=side<0?T.left:T.right;sy=T.top+T.height/2;
-        if(side<0){ex=gcx+Dd/2*Math.cos(.62);ey=gcy-Dd/2*Math.sin(.62)}else{ex=gcx-Dd/2+6;ey=gcy-Dd*.28}
+        if(side<0){ex=gcx+Dd/2*Math.cos(.62);ey=gcy-Dd/2*Math.sin(.62)}else{ex=gcx-(Dd/2-6)*.88;ey=gcy-Dd*.26}
       }else{ // phones: tap a tile and the hologram opens beneath it
         Dd=Math.min(230,W-32);gx=Math.max(16,Math.min(W-Dd-16,T.left+T.width/2-Dd/2));
         var below=T.bottom+56+Dd<=H-8;gy=below?T.bottom+56:Math.max(8,T.top-56-Dd);
@@ -149,7 +149,7 @@
       var e=st.e,clk=st.clk,curD=st.D,dpr=st.dpr,i,j,k;
       ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
       var g=sm((e-.1)/.4);if(g<=0)return;ctx.setTransform(dpr,0,0,dpr,0,0);
-      var c=curD/2,r=c-6,fl=RM?1:(.92+.08*Math.sin(clk*31)*Math.sin(clk*7.3)),sc=.86+.14*g,x0=c-r,rad=r*.2;
+      var c=curD/2,r=(c-6)*.88,fl=RM?1:(.92+.08*Math.sin(clk*31)*Math.sin(clk*7.3)),sc=.86+.14*g,x0=c-r,rad=r*.2;
       ctx.translate(c*(1-sc),c*(1-sc));ctx.scale(sc,sc);ctx.globalAlpha=g*fl;
       function rr(){ctx.beginPath();ctx.moveTo(x0+rad,x0);ctx.arcTo(x0+2*r,x0,x0+2*r,x0+2*r,rad);ctx.arcTo(x0+2*r,x0+2*r,x0,x0+2*r,rad);ctx.arcTo(x0,x0+2*r,x0,x0,rad);ctx.arcTo(x0,x0,x0+2*r,x0,rad);ctx.closePath()}
       // panel body, same recipe as the globe disc
