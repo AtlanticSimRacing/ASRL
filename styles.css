@@ -915,3 +915,12 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .subchk .cbox .m4{stroke-width:2.2;opacity:0}
 .subchk input:checked + .cbox .m4{opacity:.9;transition:stroke-dashoffset .08s ease-out .5s,opacity 0s .5s}
 .subchk .cbox svg{width:35px;height:35px}
+
+/* box only turns green once Subscribe is pressed with the box ticked */
+.subchk input:checked + .cbox{background:#4a4d54;border-color:#6b6f78}
+.subchk.ok input:checked + .cbox{background:#1f9d57;border-color:#2fd078}
+
+/* clean check, drawn on */
+.subchk .cbox svg{transform:translate(-50%,-50%);width:35px;height:35px}
+.subchk .cbox .m1{stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.subchk input:checked + .cbox .m1{transition:stroke-dashoffset .38s cubic-bezier(.4,0,.2,1),opacity 0s}
