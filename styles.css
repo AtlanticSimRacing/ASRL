@@ -979,3 +979,6 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .af-body .btn{transition:transform .45s cubic-bezier(.22,1,.36,1),background .45s,box-shadow .45s;will-change:transform}
 .af-body .btn:hover,.af-body .btn:focus-visible{transform:scale(1.07);box-shadow:0 8px 26px rgba(56,206,252,.38)}
 @media (prefers-reduced-motion:reduce){.af-flip-in,.af-body .btn{transition:none}}
+
+.af-logo.af-ir{background:#0F1F43;border-color:#0F1F43}
+@media (min-width:700px){.af-lead{max-width:none;white-space:nowrap;font-size:clamp(14px,2vw,1.3rem);width:max-content;margin-left:50%;transform:translateX(-50%);text-align:center}}
