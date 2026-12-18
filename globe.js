@@ -145,9 +145,9 @@
       var H=det||holes(m),W=document.createElement('canvas'),wx,R2=document.createElement('canvas'),rx2;W.width=W.height=R2.width=R2.height=128;wx=W.getContext('2d');rx2=R2.getContext('2d');
       for(k=0;k<12;k++){rx2.drawImage(H,Math.cos(k*Math.PI/6)*1.4,Math.sin(k*Math.PI/6)*1.4)}
       rx2.globalCompositeOperation='destination-out';rx2.drawImage(H,0,0);rx2.globalCompositeOperation='source-in';rx2.fillStyle='#fff';rx2.fillRect(0,0,128,128);
-      wx.fillStyle='rgba(255,255,255,.55)';wx.fillRect(0,0,128,128);wx.globalCompositeOperation='destination-in';wx.drawImage(H,0,0);wx.globalCompositeOperation='source-over';wx.drawImage(R2,0,0);
-      fx.globalCompositeOperation='source-over';fx.shadowColor='#fff';fx.shadowBlur=5;fx.drawImage(W,0,0);fx.shadowBlur=0;
-      fx.globalCompositeOperation='source-atop';fx.fillStyle='rgba(5,15,30,.26)';for(k=0;k<128;k+=4)fx.fillRect(0,k,128,1.5);fx.globalCompositeOperation='source-over';
+      wx.fillStyle='#fff';wx.fillRect(0,0,128,128);wx.globalCompositeOperation='destination-in';wx.drawImage(H,0,0);wx.globalCompositeOperation='source-over';wx.drawImage(R2,0,0);
+      fx.globalCompositeOperation='source-over';fx.shadowColor='#fff';fx.shadowBlur=9;fx.drawImage(W,0,0);fx.shadowBlur=4;fx.drawImage(W,0,0);fx.shadowBlur=0;
+      fx.globalCompositeOperation='source-atop';fx.fillStyle='rgba(5,15,30,.14)';for(k=0;k<128;k+=4)fx.fillRect(0,k,128,1.5);fx.globalCompositeOperation='source-over';
       fx.globalAlpha=1;fx.drawImage(O,0,0);fx.drawImage(O,0,0);
       return {face:F,side:S,mask:m}}
     function mask(){var c=document.createElement('canvas');c.width=c.height=128;return c}
