@@ -928,7 +928,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 /* 4 Provinces tile: hover shows the Atlantic Canada map */
 
 /* holographic globe (sponsors hero) */
-.gl-ov{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s}
+.gl-ov{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;visibility:hidden}
 .gl-ov.on{opacity:1;visibility:visible}
 .gl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .gl-ln{fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(56,206,252,.9))}
@@ -936,3 +936,5 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .gl-d2{opacity:0;transition:opacity .2s}
 .gl-c{position:absolute;filter:drop-shadow(0 0 22px rgba(56,206,252,.28))}
 .gl-cap{position:absolute;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfeeff;text-shadow:0 0 8px rgba(56,206,252,.9);font-weight:700}
+
+.sh b.plus::after{content:'+'}

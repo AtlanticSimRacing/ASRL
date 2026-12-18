@@ -49,7 +49,7 @@
       <div class="sp-hero" id="spHero">
         <div class="sh sh-map" tabindex="0"><b data-n="4">4</b><span class="sl"><i class="l1">Provinces</i><i class="l2">Atlantic Provinces</i></span></div>
         <div class="sh" tabindex="0"><b data-n="290">290</b><span class="sl"><i class="l1">Members</i><i class="l2">Discord Members</i></span></div>
-        <div class="sh" tabindex="0"><b data-n="801">801</b><span class="sl"><i class="l1">Followers</i><i class="l2">Followers across all platforms</i></span></div>
+        <div class="sh sh-ring" data-ring tabindex="0"><b class="plus" data-n="1000">1000</b><span class="sl"><i class="l1">Followers</i><i class="l2">Total Followers</i></span></div>
       </div>
     <div class="sp-metrics">
       <h3 class="sp-mh">Our Reach</h3>
@@ -284,7 +284,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   }
   /* counts + bars grow in when scrolled into view */
   function fmt(n){return Math.round(n).toLocaleString('en-US')}
-  function count(el){var to=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  function count(el){var to=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=el.classList.contains('plus')?Math.round(to*(1-Math.pow(1-p,3))):fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
   var total=+document.querySelector('.sp-total b').dataset.n,max=302000;
   var wrap=document.getElementById('mbWrap');
   function grow(){wrap.classList.add('go');[].forEach.call(document.querySelectorAll('.sp-metrics [data-n]'),count);[].forEach.call(document.querySelectorAll('.mb'),function(b){var i=b.querySelector('i'),h=Math.max(+b.dataset.v/max*100,1.6);i.style.height=h+'%';b.classList.toggle('sm',h<8)})}
