@@ -117,6 +117,7 @@
   const jump = y => scrollTo({ top: y, left: 0, behavior: 'instant' });
   const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
 
+  const learnBtn = $('#learn');
   function update(pv) {
     vid.style.opacity = 1; shade.style.opacity = 1 - seg(pv, .5, .74);   // the car stays visible; the shade lifts as we land
     cue.style.opacity = 1 - seg(pv, .29, .335); cue.classList.toggle('gone', pv >= .33);   // title, body and scroll cue stay until the hand-over
@@ -137,6 +138,7 @@
     { const t = clamp((pv - .76) / (.91 - .76)); focus = (state !== 'forward' && state !== 'open') ? 0 : t * t * (3 - 2 * t); }   // one continuous push-in that begins while the car is still arriving
     landed = pv >= PV_END - .005 && (state === 'forward' || state === 'open');
     cockpit.classList.toggle('live', landed && pv >= .8);
+    learnBtn.classList.toggle('show', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
   }
@@ -156,7 +158,7 @@
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
   let settled = false, mw = 0, lastT = 0, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
-  let cx = 0, cy = 0, cs = 1, exitTween = null;
+  let cx = 0, cy = 0, cs = 1, exitTween = null, calmT = 0, bxv = 0, byv = 0;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
@@ -174,7 +176,7 @@
         const lx = (bs - 1) * W / 2, ly = (bs - 1) * H / 2;
         bx = clamp(-gx * bs, -lx, lx); by = clamp(-gy * bs, -ly, ly);
       }
-      bsv = bs;
+      bsv = bs; bxv = bx; byv = by;
       if (zi >= 0) {
         const r = scrs[zi], w = r.offsetWidth, h = r.offsetHeight;
         const px = fr.ox + r.offsetLeft + w / 2 - W / 2, py = fr.oy + r.offsetTop + h / 2 - H / 2;
@@ -202,9 +204,12 @@
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
     const was = settled;
-    settled = landed && fcs >= .999 && Math.abs(cs - bsv) < .003;
     const nowT = performance.now(), dtT = Math.min(60, nowT - (lastT || nowT)); lastT = nowT;
-    mw = settled ? Math.min(1, mw + dtT / 900) : 0;
+    // the view only starts following the mouse once the zoom has fully stopped: scale AND position at rest, and held there for a moment
+    const calm = landed && fcs >= .999 && Math.abs(cs - bsv) < .003 && (settled || (Math.abs(cx - bxv) < .5 && Math.abs(cy - byv) < .5));
+    if (calm) { if (!calmT) calmT = nowT; } else calmT = 0;
+    settled = calm && nowT - calmT >= 600;
+    mw = settled ? Math.min(1, mw + dtT / 1200) : 0;
     let jx = 0, jy = 0;
     if (state !== 'forward' && state !== 'open') shake = 0;
     if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * .45; jy = (Math.random() - .5) * 2 * shake * .45; }
@@ -212,7 +217,7 @@
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
     nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
-    if (!idle || shake > .01 || settled !== was || (settled && mw < 1)) camRaf = requestAnimationFrame(camLoop);
+    if (!idle || shake > .01 || settled !== was || (settled && mw < 1) || (calmT && !settled)) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
   addEventListener('pointermove', e => {

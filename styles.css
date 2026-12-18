@@ -757,3 +757,28 @@ html.pt-in .pt-l{opacity:.92;transform:none;transition:none}
 html.pt-exit .pt-p{transform:translate3d(0,-125vh,0);transition:transform .8s cubic-bezier(.76,0,.2,1)}
 html.pt-exit .pt-l{opacity:0;transform:scale(1.06);transition:opacity .25s,transform .4s}
 @media (prefers-reduced-motion:reduce){.pt{display:none}}
+
+/* v110: smaller iRacing wordmark; car and track titles share one position */
+img.ir-logo{height:.86em;vertical-align:-.1em}
+@media(min-width:821px){
+  #garage .g-title,#garage .trk .g-title{left:14px;top:14px;right:14px}
+}
+
+/* v110: Learn More = plain text with a chevron underneath */
+.scr-c .bgrp .more .sbtn,.scr-c .more .sbtn{flex-direction:column;gap:calc(var(--cu)*2);width:auto;padding:calc(var(--cu)*1) calc(var(--cu)*6);border:0;background:none;box-shadow:none;border-radius:0;font-family:"Eurostile",sans-serif;font-weight:400;font-size:calc(var(--cu)*11);letter-spacing:.02em;text-transform:none;color:#fff;margin:0 auto}
+.scr-c .more .sbtn:hover{border:0;box-shadow:none;color:#fff}
+.scr-c .more .sbtn:hover span{text-shadow:0 0 calc(var(--cu)*6) rgba(56,206,252,.9)}
+.scr-c .more .chev{width:calc(var(--cu)*13);height:auto;display:block;transition:transform .25s}
+.scr-c .more .sbtn:hover .chev{transform:translateY(calc(var(--cu)*2));color:var(--cyan)}
+
+/* v110b: Learn More sits at the bottom of the page, not on the screen */
+.scr-c .more{display:none}
+.learn{position:absolute;left:50%;bottom:clamp(14px,3.4vh,40px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 18px;border:0;background:none;color:#fff;font-family:"Eurostile",sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,30px);letter-spacing:.02em;text-shadow:0 2px 14px rgba(0,0,0,.7);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s .4s,color .2s;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.learn.show{opacity:1;pointer-events:auto}
+.learn .chev{width:clamp(18px,1.9vw,26px);height:auto;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));transition:transform .25s,color .2s;animation:learnBob 2.2s ease-in-out infinite}
+.learn:hover span,.learn:focus-visible span{text-shadow:0 0 16px rgba(56,206,252,.9)}
+.learn:hover .chev,.learn:focus-visible .chev{color:var(--cyan)}
+.learn:focus-visible{outline:none}
+@keyframes learnBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.static .learn{display:none}
+@media (prefers-reduced-motion:reduce){.learn .chev{animation:none}}
