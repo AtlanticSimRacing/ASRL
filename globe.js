@@ -118,20 +118,21 @@
 
   /* ---------- orbiting 3D logos (no ring, no extras) ---------- */
   if(folTile){
-    var N=9,TAU=Math.PI*2,logos=[null,null,null,null];
-    function shade(m){ // holographic: translucent scan-lined face + glowing outline, faint outline layers for depth
-      var out=[],i,c,x,t,k,O=document.createElement('canvas');O.width=O.height=128;var ox=O.getContext('2d');
-      for(k=0;k<16;k++){ox.drawImage(m,Math.cos(k*Math.PI/8)*2.4,Math.sin(k*Math.PI/8)*2.4)}
+    var N=6,TAU=Math.PI*2,logos=[null,null,null,null],swc=document.createElement('canvas'),sw;swc.width=swc.height=128;sw=swc.getContext('2d');
+    function shade(m){ // clean hologram: soft translucent face with fine lines, crisp thin outline; depth shown by faint outline slices
+      var i,k,O=document.createElement('canvas'),F=document.createElement('canvas'),ox,fx,tx,gr;
+      O.width=O.height=F.width=F.height=128;ox=O.getContext('2d');fx=F.getContext('2d');
+      for(k=0;k<12;k++){ox.drawImage(m,Math.cos(k*Math.PI/6)*1.5,Math.sin(k*Math.PI/6)*1.5)}
       ox.globalCompositeOperation='destination-out';ox.drawImage(m,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle='#38cefc';ox.fillRect(0,0,128,128);
-      for(i=0;i<N;i++){c=document.createElement('canvas');c.width=c.height=128;x=c.getContext('2d');
-        if(i<N-1){x.globalAlpha=.07+.2*(i/(N-1));x.drawImage(O,0,0)}
-        else{ // front face
-          t=document.createElement('canvas');t.width=t.height=128;var tx=t.getContext('2d');tx.fillStyle='rgba(56,206,252,.42)';tx.fillRect(0,0,128,128);
-          tx.globalCompositeOperation='destination-in';tx.drawImage(m,0,0);
-          tx.globalCompositeOperation='destination-out';tx.fillStyle='rgba(0,0,0,.55)';for(k=0;k<128;k+=5)tx.fillRect(0,k,128,2);
-          x.drawImage(t,0,0);x.globalAlpha=1;x.drawImage(O,0,0);x.drawImage(O,0,0)}
-        out.push(c)}
-      return out}
+      gr=fx.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba(56,206,252,.34)');gr.addColorStop(1,'rgba(56,206,252,.16)');
+      fx.fillStyle=gr;fx.fillRect(0,0,128,128);fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0);
+      fx.globalCompositeOperation='destination-out';fx.fillStyle='rgba(0,0,0,.28)';for(k=0;k<128;k+=6)fx.fillRect(0,k,128,1.5);
+      // dot-matrix texture like the globe's land
+      var D2=document.createElement('canvas');D2.width=D2.height=128;var dx=D2.getContext('2d');dx.fillStyle='rgba(56,206,252,.55)';
+      for(k=4;k<128;k+=6)for(i=4;i<128;i+=6)dx.fillRect(i-.8,k-.8,1.6,1.6);
+      dx.globalCompositeOperation='destination-in';dx.drawImage(m,0,0);fx.globalCompositeOperation='source-over';fx.drawImage(D2,0,0);
+      fx.globalAlpha=.95;fx.drawImage(O,0,0);
+      return {face:F,edge:O,mask:m}}
     function mask(){var c=document.createElement('canvas');c.width=c.height=128;return c}
     // youtube: rounded rectangle with a play-triangle cut out
     (function(){var m=mask(),x=m.getContext('2d');x.fillStyle='#fff';x.beginPath();
@@ -150,10 +151,16 @@
       for(i=0;i<4;i++){var th=(RM?0:clk*.9)+i*TAU/4;items.push({x:c+rx*Math.cos(th),y:c+ry*Math.sin(th),d:(Math.sin(th)+1)/2,i:i,ph:th-Math.PI/2})}
       items.sort(function(a,b){return a.d-b.d});
       for(i=0;i<4;i++){var o=items[i],L=logos[o.i];if(!L)continue;
-        var sz=curD*.32*(.78+.34*o.d),T=sz*.2,cs=Math.cos(o.ph),sn=Math.sin(o.ph),wx=(cs>=0?1:-1)*Math.max(.07,Math.abs(cs)),by=o.y-(RM?0:Math.sin(clk*1.5+o.i)*2);
-        ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=g*fl*(.55+.45*o.d);ctx.shadowColor='#38cefc';ctx.shadowBlur=10;
-        for(j=0;j<N;j++){var zz=(cs>=0?-1:1)*(-T/2+T*j/(N-1))*-1; // far -> near
-          ctx.save();ctx.translate(o.x+zz*sn*.9,by);ctx.scale(wx,1);ctx.drawImage(L[j],-sz/2,-sz/2,sz,sz);ctx.restore();ctx.shadowBlur=0}
+        var sz=curD*.32*(.78+.34*o.d),T=sz*.15,cs=Math.cos(o.ph),sn=Math.sin(o.ph),by=o.y-(RM?0:Math.sin(clk*1.5+o.i)*2);
+        if(Math.abs(cs)<.012)cs=cs<0?-.012:.012;
+        ctx.save();ctx.globalCompositeOperation='lighter';ctx.shadowColor='#38cefc';ctx.shadowBlur=9;
+        for(j=0;j<N;j++){var face=(j===0||j===N-1),zz=-T/2+T*j/(N-1); // continuous slices; additive blending so order never matters
+          ctx.globalAlpha=g*fl*(.55+.45*o.d)*(face?1:.12);
+          ctx.save();ctx.translate(o.x+zz*sn*.9,by);ctx.scale(cs,1);ctx.drawImage(face?L.face:L.edge,-sz/2,-sz/2,sz,sz);ctx.restore();ctx.shadowBlur=0}
+        // scan band sweeping down each logo, like the globe's
+        if(!RM&&L.mask){var yy=((clk*44+o.i*23)%188)-30,sg=sw.createLinearGradient(0,yy-22,0,yy+22);sg.addColorStop(0,'rgba(56,206,252,0)');sg.addColorStop(.5,'rgba(160,236,255,.75)');sg.addColorStop(1,'rgba(56,206,252,0)');
+          sw.globalCompositeOperation='source-over';sw.clearRect(0,0,128,128);sw.fillStyle=sg;sw.fillRect(0,yy-22,128,44);sw.globalCompositeOperation='destination-in';sw.drawImage(L.mask,0,0);
+          ctx.globalAlpha=g*fl*(.55+.45*o.d);ctx.save();ctx.translate(o.x+T/2*sn*.9,by);ctx.scale(cs,1);ctx.drawImage(swc,-sz/2,-sz/2,sz,sz);ctx.restore()}
         ctx.restore()}
     }
     make(folTile,1,'',logosDraw);
