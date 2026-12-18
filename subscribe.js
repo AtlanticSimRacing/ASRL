@@ -8,6 +8,7 @@
     var email=f.email.value.trim();
     if(f._honey.value)return;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Please enter a valid email address.','err');f.email.focus();return}
+    if(!f.agree.checked){say('Please tick the box to accept the Privacy Policy.','err');return}
     btn.disabled=true;say('Subscribing\u2026');
     function post(){return fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({email:email,message:'New newsletter subscriber: '+email,_subject:'New ASRL subscriber',_template:'table',_captcha:'false'})})

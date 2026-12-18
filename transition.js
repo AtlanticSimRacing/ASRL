@@ -41,4 +41,13 @@
     if(reduce)return;
     e.preventDefault();go(u.href);
   });
+
+  /* affiliate dropdown: close it once a link has been used, and let it reopen on the next hover */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.nav-dd .dd a');if(!a)return;
+    var dd=a.closest('.nav-dd');dd.classList.add('shut');
+    try{a.blur()}catch(_){}
+    dd.addEventListener('mouseleave',function once(){dd.classList.remove('shut');dd.removeEventListener('mouseleave',once)});
+  },true);
+  window.addEventListener('pageshow',function(){[].forEach.call(document.querySelectorAll('.nav-dd.shut'),function(d){d.classList.remove('shut')})});
 })();

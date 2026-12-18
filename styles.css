@@ -843,3 +843,20 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .pp h2{font-size:1.25rem;margin:28px 0 8px}
 .pp p{color:var(--mute);line-height:1.65;margin:0 0 6px}
 .pp a{color:var(--cyan);text-decoration:underline}
+
+/* dropdown: stays closed after a click until the mouse leaves */
+.nav-dd.shut .dd{opacity:0!important;visibility:hidden!important;pointer-events:none}
+
+/* stay up to date: compact rectangular box */
+.subs{padding-top:clamp(36px,6vw,70px);padding-bottom:clamp(40px,6vw,76px)}
+.subbox{max-width:760px;margin:0 auto;padding:30px 40px 26px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.subs h2.big{font-family:"Eurostile",sans-serif;font-weight:700;font-style:italic;font-size:clamp(1.9rem,4.2vw,2.9rem);margin:0 0 6px}
+.subs .lead{margin:0 0 18px;font-size:clamp(.95rem,1.5vw,1.1rem)}
+.subform{max-width:none}
+.subchk{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;color:var(--mute);cursor:pointer;margin-top:2px}
+.subchk input{width:17px;height:17px;accent-color:#38cefc;cursor:pointer;flex:none}
+.subchk a{color:var(--cyan);text-decoration:underline}
+.subs .fstatus{margin:8px 0 0;min-height:1.2em}
+@media(max-width:560px){.subbox{padding:24px 18px 20px}}
+.subs h2.big{line-height:1.2;margin-bottom:12px}
+.subs h2.big{line-height:1.3;padding-bottom:.08em;overflow:visible}.subs .lead{margin:0 auto 18px;max-width:none;text-align:center}

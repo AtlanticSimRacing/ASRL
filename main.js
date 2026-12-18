@@ -307,7 +307,7 @@
     const b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
     e.stopPropagation();
     const a = b.dataset.act;
-    if (a === 'more') { e.preventDefault(); const w = $('#why'); if (w) glideTo(w.getBoundingClientRect().top + scrollY - 60); return; }
+    if (a === 'more') { e.preventDefault(); const w = $('#garage'); if (w) glideTo(w.getBoundingClientRect().top + scrollY - 56); return; }
     if (a === 'exit') { if (state === 'open') { closeFs(); startReverse(); } }
     else if (a === 'sw1' || a === 'sw2') { const i = +a.slice(2); if (state === 'open' && cockpit.classList.contains('live')) setSwitch(i, !scrs[i].classList.contains('sw-off')); }
   });
