@@ -914,3 +914,4 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .subchk .cbox .m3{stroke-width:2.2}
 .subchk .cbox .m4{stroke-width:2.2;opacity:0}
 .subchk input:checked + .cbox .m4{opacity:.9;transition:stroke-dashoffset .08s ease-out .5s,opacity 0s .5s}
+.subchk .cbox svg{width:35px;height:35px}
