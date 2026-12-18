@@ -1,0 +1,19 @@
+(function(){
+  var f=document.getElementById('subForm'),out=document.getElementById('subStatus'),btn=document.getElementById('subBtn');
+  if(!f)return;
+  var TO='AtlanticSimRacing@outlook.com';
+  function say(m,k){out.textContent=m;out.className='fstatus '+(k||'')}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=f.email.value.trim();
+    if(f._honey.value)return;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Please enter a valid email address.','err');f.email.focus();return}
+    btn.disabled=true;say('Subscribing\u2026');
+    function post(){return fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({email:email,message:'New newsletter subscriber: '+email,_subject:'New ASRL subscriber',_template:'table',_captcha:'false'})})
+      .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!(d.success===true||d.success==='true'))throw new Error('fail')})})}
+    post().catch(function(){return new Promise(function(r){setTimeout(r,2500)}).then(post)}).then(function(){
+      say('Thanks! You\u2019re subscribed.','ok');f.reset();btn.disabled=false;
+    },function(){say('Sorry, that didn\u2019t go through. Please try again, or use the Contact page.','err');btn.disabled=false});
+  });
+})();
