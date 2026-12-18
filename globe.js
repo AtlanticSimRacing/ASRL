@@ -130,7 +130,7 @@
       fx.fillStyle='rgba(4,10,20,.92)';fx.fillRect(0,0,128,128);
       gr=fx.createLinearGradient(0,0,128,128);gr.addColorStop(0,'rgba(56,206,252,.20)');gr.addColorStop(.7,'rgba(20,70,140,.16)');gr.addColorStop(1,'rgba(56,206,252,.34)');fx.fillStyle=gr;fx.fillRect(0,0,128,128);
       G=document.createElement('canvas');G.width=G.height=128;var gx=G.getContext('2d');gx.strokeStyle='rgba(56,206,252,.42)';gx.lineWidth=1;gx.beginPath();
-      for(k=0;k<=128;k+=11){gx.moveTo(k+.5,0);gx.lineTo(k+.5,128);gx.moveTo(0,k+.5);gx.lineTo(128,k+.5)}gx.stroke();
+      for(k=0;k<=128;k+=21){gx.moveTo(k+.5,0);gx.lineTo(k+.5,128);gx.moveTo(0,k+.5);gx.lineTo(128,k+.5)}gx.stroke();
       gx.globalCompositeOperation='destination-in';gx.drawImage(m,0,0);fx.drawImage(G,0,0);
       fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0);fx.globalCompositeOperation='source-over';
       fx.globalCompositeOperation='source-atop';fx.fillStyle='rgba(5,15,30,.26)';for(k=0;k<128;k+=4)fx.fillRect(0,k,128,1.5);fx.globalCompositeOperation='source-over';
@@ -158,7 +158,7 @@
       rr();ctx.fillStyle='rgba(4,10,20,.9)';ctx.fill();ctx.fillStyle=gr;ctx.fill();
       ctx.save();rr();ctx.clip();
       ctx.lineWidth=.7;ctx.strokeStyle='rgba(56,206,252,.26)';ctx.beginPath();
-      for(k=1;k<10;k++){var p=x0+2*r*k/10;ctx.moveTo(p,x0);ctx.lineTo(p,x0+2*r);ctx.moveTo(x0,p);ctx.lineTo(x0+2*r,p)}ctx.stroke();
+      for(k=1;k<7;k++){var p=x0+2*r*k/7;ctx.moveTo(p,x0);ctx.lineTo(p,x0+2*r);ctx.moveTo(x0,p);ctx.lineTo(x0+2*r,p)}ctx.stroke();
       // logos in a fixed 2 x 2 layout, gentle shared sway
       var cells=[[c-r*.47,c-r*.47],[c+r*.47,c-r*.47],[c-r*.47,c+r*.47],[c+r*.47,c+r*.47]],order=[0,1,2,3],sz=r*.66,T=sz*.17,ph=RM?.35:Math.sin(clk*.7)*.5,cs=Math.cos(ph),sn=Math.sin(ph);
       for(i=0;i<4;i++){var L=logos[order[i]];if(!L)continue;var cx2=cells[i][0],by=cells[i][1]-(RM?0:Math.sin(clk*1.4+i*1.3)*1.8),jj,face,zz;
