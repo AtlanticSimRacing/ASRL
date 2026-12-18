@@ -119,9 +119,18 @@
   /* ---------- orbiting 3D logos (no ring, no extras) ---------- */
   if(folTile){
     var N=9,TAU=Math.PI*2,logos=[null,null,null,null];
-    function shade(m){ // extruded layers: dark sides -> site-cyan front face
-      var out=[],i,c,x,f;for(i=0;i<N;i++){c=document.createElement('canvas');c.width=c.height=128;x=c.getContext('2d');f=i/(N-1);
-        x.fillStyle='rgb('+Math.round(10+46*f*f)+','+Math.round(58+148*f*f)+','+Math.round(84+168*f*f)+')';x.fillRect(0,0,128,128);x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);out.push(c)}
+    function shade(m){ // holographic: translucent scan-lined face + glowing outline, faint outline layers for depth
+      var out=[],i,c,x,t,k,O=document.createElement('canvas');O.width=O.height=128;var ox=O.getContext('2d');
+      for(k=0;k<16;k++){ox.drawImage(m,Math.cos(k*Math.PI/8)*2.4,Math.sin(k*Math.PI/8)*2.4)}
+      ox.globalCompositeOperation='destination-out';ox.drawImage(m,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle='#38cefc';ox.fillRect(0,0,128,128);
+      for(i=0;i<N;i++){c=document.createElement('canvas');c.width=c.height=128;x=c.getContext('2d');
+        if(i<N-1){x.globalAlpha=.07+.2*(i/(N-1));x.drawImage(O,0,0)}
+        else{ // front face
+          t=document.createElement('canvas');t.width=t.height=128;var tx=t.getContext('2d');tx.fillStyle='rgba(56,206,252,.42)';tx.fillRect(0,0,128,128);
+          tx.globalCompositeOperation='destination-in';tx.drawImage(m,0,0);
+          tx.globalCompositeOperation='destination-out';tx.fillStyle='rgba(0,0,0,.55)';for(k=0;k<128;k+=5)tx.fillRect(0,k,128,2);
+          x.drawImage(t,0,0);x.globalAlpha=1;x.drawImage(O,0,0);x.drawImage(O,0,0)}
+        out.push(c)}
       return out}
     function mask(){var c=document.createElement('canvas');c.width=c.height=128;return c}
     // youtube: rounded rectangle with a play-triangle cut out
@@ -142,7 +151,7 @@
       items.sort(function(a,b){return a.d-b.d});
       for(i=0;i<4;i++){var o=items[i],L=logos[o.i];if(!L)continue;
         var sz=curD*.32*(.78+.34*o.d),T=sz*.2,cs=Math.cos(o.ph),sn=Math.sin(o.ph),wx=(cs>=0?1:-1)*Math.max(.07,Math.abs(cs)),by=o.y-(RM?0:Math.sin(clk*1.5+o.i)*2);
-        ctx.save();ctx.globalAlpha=g*fl*(.5+.5*o.d);ctx.shadowColor='#38cefc';ctx.shadowBlur=14;
+        ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=g*fl*(.55+.45*o.d);ctx.shadowColor='#38cefc';ctx.shadowBlur=10;
         for(j=0;j<N;j++){var zz=(cs>=0?-1:1)*(-T/2+T*j/(N-1))*-1; // far -> near
           ctx.save();ctx.translate(o.x+zz*sn*.9,by);ctx.scale(wx,1);ctx.drawImage(L[j],-sz/2,-sz/2,sz,sz);ctx.restore();ctx.shadowBlur=0}
         ctx.restore()}
