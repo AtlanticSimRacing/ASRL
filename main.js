@@ -426,6 +426,7 @@
   function startReverse() {
     if (busy()) return;
     state = 'reverse'; lock(true); zs = 1;
+    if (MOB()) { const g0 = geom(); lockY = g0.top + g0.scrub; jump(lockY); }   // phones: momentum scrolling must not carry the page to the top before the rewind has played
     vid.pause();
     const t0 = performance.now();
     let out0 = 0, lastSeek = -9;
@@ -441,6 +442,7 @@
       if (el < T1) { /* screens powering down */ }
       else if (!cut) { cut = true; update(PV_END); cockpit.classList.remove('off'); }
       else if (!out0) {
+        lockY = null;
         const g = geom();
         if (useR && !rStarted) {                       // smooth rewind: play the reversed copy of the clip forwards
           rStarted = true;
@@ -488,7 +490,7 @@
   // ---- scroll handling ----
   const atTrigger = () => { const g = geom(); return scrollY >= g.top + g.scrub * .97; };
   function onScroll() {
-    if (busy()) { if (state === 'forward' && lockY !== null && Math.abs(scrollY - lockY) > 1) jump(lockY); return; }   // never fight the page while an animation runs (phones: hold it in place)
+    if (busy()) { if ((state === 'forward' || state === 'reverse') && lockY !== null && Math.abs(scrollY - lockY) > 1) jump(lockY); return; }   // never fight the page while an animation runs (phones: hold it in place)
     const g = geom();
     if (state === 'open') {
       const Z = Math.min(innerHeight * .55, g.total * .4), z = clamp((scrollY - (holdY() - Z)) / Z);
