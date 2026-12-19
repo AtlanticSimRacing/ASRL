@@ -1127,3 +1127,18 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   .subs h2.big{position:relative;top:12px}
 }
 @media (max-width:360px){.brand-logo{height:20px}.soc{width:20px;height:20px}.nav .socials{gap:5px;margin-right:6px}#joinBtn{width:36px;height:32px}}
+
+/* ===== phones: Safari bars, affiliate tap-to-flip, footer checkbox, sponsor heading ===== */
+@media (max-width:700px){
+  /* keep the very top and bottom edge dark during the blue page wipe so Safari's toolbars don't change colour */
+  .pt::before,.pt::after{content:"";position:absolute;left:0;right:0;height:5px;background:#05070b;z-index:5}
+  .pt::before{top:0}.pt::after{bottom:0}
+  .subs .subchk{justify-content:flex-start;padding:0;text-align:left;font-size:12px;gap:9px;margin-top:6px}
+  .subs .subform{width:100%}
+  .sp-sub.sp-orig{font-size:min(4.9vw,19px);white-space:nowrap}
+  .sp-sub.sp-orig .sp-rot{font-size:1.9rem;white-space:normal}
+}
+@media (hover:none){
+  .af-flip:hover .af-flip-in,.af-flip:focus-visible .af-flip-in{transform:none}
+  .af-flip.flipped .af-flip-in{transform:rotateY(180deg)}
+}

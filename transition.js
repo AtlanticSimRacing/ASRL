@@ -51,3 +51,14 @@
   },true);
   window.addEventListener('pageshow',function(){[].forEach.call(document.querySelectorAll('.nav-dd.shut'),function(d){d.classList.remove('shut')})});
 })();
+
+/* phones, sub-pages: the 3-line button opens the menu (the home page does this in main.js) */
+(function () {
+  if (document.getElementById('stage')) return;
+  var b = document.getElementById('joinBtn'), m = document.getElementById('jm'); if (!b || !m) return;
+  var set = function (on) { m.classList.toggle('open', on); b.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  b.addEventListener('click', function (e) { if (innerWidth > 700) return; e.preventDefault(); e.stopImmediatePropagation(); set(!m.classList.contains('open')); }, true);
+  document.addEventListener('click', function (e) { if (!e.target.closest('#jm,#joinBtn')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', function () { if (innerWidth > 700) set(false); });
+})();
