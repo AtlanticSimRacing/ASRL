@@ -1072,9 +1072,11 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   .nav nav{display:contents}
   .nav .nav-about,.nav .nav-dd,.nav .nav-sponsor{display:none}
   .brand-logo{height:24px}
-  .nav .socials{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:6px;margin:0}
+  .nav .socials{position:static;transform:none;gap:6px;margin:0 10px 0 auto}
   .soc{width:22px;height:22px}
   .pill{padding:7px 15px;font-size:14px}
+  #joinBtn{position:relative;width:40px;height:34px;padding:0;font-size:0;line-height:0;color:transparent;flex:none;display:block}
+  #joinBtn::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:2.5px;border-radius:2px;background:#04121a;transform:translate(-50%,-50%);box-shadow:0 -6px 0 #04121a,0 6px 0 #04121a}
   .jm{display:flex;flex-direction:column;gap:2px;position:absolute;right:12px;top:calc(100% + 8px);min-width:200px;padding:8px;border-radius:16px;background:rgba(10,12,18,.97);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:100% 0;transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:60}
   .jm.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
   .jm a{display:block;padding:10px 16px;border-radius:10px;font-size:16px;line-height:1.25;font-weight:600;color:#fff;-webkit-tap-highlight-color:transparent}
@@ -1124,4 +1126,4 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   /* footer: pull "Stay up to date" down toward its subtitle */
   .subs h2.big{position:relative;top:12px}
 }
-@media (max-width:360px){.brand-logo{height:20px}.soc{width:20px;height:20px}.nav .socials{gap:5px}.pill{padding:6px 12px;font-size:13px}}
+@media (max-width:360px){.brand-logo{height:20px}.soc{width:20px;height:20px}.nav .socials{gap:5px;margin-right:6px}#joinBtn{width:36px;height:32px}}
