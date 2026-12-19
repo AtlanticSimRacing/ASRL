@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218k">
+<link rel="stylesheet" href="styles.css?v=20261218o">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -56,7 +56,7 @@
       <p class="sp-sub sp-orig">Put your business in front of <span class="sp-rot" id="spRot" aria-live="polite">sim racers</span></p>
       <div class="sp-hero" id="spHero">
         <div class="sh sh-map" tabindex="0"><b data-n="4">4</b><span class="sl"><i class="l1">Provinces</i><i class="l2">Atlantic Provinces</i></span></div>
-        <div class="sh sh-live" tabindex="0"><b data-n="290" id="liveMembers">290</b><span class="sl"><i class="l1">Members</i><i class="l2" id="liveOnline">Discord Members</i></span></div>
+        <div class="sh sh-live" tabindex="0"><b data-n="290" id="liveMembers">290</b><span class="sl"><i class="l1">Members</i><i class="l2">Discord Members</i></span><span class="sh-on" id="liveOnline" hidden></span></div>
         <div class="sh sh-ring" data-ring tabindex="0"><b class="plus" data-n="1000">1000</b><span class="sl"><i class="l1">Fans</i><i class="l2">Connected Fans</i></span></div>
       </div>
     <div class="sp-metrics">
@@ -336,7 +336,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
       fetch('https://discord.com/api/v9/invites/'+m[1]+'?with_counts=true',ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){
         var n=+j.approximate_member_count,p=+j.approximate_presence_count;
         if(n>0){b.dataset.n=n;if(b.dataset.fin)b.textContent=fmt(n);try{localStorage.setItem('asr_members',JSON.stringify({n:n,t:Date.now()}))}catch(e){}}
-        if(p>=0&&isFinite(p))o.innerHTML='<i class="live-dot"></i>'+fmt(p)+' Online Now'}).catch(function(){}).then(function(){clearTimeout(to)})}
+        if(p>=0&&isFinite(p)){o.innerHTML='<i class="live-dot"></i>'+fmt(p)+' Online';o.hidden=false}}).catch(function(){}).then(function(){clearTimeout(to)})}
     pull();setInterval(function(){if(!document.hidden)pull()},60000)})();
   function growD(){document.querySelector('.sp-demo').classList.add('go')}
   if('IntersectionObserver' in window){

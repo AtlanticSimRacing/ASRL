@@ -1003,3 +1003,12 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.g-live i,.live-dot{animation:none}}
 .sh .sl i.live-dot{display:inline-block}
+
+/* online count: small box hanging off the bottom of the members tile */
+.sh-live{position:relative}
+.sh-on{position:absolute;left:50%;bottom:0;transform:translate(-50%,55%);display:flex;align-items:center;gap:.5em;padding:.45em .8em;border:1px solid rgba(56,206,252,.7);border-radius:999px;background:#07131f;box-shadow:0 0 12px rgba(56,206,252,.3);font:900 11px/1 "Eurostile",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none}
+.sh-on[hidden]{display:none}
+.sh-on .live-dot{margin:0;width:.6em;height:.6em}
+.sh-live{z-index:2}
+.sh-on{gap:8px;color:#fff!important;transform:translate(-50%,62%)}
+.sh-on .live-dot{flex:none;margin:0}
