@@ -994,10 +994,10 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 #dIG .dr:hover .dr-t i,#dIG .dr:focus-visible .dr-t i{box-shadow:0 0 14px rgba(225,48,108,.6)}
 .mb[data-name="Instagram"] .mb-col i{background:linear-gradient(0deg,#ff8a2b,#e1306c 50%,#9b3fd6)}
 
-/* live Discord online count under the member gauge */
-.g-live{position:absolute;left:0;right:0;bottom:19%;display:flex;align-items:center;justify-content:center;gap:.45em;font-size:calc(var(--u)*1.85);color:#bfe6ff;letter-spacing:.03em;white-space:nowrap}
+/* live Discord online count: small pill hanging off the bottom of the member gauge */
+.g-live{position:absolute;left:50%;right:auto;bottom:6%;transform:translate(-50%,50%);display:flex;align-items:center;gap:8px;padding:calc(var(--u)*.95) calc(var(--u)*1.7);border:1px solid rgba(56,206,252,.7);border-radius:999px;background:#07131f;box-shadow:0 0 12px rgba(56,206,252,.3);font:900 calc(var(--u)*1.7)/1 "Eurostile",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none}
 .g-live[hidden]{display:none}
-.g-live i,.live-dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:livePulse 1.8s ease-in-out infinite}
+.g-live i,.live-dot{display:inline-block;flex:none;width:.6em;height:.6em;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:livePulse 1.8s ease-in-out infinite}
 .g-live em{font-style:normal;color:#fff;font-weight:900}
 .live-dot{margin-right:.5em;vertical-align:.05em}
 @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -1012,3 +1012,5 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sh-live{z-index:2}
 .sh-on{gap:8px;color:#fff!important;transform:translate(-50%,62%)}
 .sh-on .live-dot{flex:none;margin:0}
+.sh .sh-on{display:flex}
+.sh .sh-on[hidden]{display:none}
