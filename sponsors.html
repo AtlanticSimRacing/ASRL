@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218p">
+<link rel="stylesheet" href="styles.css?v=20261218q">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -382,5 +382,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 <script src="globe-data.js?v=20261218a" defer></script>
 <script src="globe.js?v=20261218q" defer></script>
 <script src="transition.js?v=20261220n" defer></script>
+<script>/* hero tiles: reveal the expanded text after a short hover-intent delay, so passing the pointer over them doesn't flash it */
+(function(){[].forEach.call(document.querySelectorAll('#spHero .sh'),function(t){var tm;t.addEventListener('mouseenter',function(){clearTimeout(tm);tm=setTimeout(function(){t.classList.add('hv')},220)});t.addEventListener('mouseleave',function(){clearTimeout(tm);t.classList.remove('hv')})})})();</script>
 </body>
 </html>
