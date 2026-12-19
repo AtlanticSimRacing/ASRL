@@ -148,7 +148,7 @@
     lastPv = pv;
     if (MOB()) {                       // phones: screens fly out of the dash once the drive-in has finished
       const f = landed && pv >= .8;
-      if (f && !flyT && !cockpit.classList.contains('fly')) flyT = setTimeout(() => { flyT = 0; if (landed) { cockpit.classList.add('fly'); if (!camRaf) camRaf = requestAnimationFrame(camLoop); } }, 1600);
+      if (f && !flyT && !cockpit.classList.contains('fly')) flyT = setTimeout(() => { flyT = 0; if (landed) { cockpit.classList.add('fly'); if (!camRaf) camRaf = requestAnimationFrame(camLoop); } }, 2400);
       if (!f) { clearTimeout(flyT); flyT = 0; cockpit.classList.remove('fly'); }
     } else cockpit.classList.remove('fly');
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
