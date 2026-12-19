@@ -1025,3 +1025,5 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 /* hero tiles + online badge sit clear of the Our Reach box */
 .sp-sub.sp-orig{margin-bottom:clamp(18px,3vw,30px)}
 .sp-hero{margin-bottom:28px}
+.sh .sl{min-height:0}
+.sh{padding-bottom:8px;min-height:0}
