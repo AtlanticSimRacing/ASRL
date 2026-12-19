@@ -148,8 +148,8 @@
     lastPv = pv;
     if (MOB()) {                       // phones: screens fly out of the dash once the drive-in has finished
       const f = landed && pv >= .8;
-      if (f && !flyT && !cockpit.classList.contains('fly')) flyT = setTimeout(() => { flyT = 0; if (landed) { cockpit.classList.add('fly'); if (!camRaf) camRaf = requestAnimationFrame(camLoop); } }, 2400);
-      if (!f) { clearTimeout(flyT); flyT = 0; cockpit.classList.remove('fly'); }
+      if (f && !flyT && !cockpit.classList.contains('fly')) flyT = setTimeout(() => { flyT = 0; if (landed) { cockpit.classList.add('fly'); flyStart = performance.now(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); } }, 2400);
+      if (!f) { clearTimeout(flyT); flyT = 0; flyStart = 0; flyP = 0; cockpit.classList.remove('fly'); }
     } else cockpit.classList.remove('fly');
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
   }
@@ -157,7 +157,8 @@
   // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
   const VW = 1872, VH = 1104;
   let fr = { s: 1, ox: 0, oy: 0 };
-  let lastPv = 0, flyT = 0;
+  let lastPv = 0, flyT = 0, flyStart = 0, flyP = 0;
+  const FLY_MS = 2600;
   const ax = 1090 / VW;              // phones: the layout rests on screens 1 + 2; the intro pan toward them is done by the camera
   const mobPan = () => { const W = sticky.clientWidth, a = lerp(.47, ax, smooth(seg(lastPv, .3, .76))); return clamp(W / 2 - a * VW * fr.s, Math.min(W - VW * fr.s, 0), 0) - fr.ox; };
   const vidR0 = $('#sceneR');
@@ -194,13 +195,17 @@
       let bs = 1, bx = 0, by = 0;
       if (fcs > 0 && MOB()) {
         // phones: rest on screens 1 and 2 only. Before they fly out the dash view; after, the stacked pair fills the phone
-        const fly = cockpit.classList.contains('fly');
-        const gx = fr.ox + (fly ? 1090 : (832 + 1348) / 2) * fr.s - W / 2, gy = fr.oy + (fly ? (410 + 756) / 2 : (593 + 767) / 2) * fr.s - H / 2;
-        const full = fly ? clamp(Math.min(W * .88 / (229 * fr.s), H * .8 / ((756 - 410) * fr.s)), .85, 3.6)
-                         : clamp(Math.min(W * .95 / ((1348 - 832) * fr.s), H * .72 / ((790 - 593) * fr.s)), .85, 3.6);
-        bs = 1 + (full - 1) * fcs;
-        const ly = Math.max(0, (bs - 1) * H / 2);
-        bx = -gx * bs; by = clamp(-gy * bs, -ly, ly);
+        const frame = fly => {
+          const gx = fr.ox + (fly ? 1090 : (832 + 1348) / 2) * fr.s - W / 2, gy = fr.oy + (fly ? (410 + 756) / 2 : (593 + 767) / 2) * fr.s - H / 2;
+          const full = fly ? clamp(Math.min(W * .88 / (229 * fr.s), H * .8 / ((756 - 410) * fr.s)), .85, 3.6)
+                           : clamp(Math.min(W * .95 / ((1348 - 832) * fr.s), H * .72 / ((790 - 593) * fr.s)), .85, 3.6);
+          const b = 1 + (full - 1) * fcs, ly = Math.max(0, (b - 1) * H / 2);
+          return [b, -gx * b, clamp(-gy * b, -ly, ly)];
+        };
+        // the push-in toward the flown-out screens is timed to the screens' own flight (same length, same ease), so nothing is cut off
+        flyP = flyStart ? smooth(clamp((performance.now() - flyStart) / FLY_MS)) : 0;
+        const A = frame(false), B = frame(true);
+        bs = lerp(A[0], B[0], flyP); bx = lerp(A[1], B[1], flyP); by = lerp(A[2], B[2], flyP);
       } else if (fcs > 0) {
         const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
         // as close as the window allows while all three screens (plus a little margin) stay in view
@@ -232,7 +237,8 @@
       camRaf = requestAnimationFrame(camLoop);
       return;
     }
-    const k = zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && (fcs < 1 || !settled) && landed ? (state === 'open' ? .14 : .2) : .06);
+    const flying = MOB() && flyStart && flyP < 1;
+    const k = flying ? .4 : zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && (fcs < 1 || !settled) && landed ? (state === 'open' ? .14 : .2) : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
@@ -251,7 +257,7 @@
     nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
     if (MOB()) world.style.setProperty('--vf', (Math.max(0, 1 - cs) * 130).toFixed(2) + '%');   // soft top/bottom edge when the final view is a touch zoomed out
-    if (!idle || shake > .01 || settled !== was || (settled && mw < 1) || (calmT && !settled)) camRaf = requestAnimationFrame(camLoop);
+    if (flying || !idle || shake > .01 || settled !== was || (settled && mw < 1) || (calmT && !settled)) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
   addEventListener('pointermove', e => {
