@@ -50,7 +50,7 @@
     function show(){if(st.dir>0)return;st.dir=1;st.last=performance.now();ov.classList.add('on');cancelAnimationFrame(st.raf);st.raf=requestAnimationFrame(frame)}
     function hide(){if(st.dir<=0)return;st.dir=-1;st.last=performance.now()}
     var phone=function(){return innerWidth<700};
-    tile.addEventListener('mouseenter',function(){phone()||show()});tile.addEventListener('mouseleave',function(){phone()||hide()});
+    var hi;tile.addEventListener('mouseenter',function(){if(phone())return;clearTimeout(hi);hi=setTimeout(show,110)});tile.addEventListener('mouseleave',function(){clearTimeout(hi);if(!phone())hide()});
     tile.addEventListener('focus',function(){phone()||show()});tile.addEventListener('blur',function(){phone()||hide()});
     tile.addEventListener('click',function(ev){if(!phone())return;ev.stopPropagation();st.dir>0?hide():show()});
     document.addEventListener('click',function(){if(phone())hide()});
