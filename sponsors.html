@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218z3">
+<link rel="stylesheet" href="styles.css?v=20261218z5">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -406,7 +406,7 @@ function ramp(kind,i,n){var t=n>1?i/(n-1):0;if(kind==='yt')return 'rgb('+mix([15
   vis.forEach(function(d,i){var seg=document.createElement('div');seg.className='ag-seg';seg.setAttribute('role','listitem');seg.tabIndex=0;
     seg.style.setProperty('--w',(d.p/tot*100).toFixed(3));seg.style.setProperty('--g',(vis.length-1)*3);seg.dataset.big=(d.p/tot>=.08)?'1':'0';if(d.p===mx)seg.classList.add('maj');seg.style.setProperty('--c',ramp(row.dataset.ramp,i,vis.length));
     seg.setAttribute('aria-label',row.dataset.name+' '+d.l+': '+d.p+'%');
-    seg.innerHTML='<span class="ag-lab">'+d.l+'</span><span class="ag-tip"><b>'+d.p+'%</b></span>';
+    seg.innerHTML='<span class="ag-lab">'+d.l+'</span><span class="ag-pct">'+d.p+'%</span><span class="ag-tip"><b>'+d.l+' &middot; '+d.p+'%</b></span>';
     function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(x){x.classList.toggle('sel',x===seg)});
       read.innerHTML='<b>'+row.dataset.name+'</b> '+d.l+': '+d.p+'% of '+row.dataset.who}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def}
