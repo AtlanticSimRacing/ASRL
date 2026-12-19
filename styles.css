@@ -1014,3 +1014,10 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sh-on .live-dot{flex:none;margin:0}
 .sh .sh-on{display:flex}
 .sh .sh-on[hidden]{display:none}
+/* hero tiles: crossfade the label instead of swapping it abruptly */
+.sh .sl{display:grid}
+.sh .sl i{grid-area:1/1;transition:opacity .25s ease}
+.sh .sl .l2{display:block;opacity:0}
+.sh.hv .l1,.sh:focus-visible .l1{display:block;opacity:0}
+.sh.hv .l2,.sh:focus-visible .l2{display:block;opacity:1}
+@media (prefers-reduced-motion:reduce){.sh .sl i{transition:none}}
