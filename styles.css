@@ -1047,3 +1047,4 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages.hov .ag-seg.sel{opacity:1;filter:brightness(1.2);box-shadow:0 0 26px color-mix(in srgb,var(--c) 60%,transparent)}
 .sp-ages .sp-read{margin-top:clamp(22px,3vw,30px)}
 @media (prefers-reduced-motion:reduce){.ag-seg,.ag-lab{transition:none}}
+.ag-seg.maj .ag-lab{font-size:clamp(14px,2.7vw,24px);letter-spacing:.04em}
