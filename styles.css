@@ -1054,3 +1054,11 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .ag-seg.maj .ag-pct{font-size:clamp(13px,2vw,18px)}
 .ag-lab,.ag-pct{pointer-events:none}
 .ag-seg[data-big="0"] .ag-lab,.ag-seg[data-big="0"] .ag-pct{display:none}
+
+.ag-name small{display:block;margin-top:5px;font:400 clamp(11px,1.5vw,13px)/1.2 inherit;font-family:inherit;color:#8a94a1;letter-spacing:.03em}
+.ag-gl{margin:0 0 6px;font-size:12px;color:#8a94a1;letter-spacing:.04em;text-transform:uppercase}
+.ag-gen .ag-bar{height:clamp(24px,3.6vw,32px);margin-bottom:30px}
+.ag-gen .ag-gl+.ag-bar+.ag-gl{margin-top:2px}
+.ag-gen .ag-seg .ag-lab{font-size:clamp(10px,1.4vw,12px)}
+.ag-gen .ag-f .ag-pct{display:block;opacity:1;left:auto;right:0;transform:none}
+.ag-gen .ag-f .ag-lab{display:none}

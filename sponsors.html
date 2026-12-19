@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218z7">
+<link rel="stylesheet" href="styles.css?v=20261218z8">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -148,13 +148,18 @@
     </div>
     <div class="sp-demo sp-ages" id="spAges">
       <h3 class="sp-mh">Who&rsquo;s Watching?</h3>
-      <p class="sp-ms">Age range by platform</p>
+      <p class="sp-ms">Demographic of Viewers</p>
       <div class="ag-rows">
         <div class="ag-row" data-src="#dYT .yt-pane[data-pane=all] .dr" data-who="viewers" data-name="YouTube" data-ramp="yt">
-          <span class="ag-name">YouTube</span><div class="ag-bar" role="list"></div>
+          <span class="ag-name">YouTube<small>Viewers by Age</small></span><div class="ag-bar" role="list"></div>
         </div>
         <div class="ag-row" data-src="#dIG .dr" data-who="followers" data-name="Instagram" data-ramp="ig">
-          <span class="ag-name">Instagram</span><div class="ag-bar" role="list"></div>
+          <span class="ag-name">Instagram<small>Followers by Age</small></span><div class="ag-bar" role="list"></div>
+        </div>
+        <div class="ag-row ag-gen" data-who="gender">
+          <span class="ag-name">Gender<small>Male to Female</small></span>
+          <div class="ag-gl">YouTube</div><div class="ag-bar" role="list" data-gsrc="#dYT .yt-pane[data-pane=all] .gender" data-name="YouTube" data-w="viewers"></div>
+          <div class="ag-gl">Instagram</div><div class="ag-bar" role="list" data-gsrc="#dIG .gender" data-name="Instagram" data-w="followers"></div>
         </div>
       </div>
       <p class="sp-read" id="agRead" aria-live="polite">Hover a section for details.</p>
@@ -412,6 +417,17 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def}
     seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);
     bar.appendChild(seg)})});
+
+/* gender bars: male to female, numbers copied from the first section */
+[].forEach.call(box.querySelectorAll('.ag-bar[data-gsrc]'),function(bar){var g=document.querySelector(bar.dataset.gsrc);if(!g)return;
+  var m=+g.querySelector('.gm').style.getPropertyValue('--p'),f=+g.querySelector('.gf').style.getPropertyValue('--p'),tot=(m+f)||1;
+  [['Male',m,'1'],['Female',f,'0']].forEach(function(x){if(!(x[1]>0))return;var seg=document.createElement('div');seg.className='ag-seg ag-g'+(x[0]==='Female'?' ag-f':'');seg.setAttribute('role','listitem');seg.tabIndex=0;
+    seg.style.setProperty('--w',(x[1]/tot*100).toFixed(3));seg.style.setProperty('--g',3);seg.dataset.big=x[0]==='Male'?'1':'0';
+    seg.style.setProperty('--c',x[0]==='Male'?'rgb(86,208,250)':'rgb(34,86,158)');seg.setAttribute('aria-label',bar.dataset.name+' '+x[0]+': '+x[1]+'%');
+    seg.innerHTML='<span class="ag-lab">'+x[0]+'</span><span class="ag-pct">'+(x[0]==='Female'?'Female ':'')+x[1]+'%</span><span class="ag-tip"><b>'+x[0]+' &middot; '+x[1]+'%</b></span>';
+    function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(y){y.classList.toggle('sel',y===seg)});read.innerHTML='<b>'+bar.dataset.name+'</b> '+x[0]+': '+x[1]+'% of '+bar.dataset.w}
+    function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def}
+    seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);bar.appendChild(seg)})});
 function go(){box.classList.add('go')}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.3}).observe(box);else go()})();</script>
 </body>
