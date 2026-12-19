@@ -993,3 +993,13 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 #dIG .dr-t i{background:linear-gradient(90deg,#ff8a2b,#e1306c 50%,#9b3fd6)}
 #dIG .dr:hover .dr-t i,#dIG .dr:focus-visible .dr-t i{box-shadow:0 0 14px rgba(225,48,108,.6)}
 .mb[data-name="Instagram"] .mb-col i{background:linear-gradient(0deg,#ff8a2b,#e1306c 50%,#9b3fd6)}
+
+/* live Discord online count under the member gauge */
+.g-live{position:absolute;left:0;right:0;bottom:19%;display:flex;align-items:center;justify-content:center;gap:.45em;font-size:calc(var(--u)*1.85);color:#bfe6ff;letter-spacing:.03em;white-space:nowrap}
+.g-live[hidden]{display:none}
+.g-live i,.live-dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;animation:livePulse 1.8s ease-in-out infinite}
+.g-live em{font-style:normal;color:#fff;font-weight:900}
+.live-dot{margin-right:.5em;vertical-align:.05em}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.g-live i,.live-dot{animation:none}}
+.sh .sl i.live-dot{display:inline-block}

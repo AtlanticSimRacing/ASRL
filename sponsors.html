@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218i">
+<link rel="stylesheet" href="styles.css?v=20261218k">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -56,7 +56,7 @@
       <p class="sp-sub sp-orig">Put your business in front of <span class="sp-rot" id="spRot" aria-live="polite">sim racers</span></p>
       <div class="sp-hero" id="spHero">
         <div class="sh sh-map" tabindex="0"><b data-n="4">4</b><span class="sl"><i class="l1">Provinces</i><i class="l2">Atlantic Provinces</i></span></div>
-        <div class="sh" tabindex="0"><b data-n="200000">200,000</b><span class="sl"><i class="l1">Laps Raced</i><i class="l2">Laps Raced</i></span></div>
+        <div class="sh sh-live" tabindex="0"><b data-n="290" id="liveMembers">290</b><span class="sl"><i class="l1">Members</i><i class="l2" id="liveOnline">Discord Members</i></span></div>
         <div class="sh sh-ring" data-ring tabindex="0"><b class="plus" data-n="1000">1000</b><span class="sl"><i class="l1">Fans</i><i class="l2">Connected Fans</i></span></div>
       </div>
     <div class="sp-metrics">
@@ -321,12 +321,23 @@ document.getElementById('year').textContent=new Date().getFullYear();
   }
   /* counts + bars grow in when scrolled into view */
   function fmt(n){return Math.round(n).toLocaleString('en-US')}
-  function count(el){var to=+el.dataset.n,t0=null;function f(t){t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=el.classList.contains('plus')?Math.round(to*(1-Math.pow(1-p,3))):fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  function count(el){var t0=null;function f(t){var to=+el.dataset.n;t0=t0||t;var p=Math.min((t-t0)/1100,1);el.textContent=el.classList.contains('plus')?Math.round(to*(1-Math.pow(1-p,3))):fmt(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el.dataset.fin='1'}requestAnimationFrame(f)}
   var total=+document.querySelector('.sp-total b').dataset.n,max=302000;
   var wrap=document.getElementById('mbWrap');
   function grow(){wrap.classList.add('go');[].forEach.call(document.querySelectorAll('.sp-metrics [data-n]'),count);[].forEach.call(document.querySelectorAll('.mb'),function(b){var i=b.querySelector('i'),h=Math.max(+b.dataset.v/max*100,1.6);i.style.height=h+'%';b.classList.toggle('sm',h<8)})}
   (function(){var h=document.getElementById('spHero');function go(){[].forEach.call(h.querySelectorAll('[data-n]'),count)}
     if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.4}).observe(h);else go()})();
+
+  /* live Discord member + online count (same public invite endpoint the home page uses) */
+  (function(){var b=document.getElementById('liveMembers'),o=document.getElementById('liveOnline');if(!b||!window.fetch)return;
+    try{var c=JSON.parse(localStorage.getItem('asr_members')||'null');if(c&&c.n>0){b.dataset.n=c.n;b.textContent=fmt(c.n)}}catch(e){}
+    var m=/(?:invite|discord\.gg)\/([\w-]+)/.exec((window.ASR_LINKS&&ASR_LINKS.discord)||'https://discord.com/invite/7rqwjRKNhr');
+    function pull(){var ctl=window.AbortController?new AbortController():null,to=setTimeout(function(){ctl&&ctl.abort()},7000);
+      fetch('https://discord.com/api/v9/invites/'+m[1]+'?with_counts=true',ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){
+        var n=+j.approximate_member_count,p=+j.approximate_presence_count;
+        if(n>0){b.dataset.n=n;if(b.dataset.fin)b.textContent=fmt(n);try{localStorage.setItem('asr_members',JSON.stringify({n:n,t:Date.now()}))}catch(e){}}
+        if(p>=0&&isFinite(p))o.innerHTML='<i class="live-dot"></i>'+fmt(p)+' Online Now'}).catch(function(){}).then(function(){clearTimeout(to)})}
+    pull();setInterval(function(){if(!document.hidden)pull()},60000)})();
   function growD(){document.querySelector('.sp-demo').classList.add('go')}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e,o){if(e[0].isIntersecting){grow();o.disconnect()}},{threshold:.3}).observe(wrap);
@@ -356,7 +367,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* hover readout: the big total quickly counts to the hovered bar */
   var read=document.getElementById('mbRead'),def=read.textContent,tn=document.getElementById('totN'),tl=document.getElementById('totL'),tok=0;
   function tween(to){var from=+tn.textContent.replace(/,/g,'')||0,t0=null,id=++tok;
-    function f(t){if(id!==tok)return;t0=t0||t;var p=Math.min((t-t0)/320,1);tn.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+    function f(t){if(id!==tok)return;t0=t0||t;var p=Math.min((t-t0)/320,1);tn.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el.dataset.fin='1'}requestAnimationFrame(f)}
   [].forEach.call(document.querySelectorAll('.mb'),function(b){
     var bar=b.querySelector('.mb-col i');
     function on(){[].forEach.call(document.querySelectorAll('.mb'),function(x){x.classList.toggle('sel',x===b);x.classList.toggle('dim',x!==b)});

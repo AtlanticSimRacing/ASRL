@@ -52,6 +52,8 @@
         const n = +j.approximate_member_count;
         if (!(n > 0)) return;
         mCount.dataset.count = n; mCount.dataset.suffix = '';
+        const pr = +j.approximate_presence_count;
+        if (pr >= 0 && isFinite(pr)) { $('#mLiveN').textContent = fmt0(pr); $('#mLive').hidden = false; }
         try { localStorage.setItem('asr_members', JSON.stringify({ n, t: Date.now() })); } catch (e) {}
         setStats(lastE || (state === 'open' ? 1 : 0));
       })
@@ -71,6 +73,7 @@
   }
 
   addEventListener('load', () => setTimeout(fetchMembers, 200), { once: true });
+  setInterval(() => { if (!document.hidden) fetchMembers(); }, 60000);  // keep the online count live
   if (document.readyState === 'complete') setTimeout(fetchMembers, 200);
 
   // ---- reduced motion: static HUD, no scroll story ----
