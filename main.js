@@ -7,6 +7,7 @@
   const cubicIn = t => t * t * t;
   const lerp = (a, b, t) => a + (b - a) * t;
   const lerpLog = (a, b, t) => Math.exp(lerp(Math.log(a), Math.log(b), t));
+  const MOB = () => innerWidth <= 700;     // phone layout: the changes below apply to this only
 
   // ---- links from config.js ----
   const LINKS = window.ASR_LINKS || {};
@@ -143,17 +144,29 @@
     cockpit.classList.toggle('live', landed && pv >= .8);
     learnBtn.classList.toggle('show', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
+    if (MOB()) { const a = lerp(.245, 1090 / VW, smooth(seg(pv, .3, .76))); if (Math.abs(a - ax) > .002) { ax = a; layout(); } }
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
   }
 
   // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
   const VW = 1872, VH = 1104;
   let fr = { s: 1, ox: 0, oy: 0 };
+  let ax = .245;                       // phones: share of the video width kept in the middle of the screen (follows the car, ends on screens 1 + 2)
+  const vidR0 = $('#sceneR');
   function layout() {
-    const W = sticky.clientWidth, H = sticky.clientHeight;
-    const portrait = matchMedia('(max-aspect-ratio: 9/10)').matches;
+    const W = sticky.clientWidth, H = sticky.clientHeight, mob = MOB();
+    const portrait = !mob && matchMedia('(max-aspect-ratio: 9/10)').matches;
     const s = portrait ? Math.min(W / VW, H / VH) : Math.max(W / VW, H / VH);
-    const ox = (W - VW * s) * .5, oy = (H - VH * s) * (portrait ? .5 : .55);
+    let ox = (W - VW * s) * .5; const oy = (H - VH * s) * (portrait ? .5 : .55);
+    if (mob) {                        // zoomed in: the video fills the screen, no black edges
+      ox = clamp(W / 2 - ax * VW * s, Math.min(W - VW * s, 0), 0);
+      [vid, vidR0].forEach(v => {     // the video element IS the full zoomed frame (wider than the screen), so zooming out never shows its sides
+        v.style.cssText += `;right:auto;left:${ox.toFixed(1)}px;top:${oy.toFixed(1)}px;width:${(VW * s).toFixed(1)}px;height:${(VH * s).toFixed(1)}px;object-fit:fill`;
+        v.dataset.mob = '1';
+      });
+    } else if (vid.dataset.mob) {
+      [vid, vidR0].forEach(v => { ['right', 'left', 'top', 'width', 'height', 'object-fit'].forEach(k => v.style.removeProperty(k)); delete v.dataset.mob; });
+    }
     fr = { s, ox, oy };
     cockpit.style.cssText = `left:${ox}px;top:${oy}px;width:${VW * s}px;height:${VH * s}px;--cu:${s}px`;
   }
@@ -171,7 +184,14 @@
     if (landed || fcs > 0) {
       // base view: once the screens are on, ease in slightly so they become the focal point
       let bs = 1, bx = 0, by = 0;
-      if (fcs > 0) {
+      if (fcs > 0 && MOB()) {
+        // phones: rest on screens 1 and 2 only (the middle and right displays), centred, both fully in view
+        const gx = fr.ox + (832 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
+        const full = clamp(Math.min(W * .95 / ((1348 - 832) * fr.s), H * .72 / ((790 - 593) * fr.s)), .85, 3.6);
+        bs = 1 + (full - 1) * fcs;
+        const ly = Math.max(0, (bs - 1) * H / 2);
+        bx = -gx * bs; by = clamp(-gy * bs, -ly, ly);
+      } else if (fcs > 0) {
         const gx = fr.ox + (625 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
         // as close as the window allows while all three screens (plus a little margin) stay in view
         const full = clamp(Math.min(W * .82 / ((1348 - 625) * fr.s), H * .72 / ((830 - 593) * fr.s)), 1.2, 3.6);
@@ -220,6 +240,7 @@
     world.style.setProperty('--cy', (cy + jy).toFixed(2) + 'px');
     nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
+    if (MOB()) world.style.setProperty('--vf', (Math.max(0, 1 - cs) * 130).toFixed(2) + '%');   // soft top/bottom edge when the final view is a touch zoomed out
     if (!idle || shake > .01 || settled !== was || (settled && mw < 1) || (calmT && !settled)) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
@@ -338,14 +359,17 @@
   // ---- automatic phases ----
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   const easeInOut = t => t * t * (3 - 2 * t);
+  let lockY = null;
   function lock(on) {
     document.documentElement.style.touchAction = on ? 'none' : '';
+    if (MOB()) { document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : ''; if (!on) lockY = null; }
     swallow = !on;                                    // after the animation, ignore the tail of the wheel spin
   }
 
   function startForward() {
     if (busy()) return;
     state = 'forward'; lock(true); loadR(); zs = 1;
+    if (MOB()) { const g = geom(); lockY = Math.min(scrollY, g.top + g.scrub); jump(lockY); }   // phones: pin the page where the animation starts
     // carry on from the frame already on screen; the page is NOT touched while it plays (nothing to fight with)
     const f0 = vid.readyState >= 2 ? clamp(vid.currentTime * FPS, 0, F_DOOR + 2) : F_DOOR * cur;
     const t0 = performance.now();
@@ -448,7 +472,7 @@
   // ---- scroll handling ----
   const atTrigger = () => { const g = geom(); return scrollY >= g.top + g.scrub * .97; };
   function onScroll() {
-    if (busy()) return;                                // never fight the page while an animation runs
+    if (busy()) { if (state === 'forward' && lockY !== null && Math.abs(scrollY - lockY) > 1) jump(lockY); return; }   // never fight the page while an animation runs (phones: hold it in place)
     const g = geom();
     if (state === 'open') {
       const Z = Math.min(innerHeight * .55, g.total * .4), z = clamp((scrollY - (g.endY - Z)) / Z);
@@ -490,6 +514,17 @@
   driveBtn.addEventListener('click', playIntro);
   driveBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); playIntro(); } });
 
+
+  // phones: the Join Us button opens a drop-down holding every menu item
+  const joinBtn = $('#joinBtn'), jm = $('#jm');
+  if (joinBtn && jm) {
+    const setJm = on => { jm.classList.toggle('open', on); joinBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    joinBtn.addEventListener('click', e => { if (!MOB()) return; e.preventDefault(); e.stopPropagation(); setJm(!jm.classList.contains('open')); });
+    jm.addEventListener('click', e => { if (e.target.closest('a')) setJm(false); });
+    document.addEventListener('click', e => { if (!e.target.closest('#jm,#joinBtn')) setJm(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setJm(false); });
+    addEventListener('resize', () => { if (!MOB()) setJm(false); });
+  }
 
   // menu links jump past the intro without playing it; the logo goes back to the start
   document.addEventListener('click', e => {
@@ -589,9 +624,15 @@
     if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { gar.classList.add('seen'); setTimeout(() => slides[cur].classList.add('show'), 100); o.disconnect(); } }, { threshold: .45 }); o.observe(gar); } else { gar.classList.add('seen'); slides[cur].classList.add('show'); }
   };
   initGallery('#gar', '#garStage', '#gTabs', '#gPrev', '#gNext');
-  $('#tTabs').parentNode.addEventListener('scroll', e => { e.target.scrollLeft = 0; });   // the browser must not scroll the strip itself when a half-hidden round is clicked
+  $('#tTabs').parentNode.addEventListener('scroll', e => { if (!MOB()) e.target.scrollLeft = 0; });   // the browser must not scroll the strip itself when a half-hidden round is clicked
   const centerRound = () => {   // glide the round strip so the current round sits in the middle (whole bubble visible)
     const strip = $('#tTabs'), view = strip.parentNode, t = $('.g-tab.on', strip) || strip.firstElementChild;
+    if (MOB()) {                                       // phones: the strip is a normal swipe-scroll row; ease the current round to the middle
+      strip.style.transform = '';
+      const left = t.getBoundingClientRect().left - view.getBoundingClientRect().left + view.scrollLeft;
+      view.scrollTo({ left: Math.max(0, left + t.offsetWidth / 2 - view.clientWidth / 2), behavior: 'smooth' });
+      return;
+    }
     strip.style.transform = 'translateX(' + Math.round(view.clientWidth / 2 - (t.offsetLeft + t.offsetWidth / 2)) + 'px)';
   };
   initGallery('#trk', '#trkStage', '#tTabs', '#tPrev', '#tNext', centerRound);
@@ -615,7 +656,9 @@
       setTimeout(() => { to.removeAttribute('style'); from.removeAttribute('style'); strip.style.transition = ''; rewinding = false; }, 80);
     }, D + 30);
   });
-  const sizeBack = () => { const r = $$('#tTabs .g-tab').pop(); if (r && back) back.style.width = r.offsetWidth + 'px'; };
+  // track name sits in the middle of each round bubble (phones show it; the desktop CSS keeps it hidden)
+  { const names = $$('#trkStage .slide .t-name strong'); $$('#tTabs .g-tab').forEach((t, k) => { if (!names[k] || t.querySelector('.tn')) return; const r = t.textContent.trim(); t.innerHTML = '<span class="rn">' + r + '</span><span class="tn">' + names[k].textContent.trim() + '</span>'; }); }
+  const sizeBack = () => { const r = $$('#tTabs .g-tab').pop(); if (r && back && !MOB()) back.style.width = r.offsetWidth + 'px'; };
   sizeBack(); addEventListener('load', sizeBack);
   centerRound(); addEventListener('resize', centerRound); addEventListener('load', centerRound);
 })();
