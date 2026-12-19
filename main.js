@@ -667,7 +667,10 @@
     }, D + 30);
   });
   // track name sits in the middle of each round bubble (phones show it; the desktop CSS keeps it hidden)
-  { const names = $$('#trkStage .slide .t-name strong'); $$('#tTabs .g-tab').forEach((t, k) => { if (!names[k] || t.querySelector('.tn')) return; const r = t.textContent.trim(); t.innerHTML = '<span class="rn">' + r + '</span><span class="tn">' + names[k].textContent.trim() + '</span>'; }); }
+  { const sl = $$('#trkStage .slide');   // phones: the bubble shows "Round N" over the GP name; the picture box is titled with the track
+    $$('#tTabs .g-tab').forEach((t, k) => { const s = sl[k]; if (!s || t.querySelector('.tn')) return; const r = t.textContent.trim();
+      t.innerHTML = '<span class="rn">' + r + '</span><span class="tn">' + (s.dataset.name || '') + '</span>';
+      const ti = s.querySelector('.g-title b'), tr = s.querySelector('.t-name strong'); if (MOB() && ti && tr) ti.textContent = tr.textContent.trim(); }); }
   const sizeBack = () => { const r = $$('#tTabs .g-tab').pop(); if (r && back && !MOB()) back.style.width = r.offsetWidth + 'px'; };
   sizeBack(); addEventListener('load', sizeBack);
   centerRound(); addEventListener('resize', centerRound); addEventListener('load', centerRound);

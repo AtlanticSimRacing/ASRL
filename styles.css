@@ -1109,8 +1109,9 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   .t-view::-webkit-scrollbar{display:none}
   .t-strip{transform:none!important;transition:none!important;padding:0 16px}
   .trk .t-strip .g-tab{scroll-snap-align:center;flex-direction:column;justify-content:center;gap:4px;height:48px;padding:0 22px;border-radius:24px;text-align:center}
-  .trk .t-strip .g-tab .tn{order:1;display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:.8;white-space:nowrap}
-  .trk .t-strip .g-tab .rn{order:2;font-size:12.5px;letter-spacing:.02em;line-height:1.1;white-space:nowrap}
+  .trk .t-strip .g-tab .rn{font-size:9px;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:.8}
+  .trk .t-strip .g-tab .tn{display:block;font-size:12.5px;letter-spacing:.02em;line-height:1.1;white-space:nowrap}
+  #trk .slide .g-title b{font-size:clamp(15px,4.6vw,19px);line-height:1.2;display:block;max-width:calc(100% - 56px)}
   .trk .t-strip .g-tab.on{background:var(--cyan);box-shadow:none}
   .trk .t-strip .t-back{width:auto!important;height:48px;padding:0 18px;border-radius:24px}
 
