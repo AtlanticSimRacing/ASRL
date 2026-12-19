@@ -186,8 +186,8 @@
       let bs = 1, bx = 0, by = 0;
       if (fcs > 0 && MOB()) {
         // phones: rest on screens 1 and 2 only (the middle and right displays), centred, both fully in view
-        const gx = fr.ox + (832 + 1348) / 2 * fr.s - W / 2, gy = fr.oy + (593 + 767) / 2 * fr.s - H / 2;
-        const full = clamp(Math.min(W * .95 / ((1348 - 832) * fr.s), H * .72 / ((790 - 593) * fr.s)), .85, 3.6);
+        const gx = fr.ox + 1090 * fr.s - W / 2, gy = fr.oy + (410 + 756) / 2 * fr.s - H / 2;
+        const full = clamp(Math.min(W * .88 / (229 * fr.s), H * .8 / ((756 - 410) * fr.s)), .85, 3.6);
         bs = 1 + (full - 1) * fcs;
         const ly = Math.max(0, (bs - 1) * H / 2);
         bx = -gx * bs; by = clamp(-gy * bs, -ly, ly);
