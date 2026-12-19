@@ -23,7 +23,7 @@
       if(W>=700){ // rests on the outer edge of the grey box, overlapping it a little; scales with the page
         Dd=Math.max(96,Math.min(300,W*.17));
         if(side<0){gx=B.left+OV-Dd;if(gx<4){Dd=Math.max(112,B.left+OV-4);gx=Math.max(4,B.left+OV-Dd)}}
-        else{gx=B.right-OV;if(gx+Dd>W-4){Dd=Math.max(112,W-4-gx);gx=Math.min(gx,W-4-Dd)}}
+        else{gx=B.right-(OV-6)-(.06*Dd+5.3);if(gx+Dd>W-4){Dd=Math.max(112,W-4-gx);gx=Math.min(gx,W-4-Dd)}}
         gy=Math.max(8,Math.min(H-Dd-8,T.bottom-Dd*.16));gcx=gx+Dd/2;gcy=gy+Dd/2;
         sx=side<0?T.left:T.right;sy=T.top+T.height/2;
         if(side<0){ex=gcx+Dd/2*Math.cos(.62);ey=gcy-Dd/2*Math.sin(.62)}else{ex=gcx-(Dd/2-6)*.88;ey=gcy-Dd*.26}
