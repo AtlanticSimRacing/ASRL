@@ -144,14 +144,14 @@
     cockpit.classList.toggle('live', landed && pv >= .8);
     learnBtn.classList.toggle('show', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
-    if (MOB()) { const a = lerp(.245, 1090 / VW, smooth(seg(pv, .3, .76))); if (Math.abs(a - ax) > .002) { ax = a; layout(); } }
+    if (MOB()) { const a = lerp(.47, 1090 / VW, smooth(seg(pv, .3, .76))); if (Math.abs(a - ax) > .002) { ax = a; layout(); } }
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
   }
 
   // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
   const VW = 1872, VH = 1104;
   let fr = { s: 1, ox: 0, oy: 0 };
-  let ax = .245;                       // phones: share of the video width kept in the middle of the screen (follows the car, ends on screens 1 + 2)
+  let ax = .47;                       // phones: share of the video width kept in the middle of the screen (follows the car, ends on screens 1 + 2)
   const vidR0 = $('#sceneR');
   function layout() {
     const W = sticky.clientWidth, H = sticky.clientHeight, mob = MOB();
@@ -362,7 +362,7 @@
   let lockY = null;
   function lock(on) {
     document.documentElement.style.touchAction = on ? 'none' : '';
-    if (MOB()) { document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : ''; if (!on) lockY = null; }
+    if (MOB() && !on) lockY = null;   // (no overflow:hidden: it breaks the sticky stage and blacks out half the screen)
     swallow = !on;                                    // after the animation, ignore the tail of the wheel spin
   }
 
