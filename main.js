@@ -144,14 +144,21 @@
     cockpit.classList.toggle('live', landed && pv >= .8);
     learnBtn.classList.toggle('show', landed && pv >= .8);
     if (!landed) { zoomI = -1; }
-    if (MOB()) { const a = lerp(.47, 1090 / VW, smooth(seg(pv, .3, .76))); if (Math.abs(a - ax) > .002) { ax = a; layout(); } }
+    lastPv = pv;
+    if (MOB()) {                       // phones: screens fly out of the dash once the drive-in has finished
+      const f = landed && pv >= .8;
+      if (f && !flyT && !cockpit.classList.contains('fly')) flyT = setTimeout(() => { flyT = 0; if (landed) { cockpit.classList.add('fly'); if (!camRaf) camRaf = requestAnimationFrame(camLoop); } }, 1600);
+      if (!f) { clearTimeout(flyT); flyT = 0; cockpit.classList.remove('fly'); }
+    } else cockpit.classList.remove('fly');
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
   }
 
   // ---- cockpit layout: put the screen layer exactly over the displayed video frame (1872x1104) ----
   const VW = 1872, VH = 1104;
   let fr = { s: 1, ox: 0, oy: 0 };
-  let ax = .47;                       // phones: share of the video width kept in the middle of the screen (follows the car, ends on screens 1 + 2)
+  let lastPv = 0, flyT = 0;
+  const ax = 1090 / VW;              // phones: the layout rests on screens 1 + 2; the intro pan toward them is done by the camera
+  const mobPan = () => { const W = sticky.clientWidth, a = lerp(.47, ax, smooth(seg(lastPv, .3, .76))); return clamp(W / 2 - a * VW * fr.s, Math.min(W - VW * fr.s, 0), 0) - fr.ox; };
   const vidR0 = $('#sceneR');
   function layout() {
     const W = sticky.clientWidth, H = sticky.clientHeight, mob = MOB();
@@ -161,7 +168,7 @@
     if (mob) {                        // zoomed in: the video fills the screen, no black edges
       ox = clamp(W / 2 - ax * VW * s, Math.min(W - VW * s, 0), 0);
       [vid, vidR0].forEach(v => {     // the video element IS the full zoomed frame (wider than the screen), so zooming out never shows its sides
-        v.style.cssText += `;right:auto;left:${ox.toFixed(1)}px;top:${oy.toFixed(1)}px;width:${(VW * s).toFixed(1)}px;height:${(VH * s).toFixed(1)}px;object-fit:fill`;
+        const st = v.style; st.right = 'auto'; st.left = ox.toFixed(1) + 'px'; st.top = oy.toFixed(1) + 'px'; st.width = (VW * s).toFixed(1) + 'px'; st.height = (VH * s).toFixed(1) + 'px'; st.objectFit = 'fill';
         v.dataset.mob = '1';
       });
     } else if (vid.dataset.mob) {
@@ -179,15 +186,17 @@
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
     const fcs = state === 'open' ? focus * zs : focus;   // in the cockpit, scrolling up eases the zoom out before the exit plays
-    let tx = 0, ty = 0, ts = 1, bsv = 1;
+    let tx = MOB() ? mobPan() : 0, ty = 0, ts = 1, bsv = 1;
     const zi = settled ? zoomI : -1;                 // no hover-zoom or mouse-follow until the zoom-in has fully finished
     if (landed || fcs > 0) {
       // base view: once the screens are on, ease in slightly so they become the focal point
       let bs = 1, bx = 0, by = 0;
       if (fcs > 0 && MOB()) {
-        // phones: rest on screens 1 and 2 only (the middle and right displays), centred, both fully in view
-        const gx = fr.ox + 1090 * fr.s - W / 2, gy = fr.oy + (410 + 756) / 2 * fr.s - H / 2;
-        const full = clamp(Math.min(W * .88 / (229 * fr.s), H * .8 / ((756 - 410) * fr.s)), .85, 3.6);
+        // phones: rest on screens 1 and 2 only. Before they fly out the dash view; after, the stacked pair fills the phone
+        const fly = cockpit.classList.contains('fly');
+        const gx = fr.ox + (fly ? 1090 : (832 + 1348) / 2) * fr.s - W / 2, gy = fr.oy + (fly ? (410 + 756) / 2 : (593 + 767) / 2) * fr.s - H / 2;
+        const full = fly ? clamp(Math.min(W * .88 / (229 * fr.s), H * .8 / ((756 - 410) * fr.s)), .85, 3.6)
+                         : clamp(Math.min(W * .95 / ((1348 - 832) * fr.s), H * .72 / ((790 - 593) * fr.s)), .85, 3.6);
         bs = 1 + (full - 1) * fcs;
         const ly = Math.max(0, (bs - 1) * H / 2);
         bx = -gx * bs; by = clamp(-gy * bs, -ly, ly);
@@ -255,7 +264,7 @@
   const fs = $('#fs'), fsStage = $('#fsStage'); let fsOpen = false;
   function closeFs() { if (!fsOpen) return; fsOpen = false; fs.hidden = true; fsStage.innerHTML = ''; if (spotWait) showSpot(); }
   function openFs(i) {
-    const r = scrs[i]; if (i === 0 || fsOpen || !cockpit.classList.contains('live') || r.classList.contains('sw-off')) return;
+    const r = scrs[i]; if (i === 0 || fsOpen || !cockpit.classList.contains('live') || (MOB() && !cockpit.classList.contains('fly')) || r.classList.contains('sw-off')) return;
     const uw = r.offsetWidth / fr.s, uh = r.offsetHeight / fr.s;
     const W = innerWidth, H = innerHeight, cu = Math.min(W * .94 / uw, H * .8 / uh);
     const c = r.cloneNode(true);
@@ -552,7 +561,7 @@
     let pos = 0, setW = 0, cardW = 0, vel = 0, raf = 0, last = 0, mode = '', anim = null, dragging = false;
     const measure = () => { const r = orig.length, c1 = qt.children[0], c2 = qt.children[1]; cardW = c2.offsetLeft - c1.offsetLeft; setW = cardW * r; };
     const put = () => { while (pos < setW * .5) pos += setW; while (pos >= setW * 1.5) pos -= setW; qt.scrollLeft = pos; };
-    const init = () => { measure(); pos = setW - (.4 * qt.children[0].offsetWidth + (cardW - qt.children[0].offsetWidth)); put(); };       // start with cards faded in on both sides
+    const init = () => { measure(); pos = innerWidth <= 700 ? setW - (qt.clientWidth - qt.children[0].offsetWidth) / 2 : setW - (.4 * qt.children[0].offsetWidth + (cardW - qt.children[0].offsetWidth)); put(); };       // start with cards faded in on both sides
     init(); addEventListener('resize', () => { const f = pos / (setW || 1); measure(); pos = f * setW; put(); });
     addEventListener('load', init);
     const tick = t => {

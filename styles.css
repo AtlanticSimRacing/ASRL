@@ -1086,7 +1086,19 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   /* spotter hint above screens 1 and 2 */
   .hint{display:flex;align-items:center;gap:7px;position:absolute;left:calc(var(--cu)*1090);top:calc(var(--cu)*426);padding:6px 11px;border-radius:9px;background:rgba(24,25,30,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 3px 12px rgba(0,0,0,.5);color:#ffd21f;font:700 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) translateY(4px);transition:opacity .5s,transform .5s;pointer-events:none}
   .hint svg{flex:none;width:15px;height:15px}
-  .cockpit.live .hint{opacity:1;transform:translate(-50%,-100%) scale(.48);transform-origin:50% 100%;transition-delay:1.5s}
+  .cockpit .hint{opacity:0}
+  .cockpit.fly .hint{opacity:1;transform:translate(-50%,-100%) scale(.48);transform-origin:50% 100%;transition-delay:.9s}
+  #trk .slide .t-name{display:none}
+  /* screens start where they sit on the dash and fly out to the stacked layout */
+  .scr-c,.scr-r{transform-origin:0 0;transition:transform 1s cubic-bezier(.22,.8,.2,1)}
+  .cockpit:not(.fly) .scr-c{transform:translate(calc(var(--cu)*-143.5),calc(var(--cu)*194)) scale(.895,.927)}
+  .cockpit:not(.fly) .scr-r{transform:translate(calc(var(--cu)*143.5),calc(var(--cu)*-3))}
+  .scr.boot{animation:none}
+  .scr{transition:opacity .7s,transform 1s cubic-bezier(.22,.8,.2,1),box-shadow .25s,filter .25s}
+  /* sharper digital look: finer scanlines, pixel grid, glow */
+  .scr::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 calc(var(--cu)*.7),transparent calc(var(--cu)*.7) calc(var(--cu)*1.7)),repeating-linear-gradient(90deg,rgba(255,40,40,.045) 0 calc(var(--cu)*.6),rgba(40,255,80,.045) calc(var(--cu)*.6) calc(var(--cu)*1.2),rgba(60,120,255,.06) calc(var(--cu)*1.2) calc(var(--cu)*1.8));mix-blend-mode:normal}
+  .scr{background:radial-gradient(120% 100% at 50% 40%,#0a1a2a,#03070c 75%);box-shadow:inset 0 0 calc(var(--cu)*10) rgba(56,206,252,.38),0 0 calc(var(--cu)*3) rgba(56,206,252,.35);border:calc(var(--cu)*.8) solid rgba(56,206,252,.35)}
+  .scr>*{text-shadow:0 0 calc(var(--cu)*2.4) rgba(120,225,255,.55);filter:brightness(1.12) contrast(1.08)}
   /* screens 1 and 2 stacked (1 above 2) so the final close-up can fill the phone */
   .scr-c{left:calc(var(--cu)*975.5);top:calc(var(--cu)*434);width:calc(var(--cu)*229);height:calc(var(--cu)*150)}
   .scr-r{left:calc(var(--cu)*975.5);top:calc(var(--cu)*596);width:calc(var(--cu)*229);height:calc(var(--cu)*160)}
