@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261218z6">
+<link rel="stylesheet" href="styles.css?v=20261218z7">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -398,13 +398,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
 <script>/* second Who's Watching: age bars built from the numbers in the first section */
 (function(){var box=document.getElementById('spAges');if(!box)return;var read=document.getElementById('agRead'),def=read.textContent;
 function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
-function shade(t){return 'rgb('+mix([16,46,104],[86,216,255],Math.pow(t,.75)).join(',')+')'}
+function shade(t,big){return 'rgb('+(big?mix([70,196,244],[96,222,255],t):[34,86,158]).join(',')+')'}
 var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEach.call(document.querySelectorAll(r.dataset.src),function(x){gmax=Math.max(gmax,+x.dataset.pct)})});
 [].forEach.call(box.querySelectorAll('.ag-row'),function(row){
   var bar=row.querySelector('.ag-bar'),rows=[].slice.call(document.querySelectorAll(row.dataset.src)),data=rows.map(function(r){return{l:r.querySelector('.dr-l').textContent,p:+r.dataset.pct}}),
       tot=data.reduce(function(a,d){return a+d.p},0)||1,vis=data.filter(function(d){return d.p>0}),mx=Math.max.apply(null,data.map(function(d){return d.p}));
   vis.forEach(function(d,i){var seg=document.createElement('div');seg.className='ag-seg';seg.setAttribute('role','listitem');seg.tabIndex=0;
-    seg.style.setProperty('--w',(d.p/tot*100).toFixed(3));seg.style.setProperty('--g',(vis.length-1)*3);seg.dataset.big=(d.p/tot>=.08)?'1':'0';if(d.p===mx)seg.classList.add('maj');var t=d.p/gmax;seg.style.setProperty('--c',shade(t));seg.style.setProperty('--tc',t>.55?'#04121a':'#fff');
+    seg.style.setProperty('--w',(d.p/tot*100).toFixed(3));seg.style.setProperty('--g',(vis.length-1)*3);seg.dataset.big=(d.p/tot>=.08)?'1':'0';if(d.p===mx)seg.classList.add('maj');var t=d.p/gmax,big=d.p/tot>=.08;seg.style.setProperty('--c',shade(t,big));
     seg.setAttribute('aria-label',row.dataset.name+' '+d.l+': '+d.p+'%');
     seg.innerHTML='<span class="ag-lab">'+d.l+'</span><span class="ag-pct">'+d.p+'%</span><span class="ag-tip"><b>'+d.l+' &middot; '+d.p+'%</b></span>';
     function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(x){x.classList.toggle('sel',x===seg)});
