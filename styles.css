@@ -1029,3 +1029,21 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sh{padding-bottom:8px;min-height:0}
 .sh-on{transform:translate(-50%,85%)}
 .sp-hero{margin-bottom:34px}
+
+/* second Who's Watching: age ranges as split bars */
+.sp-ages{padding-bottom:clamp(22px,3.5vw,38px)}
+.ag-rows{display:grid;gap:clamp(34px,5vw,48px);margin-top:clamp(26px,4vw,40px);text-align:left}
+.ag-name{display:block;margin:0 0 12px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(15px,2vw,18px);color:#fff}
+.ag-bar{display:flex;gap:3px;height:clamp(40px,6vw,54px);position:relative}
+.ag-seg{position:relative;flex:0 0 0;width:0;min-width:0;background:var(--c);cursor:default;outline:none;display:flex;align-items:center;justify-content:center;
+ transition:flex-basis 1s cubic-bezier(.2,.8,.2,1),opacity .25s,filter .25s,box-shadow .25s}
+.ag-seg:first-child{border-radius:12px 0 0 12px}.ag-seg:last-child{border-radius:0 12px 12px 0}.ag-seg:only-child{border-radius:12px}
+.sp-ages.go .ag-seg{flex-basis:calc((100% - var(--g)*1px)*var(--w)/100);width:auto}
+.ag-lab{font:900 clamp(9px,1.5vw,13px)/1 "Eurostile",sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);letter-spacing:.03em;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .4s .8s}
+.ag-seg[data-big="1"] .ag-lab{opacity:1}
+.ag-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);padding:5px 10px;border:1px solid var(--cyan);border-radius:8px;background:#07131f;box-shadow:0 0 14px rgba(56,206,252,.3);font:900 13px/1 "Eurostile",sans-serif;color:var(--cyan);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:2}
+.ag-seg:hover .ag-tip,.ag-seg:focus-visible .ag-tip,.ag-seg.sel .ag-tip{opacity:1;transform:translate(-50%,0)}
+.sp-ages.hov .ag-seg{opacity:.4}
+.sp-ages.hov .ag-seg.sel{opacity:1;filter:brightness(1.2);box-shadow:0 0 26px color-mix(in srgb,var(--c) 60%,transparent)}
+.sp-ages .sp-read{margin-top:clamp(22px,3vw,30px)}
+@media (prefers-reduced-motion:reduce){.ag-seg,.ag-lab{transition:none}}
