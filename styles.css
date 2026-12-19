@@ -1086,6 +1086,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   /* spotter hint above screens 1 and 2 */
   .hint{display:flex;align-items:center;gap:7px;position:absolute;left:calc(var(--cu)*1090);top:calc(var(--cu)*426);padding:6px 11px;border-radius:9px;background:rgba(24,25,30,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 3px 12px rgba(0,0,0,.5);color:#ffd21f;font:700 11px/1 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) translateY(4px);transition:opacity .5s,transform .5s;pointer-events:none}
   .hint svg{flex:none;width:15px;height:15px}
+  .stage{height:420vh}
   .cockpit .hint{opacity:0}
   .cockpit.fly .hint{opacity:1;transform:translate(-50%,-100%) scale(.48);transform-origin:50% 100%;transition-delay:.9s}
   #trk .slide .t-name{display:none}
@@ -1108,8 +1109,8 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   .t-view::-webkit-scrollbar{display:none}
   .t-strip{transform:none!important;transition:none!important;padding:0 16px}
   .trk .t-strip .g-tab{scroll-snap-align:center;flex-direction:column;justify-content:center;gap:4px;height:48px;padding:0 22px;border-radius:24px;text-align:center}
-  .trk .t-strip .g-tab .rn{font-size:9px;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:.8}
-  .trk .t-strip .g-tab .tn{display:block;font-size:12.5px;letter-spacing:.02em;line-height:1.1;white-space:nowrap}
+  .trk .t-strip .g-tab .tn{order:1;display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:.8;white-space:nowrap}
+  .trk .t-strip .g-tab .rn{order:2;font-size:12.5px;letter-spacing:.02em;line-height:1.1;white-space:nowrap}
   .trk .t-strip .g-tab.on{background:var(--cyan);box-shadow:none}
   .trk .t-strip .t-back{width:auto!important;height:48px;padding:0 18px;border-radius:24px}
 

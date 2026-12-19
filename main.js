@@ -115,9 +115,10 @@
   const geom = () => {
     const top = stage.getBoundingClientRect().top + scrollY;
     const total = stage.offsetHeight - innerHeight;      // whole pinned distance
-    const scrub = total * SCRUB_FR;                      // distance that scrubs frames 0..12
+    const scrub = total * (MOB() ? 60 / 320 : SCRUB_FR);                      // distance that scrubs frames 0..12
     return { top, total, scrub, endY: top + total };     // endY: end of the pinned area
   };
+  const holdY = () => { const g = geom(); return MOB() ? g.endY - innerHeight * 1.5 : g.endY; };   // phones: rest the cockpit pinned for a while before the page moves on
   const jump = y => scrollTo({ top: y, left: 0, behavior: 'instant' });
   const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
 
@@ -407,7 +408,7 @@
         update(PV_END + (PV_OPEN - PV_END) * u);
         if (u >= 1) {
           state = 'open'; lock(false); update(PV_OPEN);
-          jump(geom().endY);                          // one invisible jump to the end of the pinned area
+          jump(holdY());                              // one invisible jump to the end of the pinned area (phones: start of the hold)
           return;
         }
       }
@@ -484,7 +485,7 @@
     if (busy()) { if (state === 'forward' && lockY !== null && Math.abs(scrollY - lockY) > 1) jump(lockY); return; }   // never fight the page while an animation runs (phones: hold it in place)
     const g = geom();
     if (state === 'open') {
-      const Z = Math.min(innerHeight * .55, g.total * .4), z = clamp((scrollY - (g.endY - Z)) / Z);
+      const Z = Math.min(innerHeight * .55, g.total * .4), z = clamp((scrollY - (holdY() - Z)) / Z);
       zs = z * z * (3 - 2 * z); if (!camRaf) camRaf = requestAnimationFrame(camLoop);
       if (z <= 0 && ready) startReverse();                // scrolled all the way out: now the car is exited
       return;
