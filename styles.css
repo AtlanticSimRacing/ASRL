@@ -712,8 +712,8 @@ img.ir-logo{display:inline-block;height:1em;width:auto;vertical-align:-.12em;mar
 .sh .sl i{font-style:normal;display:block}
 .sh .sl .l2{display:none}
 .sh:hover,.sh:focus-visible{transform:scale(1.22);border-color:var(--cyan);box-shadow:0 10px 30px rgba(56,206,252,.28);z-index:3;outline:none}
-.sh.hv .l1,.sh:focus-visible .l1{display:none}
-.sh.hv .l2,.sh:focus-visible .l2{display:block;color:#fff}
+.sh:hover .l1,.sh:focus-visible .l1{display:none}
+.sh:hover .l2,.sh:focus-visible .l2{display:block;color:#fff}
 .sp-btn img[src*="erc"]{border-radius:12px}
 
 /* v110: flag moves off the round buttons to the top-right corner of the track box */
@@ -1014,10 +1014,11 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sh-on .live-dot{flex:none;margin:0}
 .sh .sh-on{display:flex}
 .sh .sh-on[hidden]{display:none}
-/* hero tiles: crossfade the label instead of swapping it abruptly */
+/* hero tiles: label swaps in sequence (old fades out, new fades in) timed with the tile grow; a quick swipe never gets past the delays */
 .sh .sl{display:grid}
-.sh .sl i{grid-area:1/1;transition:opacity .25s ease}
-.sh .sl .l2{display:block;opacity:0}
-.sh.hv .l1,.sh:focus-visible .l1{display:block;opacity:0}
-.sh.hv .l2,.sh:focus-visible .l2{display:block;opacity:1}
-@media (prefers-reduced-motion:reduce){.sh .sl i{transition:none}}
+.sh .sl i{grid-area:1/1}
+.sh .sl .l1{opacity:1;transition:opacity .14s ease .05s}
+.sh .sl .l2{display:block;opacity:0;transition:opacity .08s ease}
+.sh:hover .l1,.sh:focus-visible .l1{display:block;opacity:0;transition:opacity .08s ease .06s}
+.sh:hover .l2,.sh:focus-visible .l2{display:block;opacity:1;color:#fff;transition:opacity .16s ease .13s}
+@media (prefers-reduced-motion:reduce){.sh .sl i{transition:none!important}}
