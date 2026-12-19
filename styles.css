@@ -1040,7 +1040,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .ag-seg:first-child{border-radius:12px 0 0 12px}.ag-seg:last-child{border-radius:0 12px 12px 0}.ag-seg:only-child{border-radius:12px}
 .sp-ages.go .ag-seg{flex-basis:calc((100% - var(--g)*1px)*var(--w)/100);width:auto}
 .ag-lab,.ag-pct{font:900 clamp(9px,1.5vw,13px)/1 "Eurostile",sans-serif;white-space:nowrap;opacity:0;transition:opacity .4s .8s}
-.ag-pct{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);letter-spacing:.03em}
+.ag-pct{color:var(--tc,#fff);text-shadow:none;letter-spacing:.03em}
 .ag-lab{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);color:#bfe6ff;letter-spacing:.06em;text-transform:uppercase}
 .ag-seg[data-big="1"] .ag-lab,.ag-seg[data-big="1"] .ag-pct{opacity:1}
 .ag-bar{margin-top:30px}
