@@ -1150,3 +1150,6 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .ab-more{margin:22px 0 0}
 .scr-c .btns .sbtn{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
 .scr-c .btns .sbtn:hover{transform:scale(1.08)}
+
+.ab-title{margin:0 0 clamp(36px,7vw,80px);max-width:26ch;line-height:1.1;font-size:clamp(2rem,5.2vw,3.8rem)}
+.ab-what{margin-top:0}
