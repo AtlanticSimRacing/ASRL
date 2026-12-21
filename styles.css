@@ -1211,3 +1211,23 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages .ag-top .ag-total .ag-sub{text-align:center;margin-top:8px;font-size:.3em}
 .sp-ages .ag-top .ag-total #agL{margin-left:0}
 .sp-ages .plat-tog{margin:0 auto 0 0}
+
+/* case study: simple contributed / got-in-return layout + photos */
+.cs-deal{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,2vw,20px);align-items:stretch;margin:6px 0 28px}
+.cs-box{padding:clamp(16px,2.4vw,22px);border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03)}
+.cs-box h4{margin:0 0 12px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.cs-box ul{margin:0;padding:0;list-style:none;color:#e9eef5;line-height:1.5}
+.cs-box li{position:relative;padding:4px 0 4px 22px}
+.cs-box li::before{content:"";position:absolute;left:2px;top:.78em;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(56,206,252,.6)}
+.cs-get{border-color:rgba(56,206,252,.35);background:rgba(56,206,252,.05)}
+.cs-arrow{align-self:center;font-size:28px;color:var(--cyan);font-family:"Eurostile",sans-serif;font-weight:900}
+.cs-proof.cs-two{grid-template-columns:1fr 1fr;gap:14px}
+.cs-proof.cs-two figure{display:block;aspect-ratio:auto;padding:0;overflow:hidden;border:1px solid var(--line);background:#0d1015;text-align:left;border-radius:16px}
+.cs-proof.cs-two img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:40% 50%}
+.cs-proof.cs-two figure:nth-child(2) img{object-position:50% 50%}
+.cs-proof.cs-two figcaption{padding:12px 14px 14px;font-size:13px;line-height:1.4;color:var(--mute)}
+.cs-proof.cs-two figcaption b{display:block;margin-bottom:2px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+@media(max-width:700px){.cs-deal{grid-template-columns:1fr}.cs-arrow{transform:rotate(90deg);justify-self:center;font-size:24px}.cs-proof.cs-two{grid-template-columns:1fr}}
+.cs-proof.cs-two{align-items:start}
+.cs-proof.cs-two img{height:auto}
+.cs-deal{align-items:start}.cs-arrow{display:flex;align-self:center;margin-top:0}@media(max-width:700px){.cs-arrow svg{transform:rotate(90deg)}.cs-arrow{transform:none!important}}
