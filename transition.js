@@ -18,6 +18,9 @@
     setTimeout(exit,3500); /* never leave the sheet up if something is slow */
   }
   arrive();
+  /* logo pressed from further down the home page: a fresh start (scroll to the top before the page is shown) */
+  try{if(sessionStorage.getItem('asr_top')){sessionStorage.removeItem('asr_top');history.scrollRestoration='manual';scrollTo(0,0);
+    window.addEventListener('load',function(){scrollTo(0,0);setTimeout(function(){scrollTo(0,0);history.scrollRestoration='auto'},300)})}}catch(_){}
   window.addEventListener('pageshow',function(e){
     if(e.persisted){busy=false;R.classList.remove('pt-go','pt-in','pt-exit')}
   });
@@ -36,7 +39,13 @@
     var same=u.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'');
     if(same&&u.hash)return;                     /* in-page anchor: normal scroll */
     if(same&&u.search===location.search){        /* logo on the home page: back to the very start */
-      e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;
+      e.preventDefault();
+      var st=document.getElementById('stage');
+      if(!reduce&&st&&scrollY>st.offsetTop+st.offsetHeight*.55){   /* well past the car animation: same blue wipe as other pages, then restart the page */
+        try{sessionStorage.setItem('asr_top','1')}catch(_){}
+        go(location.pathname+location.search);return;
+      }
+      window.scrollTo({top:0,behavior:'smooth'});return;
     }
     if(reduce)return;
     e.preventDefault();go(u.href);
