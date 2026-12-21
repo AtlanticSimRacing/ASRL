@@ -1142,3 +1142,11 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
   .af-flip:hover .af-flip-in,.af-flip:focus-visible .af-flip-in{transform:none}
   .af-flip.flipped .af-flip-in{transform:rotateY(180deg)}
 }
+
+/* about page, Home link, screen-one button hover */
+.ab-sec{scroll-margin-top:110px}
+.ab-sec+.ab-sec{margin-top:clamp(40px,7vw,80px)}
+.about-us .ab-h{margin-bottom:6px}
+.ab-more{margin:22px 0 0}
+.scr-c .btns .sbtn{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
+.scr-c .btns .sbtn:hover{transform:scale(1.08)}
