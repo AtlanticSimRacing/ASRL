@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221u">
+<link rel="stylesheet" href="styles.css?v=20261221v">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -319,7 +319,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 <script>/* second Who's Watching: age bars built from the numbers in the (hidden) data section above */
 (function(){var box=document.getElementById('spAges');if(!box)return;var read=document.getElementById('agRead'),def=read.textContent,agN=document.getElementById('agN'),agL=document.getElementById('agL'),agS=document.getElementById('agS'),agTot=agN.parentNode,agTok=0,curWho='viewers';
 function agTween(to){var from=parseFloat(agN.textContent)||0,t0=null,id=++agTok;(function f(t){if(id!==agTok)return;t0=t0||t;var p=Math.min((t-t0)/320,1),v=from+(to-from)*(1-Math.pow(1-p,3));agN.textContent=String(Math.round(v*10)/10);if(p<1)requestAnimationFrame(f)})(performance.now())}
-function agShow(p,who,sub){agTot.classList.add('show');agL.textContent='of '+who.charAt(0).toUpperCase()+who.slice(1);agS.textContent=sub;agTween(p)}
+function agShow(p,who,sub){agTot.classList.add('show');agL.textContent='of '+who.charAt(0).toUpperCase()+who.slice(1);agS.innerHTML=sub;agTween(p)}
 function agReset(){agTok++;agTot.classList.remove('show')}
 function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
 function shade(t,big){return 'rgb('+(big?mix([70,196,244],[96,222,255],t):[34,86,158]).join(',')+')'}
@@ -332,7 +332,7 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
     seg.setAttribute('aria-label',row.dataset.name+' '+d.l+': '+d.p+'%');
     seg.innerHTML='<span class="ag-lab">'+d.l+'</span><span class="ag-pct">'+d.p+'%</span><span class="ag-tip"><b>'+d.l+' &middot; '+d.p+'%</b></span>';
     function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(x){x.classList.toggle('sel',x===seg)});
-      var ph='between the ages of '+d.l;read.innerHTML='<b>'+row.dataset.name+'</b>: '+d.p+'% of '+row.dataset.who+' '+ph;agShow(d.p,row.dataset.who,ph)}
+      var ph='between the ages of '+d.l;read.innerHTML='<b>'+row.dataset.name+'</b>: '+d.p+'% of '+row.dataset.who+' '+ph;agShow(d.p,row.dataset.who,'between the ages of <b>'+d.l+'</b>')}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def;agReset()}
     seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);
     bar.appendChild(seg)})});

@@ -1189,3 +1189,6 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages .ag-rows{margin-top:clamp(16px,2.4vw,22px)}
 .ag-name:has(>small:only-child){margin-bottom:10px}
 .sp-ages .ag-plat:not([hidden]){display:grid;gap:clamp(30px,4.5vw,44px)}.sp-ages .ag-plat .ag-gen{margin-top:0}
+
+.ag-total .ag-sub b{font-family:"Eurostile",sans-serif;font-weight:900;color:#fff}
+.sp-ages .ag-seg .ag-tip{display:none!important}
