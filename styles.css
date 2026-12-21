@@ -1265,3 +1265,5 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages .ag-top{padding-top:10px;min-height:74px}
 .sp-ages .ag-top .ag-total{font-size:clamp(34px,5vw,46px)}
 .sp-ages .ag-top .ag-total .ag-sub{margin-top:8px}
+.nav nav .nav-dd .dd a{display:flex;align-items:center;gap:11px}
+.dd .dd-ic{width:22px;height:22px;flex:none;object-fit:contain;display:block}
