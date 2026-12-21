@@ -1157,3 +1157,15 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages .plat-tog{margin:2px 0 18px}
 .ag-plat[hidden]{display:none}
 .sp-ages .ag-plat .ag-gen{margin-top:22px}
+
+/* who's watching: logos instead of names, hover names, big readout */
+.plat-tog button .ag-ico{display:block;width:22px;height:22px;color:var(--c,#fff)}
+.plat-tog button{position:relative;padding:9px 24px}
+.plat-tog button.on .ag-ico{color:#04121a}
+.ag-name .ag-logo{display:inline-flex;position:relative;color:var(--c,#fff)}
+.ag-name .ag-logo .ag-ico{width:26px;height:26px}
+.sp-ages [data-tip]{position:relative}
+.sp-ages [data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#0b1420;color:#fff;font:700 12px/1 "Eurostile",sans-serif;letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:6}
+.sp-ages [data-tip]:hover::after,.sp-ages [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.ag-total{margin:0 0 14px}
+.ag-name .ag-logo{width:max-content}
