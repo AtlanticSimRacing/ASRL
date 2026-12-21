@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221de">
+<link rel="stylesheet" href="styles.css?v=20261221pie3">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -347,18 +347,33 @@ function agReset(){agTok++;agTot.classList.remove('show')}
 function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
 function shade(t,big){return 'rgb('+(big?mix([70,196,244],[96,222,255],t):[34,86,158]).join(',')+')'}
 var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEach.call(document.querySelectorAll(r.dataset.src),function(x){gmax=Math.max(gmax,+x.dataset.pct)})});
-[].forEach.call(box.querySelectorAll('.ag-row'),function(row){
+[].forEach.call(box.querySelectorAll('.ag-row[data-src]'),function(row){
   var bar=row.querySelector('.ag-bar'),rows=[].slice.call(document.querySelectorAll(row.dataset.src)),data=rows.map(function(r){return{l:r.querySelector('.dr-l').textContent,p:+r.dataset.pct}}),
       tot=data.reduce(function(a,d){return a+d.p},0)||1,vis=data.filter(function(d){return d.p>0}),mx=Math.max.apply(null,data.map(function(d){return d.p}));
-  vis.forEach(function(d,i){var seg=document.createElement('div');seg.className='ag-seg';seg.setAttribute('role','listitem');seg.tabIndex=0;
-    seg.style.setProperty('--w',(d.p/tot*100).toFixed(3));seg.style.setProperty('--g',(vis.length-1)*3);seg.dataset.big=(d.p/tot>=.08)?'1':'0';if(d.p===mx)seg.classList.add('maj');var t=d.p/gmax,big=d.p/tot>=.08;seg.style.setProperty('--c',shade(t,big));
+  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),R=150,ang=-Math.PI/2,segs=[];svg.setAttribute('viewBox','-235 -170 470 340');svg.setAttribute('class','ag-pie');svg.setAttribute('role','list');
+  bar.className='ag-pie-wrap';
+  vis.forEach(function(d,i){var fr=d.p/tot,a0=ang,a1=ang+fr*2*Math.PI,mid=(a0+a1)/2;ang=a1;
+    var big=fr>=.08,t=d.p/gmax,seg=document.createElementNS(NS,'g');seg.setAttribute('class','ag-seg pie-sl'+(d.p===mx?' maj':''));seg.setAttribute('role','listitem');seg.setAttribute('tabindex','0');
+    seg.style.setProperty('--c',shade(t,big));seg.style.setProperty('--dx',(Math.cos(mid)*9).toFixed(2)+'px');seg.style.setProperty('--dy',(Math.sin(mid)*9).toFixed(2)+'px');seg.style.setProperty('--i',i);
     seg.setAttribute('aria-label',row.dataset.name+' '+d.l+': '+d.p+'%');
-    seg.innerHTML='<span class="ag-lab">'+d.l+'</span><span class="ag-pct">'+d.p+'%</span><span class="ag-tip"><b>'+d.l+' &middot; '+d.p+'%</b></span>';
+    var x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),p=document.createElementNS(NS,'path');
+    p.setAttribute('d','M0 0L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+R+' '+R+' 0 '+(fr>.5?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z');seg.appendChild(p);
+    if(big){var tx=document.createElementNS(NS,'text'),r=R*.6;tx.setAttribute('x',(r*Math.cos(mid)).toFixed(2));tx.setAttribute('y',(r*Math.sin(mid)+5).toFixed(2));tx.setAttribute('text-anchor','middle');tx.setAttribute('class','pie-p');tx.textContent=d.p+'%';seg.appendChild(tx)}
+    seg._mid=mid;seg._lab=d.l;segs.push(seg);
     function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(x){x.classList.toggle('sel',x===seg)});
       var ph='between the ages of '+d.l;read.innerHTML='<b>'+row.dataset.name+'</b>: '+d.p+'% of '+row.dataset.who+' '+ph;agShow(d.p,row.dataset.who,'between the ages of <b>'+d.l+'</b>')}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def;agReset()}
     seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);
-    bar.appendChild(seg)})});
+    svg.appendChild(seg)});
+  [1,-1].forEach(function(side){var arr=segs.filter(function(g){return(Math.cos(g._mid)>=0?1:-1)===side}).sort(function(a,b){return Math.sin(a._mid)-Math.sin(b._mid)}),
+    ys=arr.map(function(g){return(R+14)*Math.sin(g._mid)});
+    for(var i=1;i<ys.length;i++)if(ys[i]-ys[i-1]<18)ys[i]=ys[i-1]+18;
+    var over=ys.length?ys[ys.length-1]-158:0;if(over>0)ys=ys.map(function(y){return y-over});
+    arr.forEach(function(g,i){var c=Math.cos(g._mid),sn=Math.sin(g._mid),ln=document.createElementNS(NS,'polyline'),tx=document.createElementNS(NS,'text');
+      ln.setAttribute('points',(c*(R-6)).toFixed(1)+','+(sn*(R-6)).toFixed(1)+' '+(c*(R+14)).toFixed(1)+','+(sn*(R+14)).toFixed(1)+' '+(side*(R+30))+','+ys[i].toFixed(1));ln.setAttribute('class','pie-ln');
+      tx.setAttribute('x',side*(R+36));tx.setAttribute('y',(ys[i]+5).toFixed(1));tx.setAttribute('text-anchor',side>0?'start':'end');tx.setAttribute('class','pie-lab');tx.textContent=g._lab;
+      g.appendChild(ln);g.appendChild(tx)})});
+  bar.appendChild(svg)});
 
 /* gender bars: male to female, numbers copied from the first section */
 [].forEach.call(box.querySelectorAll('.ag-bar[data-gsrc]'),function(bar){var g=document.querySelector(bar.dataset.gsrc);if(!g)return;

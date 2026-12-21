@@ -1267,3 +1267,25 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages .ag-top .ag-total .ag-sub{margin-top:8px}
 .nav nav .nav-dd .dd a{display:flex;align-items:center;gap:11px}
 .dd .dd-ic{width:22px;height:22px;flex:none;object-fit:contain;display:block}
+.ag-pie-wrap{display:flex;justify-content:center;margin:8px 0 6px}
+.ag-pie{width:min(340px,100%);height:auto;overflow:visible;display:block}
+.ag-pie .pie-sl{cursor:default;outline:none;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .25s,filter .25s}
+.ag-pie .pie-sl path{fill:var(--c);stroke:var(--bg);stroke-width:3;stroke-linejoin:round}
+.ag-pie .pie-sl text{pointer-events:none;fill:#04121a;font-family:"Eurostile",sans-serif;font-weight:900}
+.ag-pie .pie-l{font-size:15px;letter-spacing:.04em}
+.ag-pie .pie-p{font-size:14px;opacity:.8}
+.ag-pie .pie-sl.maj .pie-l{font-size:20px}.ag-pie .pie-sl.maj .pie-p{font-size:17px}
+.ag-pie .pie-sl:hover,.ag-pie .pie-sl:focus-visible,.ag-pie .pie-sl.sel{transform:translate(var(--dx),var(--dy))}
+.sp-ages.hov .ag-pie .pie-sl.sel{filter:brightness(1.15) drop-shadow(0 0 10px rgba(56,206,252,.55))}
+.sp-ages:not(.go) .ag-pie .pie-sl{opacity:0}
+.sp-ages.go .ag-pie .pie-sl{animation:pieIn .6s calc(var(--i)*.09s) backwards}
+@keyframes pieIn{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){.sp-ages.go .ag-pie .pie-sl{animation:none}}
+.ag-pie{width:min(470px,100%)}
+.ag-pie .pie-sl .pie-p{font-size:15px;opacity:.85}
+.ag-pie .pie-sl.maj .pie-p{font-size:19px}
+.ag-pie .pie-ln{fill:none;stroke:#6d7886;stroke-width:1.4;stroke-linejoin:round;transition:stroke .2s}
+.ag-pie .pie-sl text.pie-lab{fill:#c4ccd6;font-size:15px;letter-spacing:.04em;transition:fill .2s}
+.ag-pie .pie-sl.maj text.pie-lab{font-size:17px}
+.ag-pie .pie-sl:hover .pie-ln,.ag-pie .pie-sl.sel .pie-ln{stroke:var(--cyan)}
+.ag-pie .pie-sl:hover text.pie-lab,.ag-pie .pie-sl.sel text.pie-lab{fill:var(--cyan)}
