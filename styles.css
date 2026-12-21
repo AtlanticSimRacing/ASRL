@@ -1252,3 +1252,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .cs-proof.cs-two figure:hover{transform:scale(1.04);z-index:5;border-color:rgba(56,206,252,.5);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 22px rgba(56,206,252,.22)}
 .cs-posts figure:hover{transform:scale(1.14);z-index:5;border-color:rgba(56,206,252,.5);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 22px rgba(56,206,252,.22)}}
 @media(prefers-reduced-motion:reduce){.cs-proof figure{transition:none}}
+.sp-case{margin-top:clamp(40px,6vw,70px)}
+.sp-case .cs-title{position:static;transform:none;padding:0;background:none;white-space:normal;line-height:1.2;margin:0 0 18px;text-align:left}
+.sp-case .cs-head{margin-top:0}
+.sp-case .cs-title{text-align:center;margin-bottom:22px}
