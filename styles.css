@@ -1192,3 +1192,12 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 
 .ag-total .ag-sub b{font-family:"Eurostile",sans-serif;font-weight:900;color:#fff}
 .sp-ages .ag-seg .ag-tip{display:none!important}
+
+/* who's watching: toggle and hover readout share one row */
+.sp-ages .ag-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:clamp(20px,3vw,28px);flex-wrap:wrap}
+.sp-ages .ag-head .plat-tog{margin:0}
+.sp-ages .ag-head .ag-total{min-height:0;margin:0;text-align:right;font-size:clamp(26px,3.6vw,38px);margin-left:auto}
+.sp-ages .ag-head .ag-total .ag-sub{text-align:right;margin-top:6px;min-height:0;font-size:.34em}
+.sp-ages .ag-head .ag-total span{min-width:0}
+.sp-ages .ag-head .ag-total #agL{margin-left:.15em}
+@media (max-width:520px){.sp-ages .ag-head .ag-total{font-size:24px}}
