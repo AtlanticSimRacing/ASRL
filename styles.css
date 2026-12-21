@@ -1231,3 +1231,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .cs-proof.cs-two{align-items:start}
 .cs-proof.cs-two img{height:auto}
 .cs-deal{align-items:start}.cs-arrow{display:flex;align-self:center;margin-top:0}@media(max-width:700px){.cs-arrow svg{transform:rotate(90deg)}.cs-arrow{transform:none!important}}
+.sp-case{position:relative;margin-top:clamp(40px,5vw,60px)}
+.sp-case .cs-title{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);margin:0;padding:0 18px;background:var(--bg);white-space:nowrap;line-height:1.1}
+.sp-case .cs-head{margin-top:10px}
+.cs-head .btn.sp-link:hover,.cs-head .btn.sp-link:focus-visible{color:#fff}
