@@ -1169,3 +1169,10 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-ages [data-tip]:hover::after,.sp-ages [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 .ag-total{margin:0 0 14px}
 .ag-name .ag-logo{width:max-content}
+
+.sp-ages .ag-logos{display:flex;justify-content:flex-start;gap:8px;padding:0;margin:clamp(22px,3vw,30px) 0 0;border:0;background:none}
+.sp-ages .ag-logos button{padding:9px 14px;border-radius:12px}
+.sp-ages .ag-logos button.on{box-shadow:0 0 16px rgba(56,206,252,.45)}
+.plat-tog button.on .ag-ico{color:#fff}
+.sp-ages .ag-rows{margin-top:clamp(16px,2.4vw,22px)}
+.ag-name{margin-bottom:10px}
