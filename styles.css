@@ -1247,3 +1247,8 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .cs-posts figcaption b{display:block;margin-bottom:2px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
 @media(max-width:900px){.cs-posts{grid-template-columns:1fr 1fr}}
 .cs-posts figure:nth-child(3) img{object-position:70% 50%}
+.cs-proof figure{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s;position:relative}
+@media(hover:hover){
+.cs-proof.cs-two figure:hover{transform:scale(1.04);z-index:5;border-color:rgba(56,206,252,.5);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 22px rgba(56,206,252,.22)}
+.cs-posts figure:hover{transform:scale(1.14);z-index:5;border-color:rgba(56,206,252,.5);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 22px rgba(56,206,252,.22)}}
+@media(prefers-reduced-motion:reduce){.cs-proof figure{transition:none}}
