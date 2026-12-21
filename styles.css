@@ -1153,3 +1153,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 
 .ab-title{margin:0 0 clamp(36px,7vw,80px);max-width:26ch;line-height:1.1;font-size:clamp(2rem,5.2vw,3.8rem)}
 .ab-what{margin-top:0}
+
+.sp-ages .plat-tog{margin:2px 0 18px}
+.ag-plat[hidden]{display:none}
+.sp-ages .ag-plat .ag-gen{margin-top:22px}

@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221k">
+<link rel="stylesheet" href="styles.css?v=20261221o">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -86,7 +86,7 @@
       </div>
       <p class="sp-read" id="mbRead" aria-live="polite">Hover a bar for details.</p>
     </div>
-    <div class="sp-demo">
+    <div class="sp-demo" id="spData" hidden style="display:none" aria-hidden="true">
       <h3 class="sp-mh">Who&rsquo;s Watching?</h3>
       <p class="sp-ms">Audience age and gender breakdown</p>
       <div class="plat-tog" role="tablist" aria-label="Audience platform">
@@ -151,18 +151,29 @@
     </div>
     <div class="sp-demo sp-ages" id="spAges">
       <h3 class="sp-mh">Who&rsquo;s Watching?</h3>
-      <p class="sp-ms">Demographic of Viewers</p>
+      <p class="sp-ms">Audience age and gender breakdown</p>
+      <div class="plat-tog" role="tablist" aria-label="Audience platform">
+        <button type="button" class="on" role="tab" aria-selected="true" data-ag="yt">YouTube</button>
+        <button type="button" role="tab" aria-selected="false" data-ag="ig">Instagram</button>
+      </div>
       <div class="ag-rows">
-        <div class="ag-row" data-src="#dYT .yt-pane[data-pane=all] .dr" data-who="viewers" data-name="YouTube" data-ramp="yt">
-          <span class="ag-name">YouTube<small>Viewers by Age</small></span><div class="ag-bar" role="list"></div>
+        <div class="ag-plat" data-ag="yt">
+          <div class="ag-row" data-src="#dYT .yt-pane[data-pane=all] .dr" data-who="viewers" data-name="YouTube" data-ramp="yt">
+            <span class="ag-name">YouTube<small>Viewers by Age</small></span><div class="ag-bar" role="list"></div>
+          </div>
+          <div class="ag-row ag-gen" data-who="gender">
+            <span class="ag-name">Gender<small>Male to Female</small></span>
+            <div class="ag-bar" role="list" data-gsrc="#dYT .yt-pane[data-pane=all] .gender" data-name="YouTube" data-w="viewers"></div>
+          </div>
         </div>
-        <div class="ag-row" data-src="#dIG .dr" data-who="followers" data-name="Instagram" data-ramp="ig">
-          <span class="ag-name">Instagram<small>Followers by Age</small></span><div class="ag-bar" role="list"></div>
-        </div>
-        <div class="ag-row ag-gen" data-who="gender">
-          <span class="ag-name">Gender<small>Male to Female</small></span>
-          <div class="ag-gl">YouTube</div><div class="ag-bar" role="list" data-gsrc="#dYT .yt-pane[data-pane=all] .gender" data-name="YouTube" data-w="viewers"></div>
-          <div class="ag-gl">Instagram</div><div class="ag-bar" role="list" data-gsrc="#dIG .gender" data-name="Instagram" data-w="followers"></div>
+        <div class="ag-plat" data-ag="ig" hidden>
+          <div class="ag-row" data-src="#dIG .dr" data-who="followers" data-name="Instagram" data-ramp="ig">
+            <span class="ag-name">Instagram<small>Followers by Age</small></span><div class="ag-bar" role="list"></div>
+          </div>
+          <div class="ag-row ag-gen" data-who="gender">
+            <span class="ag-name">Gender<small>Male to Female</small></span>
+            <div class="ag-bar" role="list" data-gsrc="#dIG .gender" data-name="Instagram" data-w="followers"></div>
+          </div>
         </div>
       </div>
       <p class="sp-read" id="agRead" aria-live="polite">Hover a section for details.</p>
@@ -304,7 +315,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 <script src="globe-data.js?v=20261218a" defer></script>
 <script src="globe.js?v=20261218s" defer></script>
 <script src="transition.js?v=20261221i" defer></script>
-<script>/* second Who's Watching: age bars built from the numbers in the first section */
+<script>/* second Who's Watching: age bars built from the numbers in the (hidden) data section above */
 (function(){var box=document.getElementById('spAges');if(!box)return;var read=document.getElementById('agRead'),def=read.textContent;
 function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
 function shade(t,big){return 'rgb('+(big?mix([70,196,244],[96,222,255],t):[34,86,158]).join(',')+')'}
@@ -332,6 +343,10 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
     function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(y){y.classList.toggle('sel',y===seg)});read.innerHTML='<b>'+bar.dataset.name+'</b> '+x[0]+': '+x[1]+'% of '+bar.dataset.w}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def}
     seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);bar.appendChild(seg)})});
+[].forEach.call(box.querySelectorAll('.plat-tog button'),function(btn){btn.addEventListener('click',function(){
+  [].forEach.call(box.querySelectorAll('.plat-tog button'),function(x){var on=x===btn;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+  [].forEach.call(box.querySelectorAll('.ag-plat'),function(p){p.hidden=p.dataset.ag!==btn.dataset.ag});
+  box.classList.remove('hov');read.textContent=def})});
 function go(){box.classList.add('go')}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.3}).observe(box);else go()})();</script>
 </body>
