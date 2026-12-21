@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221v">
+<link rel="stylesheet" href="styles.css?v=20261221w">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -344,7 +344,7 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
     seg.style.setProperty('--w',(x[1]/tot*100).toFixed(3));seg.style.setProperty('--g',3);seg.dataset.big=x[0]==='Male'?'1':'0';
     seg.style.setProperty('--c',x[0]==='Male'?'rgb(86,208,250)':'rgb(34,86,158)');seg.setAttribute('aria-label',bar.dataset.name+' '+x[0]+': '+x[1]+'%');
     seg.innerHTML='<span class="ag-lab">'+x[0]+'</span><span class="ag-pct">'+(x[0]==='Female'?'Female ':'')+x[1]+'%</span><span class="ag-tip"><b>'+x[0]+' &middot; '+x[1]+'%</b></span>';
-    function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(y){y.classList.toggle('sel',y===seg)});var ph='being '+x[0].toLowerCase();read.innerHTML='<b>'+bar.dataset.name+'</b>: '+x[1]+'% of '+bar.dataset.w+' '+ph;agShow(x[1],bar.dataset.w,ph)}
+    function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(y){y.classList.toggle('sel',y===seg)});var ph='were '+x[0].toLowerCase();read.innerHTML='<b>'+bar.dataset.name+'</b>: '+x[1]+'% of '+bar.dataset.w+' '+ph;agShow(x[1],bar.dataset.w,ph)}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def;agReset()}
     seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);bar.appendChild(seg)})});
 [].forEach.call(box.querySelectorAll('.plat-tog button'),function(btn){btn.addEventListener('click',function(){
