@@ -1305,3 +1305,4 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .ag-pie .pie-ln{fill:none;stroke:#6d7886;stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s ease-in}
 .ag-pie .pie-sl:hover .pie-ln,.ag-pie .pie-sl:focus-visible .pie-ln,.ag-pie .pie-sl.sel .pie-ln{stroke:#6d7886;stroke-dashoffset:0;transition:stroke-dashoffset .38s ease-out}
 .sp-ages.hov .ag-pie .pie-sl.sel{filter:brightness(1.12)}
+.ag-pie .pie-sl:hover text.pie-in,.ag-pie .pie-sl.sel text.pie-in{opacity:1}
