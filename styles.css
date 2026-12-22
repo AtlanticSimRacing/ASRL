@@ -1333,3 +1333,5 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .hc-card[aria-expanded=true]{border-color:color-mix(in srgb,var(--hc) 60%,transparent);background:color-mix(in srgb,var(--hc) 8%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--hc) 16%,transparent)}
 .hc-ic{background:color-mix(in srgb,var(--hc) 14%,transparent);color:var(--hc)}
 .hc-plus:before,.hc-plus:after{background:var(--hc)}
+.hc-grid{grid-auto-rows:1fr;align-items:stretch}
+.hc-cta .btn:hover,.hc-cta .btn:focus-visible{color:#fff;border-color:rgba(255,255,255,.7);box-shadow:0 0 18px rgba(255,255,255,.3),inset 0 0 12px rgba(255,255,255,.06);text-shadow:0 0 10px rgba(255,255,255,.6)}
