@@ -1327,3 +1327,4 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .hc-cta .btn{margin-left:10px;white-space:nowrap}
 @media(max-width:700px){.hc-grid{grid-template-columns:1fr}.hc-cta .btn{display:inline-block;margin:10px 0 0}}
 @media(prefers-reduced-motion:reduce){.hc-d,.hc-d>span,.hc-card{transition:none}}
+@media(min-width:701px){.hc-grid .hc-card:last-child:nth-child(odd){grid-column:1/-1}}
