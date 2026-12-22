@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221pie7">
+<link rel="stylesheet" href="styles.css?v=20261221pie8">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -161,7 +161,6 @@
       </div>
       <div class="ag-rows">
         <div class="ag-plat" data-ag="yt">
-          <h4 class="ag-ptitle">YouTube</h4>
           <div class="ag-row" data-src="#dYT .yt-pane[data-pane=all] .dr" data-who="viewers" data-name="YouTube" data-ramp="yt">
             <span class="ag-name"><small>Viewers by Age</small></span><div class="ag-bar" role="list"></div>
           </div>
@@ -171,7 +170,6 @@
           </div>
         </div>
         <div class="ag-plat" data-ag="ig" hidden>
-          <h4 class="ag-ptitle">Instagram</h4>
           <div class="ag-row" data-src="#dIG .dr" data-who="followers" data-name="Instagram" data-ramp="ig">
             <span class="ag-name"><small>Followers by Age</small></span><div class="ag-bar" role="list"></div>
           </div>
@@ -352,7 +350,7 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
 [].forEach.call(box.querySelectorAll('.ag-row[data-src]'),function(row){
   var bar=row.querySelector('.ag-bar'),rows=[].slice.call(document.querySelectorAll(row.dataset.src)),data=rows.map(function(r){return{l:r.querySelector('.dr-l').textContent,p:+r.dataset.pct}}),
       tot=data.reduce(function(a,d){return a+d.p},0)||1,vis=data.filter(function(d){return d.p>0}),mx=Math.max.apply(null,data.map(function(d){return d.p}));
-  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),R=150,ang=-Math.PI/2,segs=[];svg.setAttribute('viewBox','-255 -185 510 370');svg.setAttribute('class','ag-pie');svg.setAttribute('role','list');
+  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),R=150,ang=-Math.PI/2,segs=[],cum=0,ws=0,wt=0;vis.forEach(function(d){var f=d.p/tot;if(f<.08){ws+=f*(cum+f/2);wt+=f}cum+=f});if(wt)ang=Math.PI/2-2*Math.PI*(ws/wt);svg.setAttribute('viewBox','-255 -170 510 385');svg.setAttribute('class','ag-pie');svg.setAttribute('role','list');
   bar.className='ag-pie-wrap';
   vis.forEach(function(d,i){var fr=d.p/tot,a0=ang,a1=ang+fr*2*Math.PI,mid=(a0+a1)/2;ang=a1;
     var big=fr>=.08,t=d.p/gmax,seg=document.createElementNS(NS,'g');seg.setAttribute('class','ag-seg pie-sl'+(d.p===mx?' maj':''));seg.setAttribute('role','listitem');seg.setAttribute('tabindex','0');
