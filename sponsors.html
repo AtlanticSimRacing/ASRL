@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221pie6">
+<link rel="stylesheet" href="styles.css?v=20261221pie7">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -361,7 +361,11 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
     var x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1),p=document.createElementNS(NS,'path');
     p.setAttribute('d','M0 0L'+x0.toFixed(2)+' '+y0.toFixed(2)+'A'+R+' '+R+' 0 '+(fr>.5?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z');seg.appendChild(p);
     if(big){var tx=document.createElementNS(NS,'text'),r=R*.6;tx.setAttribute('x',(r*Math.cos(mid)).toFixed(2));tx.setAttribute('y',(r*Math.sin(mid)+5).toFixed(2));tx.setAttribute('text-anchor','middle');tx.setAttribute('class','pie-in');tx.textContent=d.l;seg.appendChild(tx)}
-    var ch=document.createElementNS(NS,'text'),rc=R+24;var cs=Math.cos(mid),sd=Math.abs(cs)>.4;if(sd)rc=R+12;ch.setAttribute('x',(rc*cs).toFixed(2));ch.setAttribute('y',(rc*Math.sin(mid)+5).toFixed(2));ch.setAttribute('text-anchor',sd?(cs>0?'start':'end'):'middle');ch.setAttribute('class','pie-chip');ch.textContent=d.l+'  '+d.p+'%';seg.appendChild(ch);
+    var cs=Math.cos(mid),sn=Math.sin(mid),sd=Math.abs(cs)>.4,sg=cs>0?1:-1,ch=document.createElementNS(NS,'text'),ln=document.createElementNS(NS,'polyline'),
+        e0=[cs*(R-6),sn*(R-6)],e1=[cs*(R+14),sn*(R+14)],e2,tp;
+    if(sd){e2=[sg*(R+34),e1[1]];tp=[sg*(R+40),e1[1]+5]}else{e2=[cs*(R+30),sn*(R+30)];tp=[cs*(R+36),sn*(R+36)+(sn<0?0:13)]}
+    ln.setAttribute('points',e0.join(',')+' '+e1.map(function(v){return v.toFixed(1)}).join(',')+' '+e2.map(function(v){return v.toFixed(1)}).join(','));ln.setAttribute('pathLength','1');ln.setAttribute('class','pie-ln');
+    ch.setAttribute('x',tp[0].toFixed(1));ch.setAttribute('y',tp[1].toFixed(1));ch.setAttribute('text-anchor',sd?(sg>0?'start':'end'):'middle');ch.setAttribute('class','pie-chip');ch.textContent=d.l+'  '+d.p+'%';seg.appendChild(ln);seg.appendChild(ch);
     function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(x){x.classList.toggle('sel',x===seg)});
       var ph='between the ages of '+d.l;read.innerHTML='<b>'+row.dataset.name+'</b>: '+d.p+'% of '+row.dataset.who+' '+ph;agShow(d.p,row.dataset.who,'between the ages of <b>'+d.l+'</b>')}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def;agReset()}
