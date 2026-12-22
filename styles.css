@@ -1328,3 +1328,8 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 @media(max-width:700px){.hc-grid{grid-template-columns:1fr}.hc-cta .btn{display:inline-block;margin:10px 0 0}}
 @media(prefers-reduced-motion:reduce){.hc-d,.hc-d>span,.hc-card{transition:none}}
 @media(min-width:701px){.hc-grid .hc-card:last-child:nth-child(odd){grid-column:1/-1}}
+.hc-card{--hc:#38cefc}
+.hc-card:hover,.hc-card:focus-visible{border-color:color-mix(in srgb,var(--hc) 55%,transparent);background:color-mix(in srgb,var(--hc) 7%,transparent)}
+.hc-card[aria-expanded=true]{border-color:color-mix(in srgb,var(--hc) 60%,transparent);background:color-mix(in srgb,var(--hc) 8%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--hc) 16%,transparent)}
+.hc-ic{background:color-mix(in srgb,var(--hc) 14%,transparent);color:var(--hc)}
+.hc-plus:before,.hc-plus:after{background:var(--hc)}
