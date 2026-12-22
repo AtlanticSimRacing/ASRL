@@ -1306,3 +1306,24 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .ag-pie .pie-sl:hover .pie-ln,.ag-pie .pie-sl:focus-visible .pie-ln,.ag-pie .pie-sl.sel .pie-ln{stroke:#6d7886;stroke-dashoffset:0;transition:stroke-dashoffset .38s ease-out}
 .sp-ages.hov .ag-pie .pie-sl.sel{filter:brightness(1.12)}
 .ag-pie .pie-sl:hover text.pie-in,.ag-pie .pie-sl.sel text.pie-in{opacity:1}
+.sp-help{text-align:center}
+.sp-help .sp-ms{max-width:560px;margin:6px auto 0}
+.hc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:clamp(20px,3vw,30px);text-align:left;align-items:start}
+.hc-card{position:relative;display:block;width:100%;padding:18px 48px 18px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+.hc-card:hover,.hc-card:focus-visible{border-color:rgba(56,206,252,.5);background:rgba(56,206,252,.06);outline:none}
+.hc-card[aria-expanded=true]{border-color:rgba(56,206,252,.55);background:rgba(56,206,252,.07);box-shadow:0 0 22px rgba(56,206,252,.12)}
+.hc-ic{display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:12px;background:rgba(56,206,252,.1);color:var(--cyan)}
+.hc-t{display:block;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(15px,1.9vw,17px);letter-spacing:.02em}
+.hc-s{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:#8a94a1}
+.hc-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1)}
+.hc-d>span{overflow:hidden;font-size:13.5px;line-height:1.6;color:#c4ccd6;opacity:0;transition:opacity .25s,margin .35s}
+.hc-card[aria-expanded=true] .hc-d{grid-template-rows:1fr}
+.hc-card[aria-expanded=true] .hc-d>span{opacity:1;margin-top:12px}
+.hc-plus{position:absolute;right:18px;top:20px;width:16px;height:16px}
+.hc-plus:before,.hc-plus:after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:var(--cyan);transition:transform .3s}
+.hc-plus:after{transform:rotate(90deg)}
+.hc-card[aria-expanded=true] .hc-plus:after{transform:rotate(0)}
+.hc-cta{margin:clamp(22px,3vw,30px) 0 0;font-size:14px;line-height:1.7;color:#8a94a1}
+.hc-cta .btn{margin-left:10px;white-space:nowrap}
+@media(max-width:700px){.hc-grid{grid-template-columns:1fr}.hc-cta .btn{display:inline-block;margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){.hc-d,.hc-d>span,.hc-card{transition:none}}
