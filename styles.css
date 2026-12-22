@@ -1289,3 +1289,14 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .ag-pie .pie-sl.maj text.pie-lab{font-size:17px}
 .ag-pie .pie-sl:hover .pie-ln,.ag-pie .pie-sl.sel .pie-ln{stroke:var(--cyan)}
 .ag-pie .pie-sl:hover text.pie-lab,.ag-pie .pie-sl.sel text.pie-lab{fill:var(--cyan)}
+.ag-pie .pie-sl text.pie-in{font-size:16px;letter-spacing:.04em;transition:opacity .15s}
+.ag-pie .pie-sl.maj text.pie-in{font-size:20px}
+.ag-pie .pie-sl text.pie-chip{opacity:0;fill:var(--cyan);font-size:17px;letter-spacing:.04em;white-space:pre;stroke:#05070b;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;transition:opacity .15s}
+.ag-pie .pie-sl:hover text.pie-chip,.ag-pie .pie-sl:focus-visible text.pie-chip,.ag-pie .pie-sl.sel text.pie-chip{opacity:1}
+.ag-pie .pie-sl:hover text.pie-in,.ag-pie .pie-sl.sel text.pie-in{opacity:0}
+.ag-pie{width:min(500px,100%)}
+.ag-pie .pie-sl text.pie-chip{font-size:16px}
+.ag-ptitle{margin:0 0 22px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(20px,3vw,26px);color:#fff;text-align:left}
+.ag-ptitle{margin-bottom:6px}
+.ag-pie-wrap{margin:-22px 0 -26px}
+.ag-plat .ag-row:first-of-type .ag-name{margin-bottom:0}
