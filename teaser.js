@@ -43,7 +43,8 @@
     mu.addEventListener('click',function(){if(muted){cmd('unMute');muted=false}else{cmd('mute');muted=true}paint();wake()});
     fs.addEventListener('click',function(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(box.requestFullscreen||box.webkitRequestFullscreen).call(box)}wake()});
     prog.addEventListener('click',function(e){var r=prog.getBoundingClientRect();if(dur){cmd('seekTo',[dur*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),true]);wake()}});
-    ['mousemove','touchstart','pointerdown'].forEach(function(t){box.addEventListener(t,wake,{passive:true})});
+    ['mousemove','mouseenter','touchstart','pointerdown'].forEach(function(t){box.addEventListener(t,wake,{passive:true})});
+    window.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===fr)wake()},0)});
     box.addEventListener('mouseleave',function(){clearTimeout(idleT);if(state===1)box.classList.add('idle')});
   });
 })();

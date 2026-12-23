@@ -1473,3 +1473,6 @@ html.resume video#scene{visibility:hidden}
 .tz-player.live .tz-poster::after{display:none}
 @keyframes tzs{to{transform:rotate(360deg)}}
 .tz-player.ended .tz-bar{opacity:0;pointer-events:none}
+
+/* let mouse/clicks reach YouTube's player so it hides its own centre icon on its normal timer */
+.tz-shield{pointer-events:none}
