@@ -7,7 +7,7 @@
   var KX=Math.cos(47*RAD),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   var NAMES={nl:'Newfoundland and Labrador',nb:'New Brunswick',ns:'Nova Scotia',pe:'Prince Edward Island'};
   // label slots: side to put the name on, and its height (fraction of the canvas)
-  var SLOT={nl:['r',.06],nb:['l',.40],pe:['l',.545,.263],ns:['l',.88]};
+  var SLOT={nl:['r',.06],nb:['l',.22],pe:['l',.60,.255],ns:['l',.955]};
   var groups=[];
   Object.keys(NAMES).forEach(function(key){
     var g={key:key,name:NAMES[key],polys:[],hv:0,big:0};
@@ -23,8 +23,10 @@
   function trace(g,dz){var yy=-dz*CE;g.polys.forEach(function(q){var p=q.p;for(var i=0;i<p.length;i+=2)i?ctx.lineTo(p[i],p[i+1]+yy):ctx.moveTo(p[i],p[i+1]+yy);ctx.closePath()})}
   function each(dz,fn,only){ctx.beginPath();groups.forEach(function(g){if(!only||only(g))trace(g,dz)});fn()}
   function pip(p,x,y,yy){var ins=false,n=p.length;for(var i=0,j=n-2;i<n;j=i,i+=2){var xi=p[i],yi=p[i+1]+yy,xj=p[j],yj=p[j+1]+yy;if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins}
-  function pick(x,y){var yy=-H*CE;for(var n=0;n<groups.length;n++)for(var m=0;m<groups[n].polys.length;m++)if(pip(groups[n].polys[m].p,x,y,yy))return groups[n];return null}
-  function anchor(g){var p=g.polys[0].p,sx=0,sy=0,n=p.length/2;for(var i=0;i<p.length;i+=2){sx+=p[i];sy+=p[i+1]}return [sx/n,sy/n-H*CE]}
+  function pick(x,y){var yy=-H*CE,n,m;for(n=0;n<groups.length;n++)for(m=0;m<groups[n].polys.length;m++)if(pip(groups[n].polys[m].p,x,y,yy))return groups[n];
+    var pe=groups.filter(function(g){return g.key==='pe'})[0];if(pe&&distTo(pe,x,y)<W*.04)return pe;return null}
+  function edgePoint(g,tx,ty){var yy=-H*CE,best=null,bd=1e9;g.polys.forEach(function(q){var p=q.p;for(var i=0;i<p.length;i+=2){var x=p[i],y=p[i+1]+yy,d=(x-tx)*(x-tx)+(y-ty)*(y-ty);if(d<bd){bd=d;best=[x,y]}}});return best}
+  function distTo(g,x,y){var yy=-H*CE,m=1e9;g.polys.forEach(function(q){var p=q.p,n=p.length;for(var i=0,j=n-2;i<n;j=i,i+=2){var ax=p[j],ay=p[j+1]+yy,bx=p[i],by=p[i+1]+yy,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l)):0,ex=ax+t*dx-x,ey=ay+t*dy-y;m=Math.min(m,ex*ex+ey*ey)}});return Math.sqrt(m)}
   function draw(){
     var yw=YAW0+(RM?0:Math.sin(yclk*.4)*YSW),fl=RM?1:(.95+.05*Math.sin(clk*31)*Math.sin(clk*7.3)),i,sel=pin||hov;
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -41,24 +43,27 @@
     ctx.globalCompositeOperation='source-over';
     ctx.strokeStyle='rgba(120,225,255,.22)';ctx.lineWidth=.7;ctx.beginPath();
     groups.forEach(function(g){g.polys.forEach(function(q){var p=q.p,st=Math.max(2,Math.round(p.length/2/26))*2;for(var j=0;j<p.length;j+=st){ctx.moveTo(p[j],p[j+1]);ctx.lineTo(p[j],p[j+1]-H*CE)}})});ctx.stroke();
-    // top face: tinted body, dotted white land, scan lines, sweep
+    // top face: dark navy body with cyan dots (like the sponsors globe); hovered provinces light up below
     ctx.save();ctx.beginPath();groups.forEach(function(g){trace(g,H)});ctx.clip();
-    var gb=ctx.createLinearGradient(0,W*.1,W,W*.8);gb.addColorStop(0,'rgba(56,206,252,.26)');gb.addColorStop(.7,'rgba(20,70,140,.22)');gb.addColorStop(1,'rgba(56,206,252,.34)');ctx.fillStyle=gb;ctx.fillRect(0,0,W,W);
-    ctx.fillStyle='rgba(255,255,255,.26)';ctx.fillRect(0,0,W,W);
-    ctx.fillStyle='rgba(255,255,255,.78)';var st=3.4;for(var yy=0,r=0;yy<W;yy+=st,r++)for(var xx=(r&1)*st/2;xx<W;xx+=st)ctx.fillRect(xx,yy,1.25,1.25);
+    ctx.fillStyle='rgba(4,10,20,.95)';ctx.fillRect(0,0,W,W);
+    var gb=ctx.createLinearGradient(0,W*.1,W,W*.8);gb.addColorStop(0,'rgba(56,206,252,.20)');gb.addColorStop(.7,'rgba(20,70,140,.30)');gb.addColorStop(1,'rgba(56,206,252,.30)');ctx.fillStyle=gb;ctx.fillRect(0,0,W,W);
+    ctx.fillStyle='rgba(56,206,252,.7)';var st=3.4;for(var yy=0,r=0;yy<W;yy+=st,r++)for(var xx=(r&1)*st/2;xx<W;xx+=st)ctx.fillRect(xx,yy,1.25,1.25);
     ctx.restore();
     // hovered province: lifted glow
     groups.forEach(function(g){if(g.hv<=.01)return;var a=g.hv;ctx.save();ctx.beginPath();trace(g,H+2*a);ctx.clip();
-      ctx.fillStyle='rgba(255,255,255,'+(.3*a)+')';ctx.fillRect(0,0,W,W);ctx.fillStyle='rgba(56,206,252,'+(.22*a)+')';ctx.fillRect(0,0,W,W);ctx.restore();
+      ctx.fillStyle='rgba(120,200,235,'+(.55*a)+')';ctx.fillRect(0,0,W,W);ctx.fillStyle='rgba(255,255,255,'+(.26*a)+')';ctx.fillRect(0,0,W,W);ctx.fillStyle='rgba(56,206,252,'+(.22*a)+')';ctx.fillRect(0,0,W,W);
+      ctx.fillStyle='rgba(255,255,255,'+(.78*a)+')';for(var y2=0,r2=0;y2<W;y2+=3.4,r2++)for(var x2=(r2&1)*1.7;x2<W;x2+=3.4)ctx.fillRect(x2,y2,1.25,1.25);ctx.restore();
       ctx.shadowColor='#fff';ctx.shadowBlur=18*a;ctx.strokeStyle='rgba(255,255,255,'+a+')';ctx.lineWidth=1.3+1.2*a;ctx.beginPath();trace(g,H+2*a);ctx.stroke();ctx.shadowBlur=0});
     ctx.save();ctx.beginPath();groups.forEach(function(g){trace(g,H)});ctx.clip();
     ctx.fillStyle='rgba(5,15,30,.26)';for(i=0;i<W;i+=3)ctx.fillRect(0,i,W,1);
     if(!RM){var y=((clk*80)%(W+80))-40,sw=ctx.createLinearGradient(0,y-30,0,y+30);sw.addColorStop(0,'rgba(56,206,252,0)');sw.addColorStop(.5,'rgba(56,206,252,.35)');sw.addColorStop(1,'rgba(56,206,252,0)');ctx.fillStyle=sw;ctx.fillRect(0,y-30,W,60)}
     ctx.restore();
-    ctx.shadowColor='#fff';ctx.shadowBlur=9;ctx.strokeStyle='#fff';ctx.lineWidth=1.25;each(H,function(){ctx.stroke()});ctx.shadowBlur=0;
+    ctx.shadowColor='#38cefc';ctx.shadowBlur=9;ctx.strokeStyle='rgba(120,225,255,.95)';ctx.lineWidth=1.25;each(H,function(){ctx.stroke()});ctx.shadowBlur=0;
     // name tag: grey line from the province to its label
-    groups.forEach(function(g){if(g.hv<=.01)return;var a=g.hv,sl=SLOT[g.key],an=anchor(g),right=sl[0]==='r',ly=sl[1]*W;
-      ctx.font='600 '+Math.max(11,Math.round(W*.032))+'px Eurostile,"Segoe UI",sans-serif';var tw=ctx.measureText(g.name).width,tx=sl[2]?sl[2]*W:right?W-6-tw:6,ex=sl[2]?Math.max(tx+6,Math.min(tx+tw-6,an[0])):right?tx-8:tx+tw+8,ey=sl[2]?ly+5:ly-4;
+    groups.forEach(function(g){if(g.hv<=.01)return;var a=g.hv,sl=SLOT[g.key],right=sl[0]==='r',ly=sl[1]*W;
+      ctx.font='600 '+Math.max(11,Math.round(W*.032))+'px Eurostile,"Segoe UI",sans-serif';var tw=ctx.measureText(g.name).width,tx=sl[2]?sl[2]*W:right?W-6-tw:6;
+      var ex=sl[2]?tx+tw/2:right?tx-8:tx+tw+8,ey=sl[2]?ly+5:ly-4,an=edgePoint(g,ex,ey);   // line starts on the nearest edge of the land
+      if(sl[2])ex=Math.max(tx+6,Math.min(tx+tw-6,an[0]));
       ctx.globalAlpha=fl*a;ctx.strokeStyle='#a3abb6';ctx.fillStyle='#a3abb6';ctx.lineWidth=1;
       var px=an[0]+(ex-an[0])*a,py=an[1]+(ey-an[1])*a;ctx.beginPath();ctx.moveTo(an[0],an[1]);ctx.lineTo(px,py);ctx.stroke();
       ctx.beginPath();ctx.arc(an[0],an[1],2.4,0,6.2832);ctx.fill();ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(g.name,tx,ly-4)});
