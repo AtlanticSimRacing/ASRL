@@ -1506,3 +1506,8 @@ html.resume video#scene{visibility:hidden}
 .sp-stage{transition:height .7s cubic-bezier(.22,1,.36,1),padding-top .7s cubic-bezier(.22,1,.36,1)}
 .sp-stage.done{padding-top:20px}
 .sp-contact .sp-ms[hidden]{display:none}
+
+/* sponsors: identical spacing between Our Reach, Our Audience, Why Partner, Case Study and the contact form */
+.sp-metrics,#spAges,#howHelp,#caseStudy,#sponsorForm{margin-top:0;margin-bottom:0}
+#spAges,#howHelp,#caseStudy,#sponsorForm{margin-top:clamp(32px,5vw,48px)}
+#sponsorForm{margin-bottom:clamp(48px,7vw,84px)}
