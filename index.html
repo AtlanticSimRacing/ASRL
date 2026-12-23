@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Atlantic Sim Racing League","alternateName":["ASRL","Atlantic Sim Racing"],"url":"https://atlanticsimracing.github.io/ASRL/"}</script>
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222j">
+<link rel="stylesheet" href="styles.css?v=20261222k">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body>
@@ -136,7 +136,7 @@
       <p class="lead reveal">Hosted on iRacing and Assetto Corsa, broadcasted live to YouTube.</p>
       <p class="reveal ab-more"><a class="btn" href="about">Learn More</a></p>
       </div>
-      <figure class="about-pic reveal"><img src="about-cars.jpg?v=2" alt="Atlantic Sim Racing League cars lined up on the starting grid" loading="lazy" width="900" height="900"></figure>
+      <figure class="about-pic reveal" id="aboutMap" role="img" aria-label="Holographic map of Atlantic Canada"><canvas></canvas></figure>
     </div>
   </section>
 
@@ -406,6 +406,8 @@
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
 <script src="main.js?v=20261222d"></script>
+  <script src="globe-data.js?v=20261218a" defer></script>
+  <script src="about-map.js?v=20261222a" defer></script>
 <script src="subscribe.js?v=20261220n" defer></script>
 <script src="transition.js?v=20261221j" defer></script>
 </body>
