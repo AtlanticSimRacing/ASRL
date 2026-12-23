@@ -360,7 +360,7 @@
   });
   // some mobile browsers only decode video after a play() call: kick it once, then hold it paused
   const prime = () => { if (state !== 'scrub') return; const pr = vid.play(); if (pr && pr.then) pr.then(() => { if (state === 'scrub') vid.pause(); }).catch(() => {}); vid.pause(); };
-  vid.addEventListener('loadeddata', () => { prime(); drawScrub(); }, { once: true });
+  vid.addEventListener('loadeddata', () => { prime(); if (state === 'scrub') drawScrub(); }, { once: true });
   addEventListener('touchstart', prime, { once: true, passive: true });
 
   // ---- scrub phase (scroll position -> frames 0..12) ----
