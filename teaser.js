@@ -9,7 +9,7 @@
     full:'<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg>'};
   function cmd(f,a){try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}}
   function paint(){
-    if(state===1&&!started){started=true;cmd('mute');setTimeout(function(){cmd('seekTo',[0,true]);cmd('unMute');muted=false;box.classList.add('live');paint()},1200)}box.classList.toggle('ended',state===0);var playing=state===1||state===3;box.classList.toggle('paused',!playing);
+    if(state===1)box.classList.add('live');box.classList.toggle('ended',state===0);var playing=state===1||state===3;box.classList.toggle('paused',!playing);
     pp.innerHTML=playing?I.pause:I.play;pp.setAttribute('aria-label',playing?'Pause':'Play');
     mu.innerHTML=muted?I.mute:I.vol;mu.setAttribute('aria-label',muted?'Unmute':'Mute');
     fill.style.width=(dur?Math.min(100,cur/dur*100):0)+'%';
@@ -33,7 +33,7 @@
     mu=document.createElement('button');mu.type='button';
     fs=document.createElement('button');fs.type='button';fs.innerHTML=I.full;fs.setAttribute('aria-label','Fullscreen');
     bar.appendChild(pp);bar.appendChild(prog);bar.appendChild(mu);if(box.requestFullscreen||box.webkitRequestFullscreen)bar.appendChild(fs);
-    btn.className='tz-poster';btn.setAttribute('aria-label','Replay');btn.onclick=null;box.insertBefore(fr,btn);box.insertBefore(shield,btn);box.insertBefore(bar,btn);box.classList.add('playing');setTimeout(function(){if(!started)box.classList.add('live')},6000);
+    btn.className='tz-poster';btn.setAttribute('aria-label','Replay');btn.onclick=null;box.insertBefore(fr,btn);box.insertBefore(shield,btn);box.insertBefore(bar,btn);box.classList.add('playing');setTimeout(function(){box.classList.add('live')},6000);
     state=3;paint();wake();
     window.addEventListener('message',msg);
     fr.addEventListener('load',function(){var n=0;hs=setInterval(function(){try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'tz',channel:'widget'}),'*')}catch(e){}if(ready||++n>20)clearInterval(hs)},400)});
