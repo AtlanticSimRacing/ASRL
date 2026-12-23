@@ -185,7 +185,7 @@
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
   let settled = false, mw = 0, lastT = 0, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
-  let cx = 0, cy = 0, cs = 1, exitTween = null, calmT = 0, bxv = 0, byv = 0;
+  let cx = 0, cy = 0, cs = 1, exitTween = null, calmT = 0, bxv = 0, byv = 0, snap = false;
   const camLoop = () => {
     camRaf = 0;
     const W = sticky.clientWidth, H = sticky.clientHeight;
@@ -240,7 +240,7 @@
       return;
     }
     const flying = MOB() && flyStart && flyP < 1;
-    const k = flying ? .4 : zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && (fcs < 1 || !settled) && landed ? (state === 'open' ? .14 : .2) : .06);
+    const k = snap ? 1 : flying ? .4 : zi >= 0 ? .1 : state === 'exit' ? .12 : (fcs > 0 && (fcs < 1 || !settled) && landed ? (state === 'open' ? .14 : .2) : .06);
     cx += (tx - cx) * k; cy += (ty - cy) * k; cs += (ts - cs) * k;
     const idle = Math.abs(tx - cx) < .15 && Math.abs(ty - cy) < .15 && Math.abs(ts - cs) < .0004;
     if (idle) { cx = tx; cy = ty; cs = ts; }
@@ -489,7 +489,9 @@
   }
 
   // menu jump past the intro: show the cockpit with the screens on, no animation
-  function setOpenInstant() { loadR(); state = 'open'; lock(false); setFrame(F_END); cockpit.classList.remove('off'); update(PV_OPEN); }
+  function setOpenInstant() { loadR(); state = 'open'; lock(false); setFrame(F_END); cockpit.classList.remove('off'); update(PV_OPEN); scrs.forEach(r => r.classList.remove('boot')); }
+  // jump the camera straight to where it belongs (no ease-in): used when the page is reloaded inside the cockpit
+  function snapCam() { snap = true; if (camRaf) { cancelAnimationFrame(camRaf); camRaf = 0; } camLoop(); snap = false; }
 
   function toTop() {
     state = 'scrub'; lock(false);
@@ -508,7 +510,7 @@
       return;
     }
     target = clamp((scrollY - g.top) / g.scrub);
-    if (!ready) { if (scrollY >= g.top + g.scrub * .97) { setOpenInstant(); onScroll(); return; } }   // refreshed inside or past the cockpit: hold it exactly where it was instead of replaying the drive-in
+    if (!ready) { if (scrollY >= g.top + g.scrub * .97) { setOpenInstant(); onScroll(); snapCam(); return; } }   // refreshed inside or past the cockpit: hold it exactly where it was instead of replaying the drive-in
     else if (target >= .97) { startForward(); return; }
     if (!raf) raf = requestAnimationFrame(loop);
   }
