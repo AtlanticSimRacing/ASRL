@@ -1400,8 +1400,9 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .fs.closing .fs-x{opacity:0;transition:opacity .2s}
 @keyframes fsbgOut{from{opacity:1}to{opacity:0}}
 @keyframes fsout{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:scale(.93,.86);filter:brightness(1.6)}}
-.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,64px);align-items:center}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,64px);align-items:center}
 .about-pic{margin:0;aspect-ratio:1/1;overflow:visible}
 .about-pic img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:800px){.about-grid{grid-template-columns:1fr}.about-pic{max-width:420px;width:100%}}
 .about-pic canvas{width:100%;height:100%;display:block}
+@media(min-width:801px){#about .about-txt .lead{max-width:none}#about .about-txt .lead+.lead{white-space:nowrap}}
