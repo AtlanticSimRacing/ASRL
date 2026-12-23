@@ -1438,7 +1438,9 @@ html.resume video#scene{visibility:hidden}
 #teaser{padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,4vw,44px)}
 #teaser .eyebrow{font-size:clamp(16px,1.6vw,21px);margin-bottom:18px}
 .tz-player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#05070b;border:1px solid rgba(56,206,252,.4);box-shadow:0 0 28px rgba(56,206,252,.16),0 18px 50px rgba(0,0,0,.45)}
-.tz-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tz-player{--n:max(17%,76px)}
+.tz-player iframe{position:absolute;left:0;width:100%;top:calc(var(--n)*-1);height:calc(100% + var(--n)*2);border:0;opacity:0;transition:opacity .3s}
+.tz-player.live iframe{opacity:1}
 .tz-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#05070b;cursor:pointer;display:block}
 .tz-play img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .3s}
 .tz-play:hover img{transform:scale(1.03);filter:brightness(1.1)}
@@ -1460,3 +1462,14 @@ html.resume video#scene{visibility:hidden}
 .tz-prog{flex:1;height:18px;display:flex;align-items:center;cursor:pointer}
 .tz-prog i{display:block;position:relative;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.28)}
 .tz-prog i b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--cyan)}
+
+/* teaser: poster layer (loading + ended) hides YouTube's title, end screen and branding */
+.tz-poster{position:absolute;inset:0;z-index:4;background:#05070b;cursor:pointer;border:0;padding:0;opacity:1;transition:opacity .3s}
+.tz-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.tz-player.live:not(.ended) .tz-poster{opacity:0;pointer-events:none}
+.tz-poster .tz-btn{transition:opacity .2s}
+.tz-player:not(.ended) .tz-poster .tz-btn{opacity:0}
+.tz-player:not(.ended) .tz-poster::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--cyan);animation:tzs .8s linear infinite}
+.tz-player.live .tz-poster::after{display:none}
+@keyframes tzs{to{transform:rotate(360deg)}}
+.tz-player.ended .tz-bar{opacity:0;pointer-events:none}
