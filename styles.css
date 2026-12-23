@@ -1400,3 +1400,7 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .fs.closing .fs-x{opacity:0;transition:opacity .2s}
 @keyframes fsbgOut{from{opacity:1}to{opacity:0}}
 @keyframes fsout{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:scale(.93,.86);filter:brightness(1.6)}}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,64px);align-items:center}
+.about-pic{margin:0;aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.about-pic img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}.about-pic{max-width:420px;width:100%}}
