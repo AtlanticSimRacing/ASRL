@@ -1475,4 +1475,4 @@ html.resume video#scene{visibility:hidden}
 .tz-player.ended .tz-bar{opacity:0;pointer-events:none}
 
 /* let mouse/clicks reach YouTube's player so it hides its own centre icon on its normal timer */
-.tz-shield{pointer-events:none}
+.tz-shield{pointer-events:auto}
