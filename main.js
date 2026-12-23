@@ -29,7 +29,7 @@
   const caps = $$('.cap');
   const NS = 'http://www.w3.org/2000/svg';
 
-  // shift lights on the MoTeC: 4 green, 3 red, 3 blue
+  // shift lights on the MoTeC: 4 green, 3 red, 3 purple
   const ledBox = $('#leds'); const leds = [];
   for (let i = 0; i < 10; i++) {
     const d = document.createElement('i');

@@ -125,7 +125,7 @@ video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-
 .led.show{opacity:1}
 .led.on.g{background:radial-gradient(circle at 35% 30%,#a8ffc4,#2fe070 60%);box-shadow:0 0 calc(var(--cu)*6) #3dff8a}
 .led.on.r{background:radial-gradient(circle at 35% 30%,#ffb3a8,#ff3d2e 60%);box-shadow:0 0 calc(var(--cu)*6) #ff4d3d}
-.led.on.b{background:radial-gradient(circle at 35% 30%,#b9d2ff,#3d7bff 60%);box-shadow:0 0 calc(var(--cu)*6) #4d8bff}
+.led.on.b{background:radial-gradient(circle at 35% 30%,#dcc2ff,#9a4dff 60%);box-shadow:0 0 calc(var(--cu)*6) #a566ff}
 /* left: stats */
 .scr-l{gap:calc(var(--cu)*3)}
 .bstat{display:flex;flex-direction:column;align-items:center;gap:calc(var(--cu)*1.5);width:86%;padding:calc(var(--cu)*2.5) 0;border-radius:calc(var(--cu)*3);border:1px solid #2c343b;background:#0b0f13}
