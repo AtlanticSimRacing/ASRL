@@ -1338,3 +1338,5 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .hc-grid{grid-auto-rows:auto;align-items:start}
 @media(min-width:701px){.hc-card[aria-expanded=true] .hc-d>span{min-height:calc(13.5px*1.6*5)}}
 .cs-proof.cs-two figure:nth-child(2) img{object-position:50% 50%}
+.cs-proof.cs-two img{aspect-ratio:5/4}
+.cs-proof.cs-two figure:nth-child(1) img{object-position:30% 50%}
