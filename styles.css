@@ -1411,3 +1411,8 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 img.scene{display:none;pointer-events:none;background:#05070b}
 html.resume img.scene{display:block}
 html.resume video#scene{visibility:hidden}
+
+/* round buttons: same size as the class toggles (desktop) */
+@media(min-width:701px){.trk .t-strip .g-tab{height:41px;padding:0 20px;font-size:14px;letter-spacing:.08em}.trk .t-strip{gap:10px}}
+/* less air between the testimonials and the CTA */
+#reviews{padding-bottom:clamp(20px,4vw,44px)}

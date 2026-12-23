@@ -7,7 +7,7 @@
   var KX=Math.cos(47*RAD),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   var NAMES={nl:'Newfoundland and Labrador',nb:'New Brunswick',ns:'Nova Scotia',pe:'Prince Edward Island'};
   // label slots: side to put the name on, and its height (fraction of the canvas)
-  var SLOT={nl:['r',.06],nb:['l',.22],pe:['l',.60,.255],ns:['l',.955]};
+  var SLOT={nl:['r',.06],nb:['l',.45,.016,.28],pe:['l',.60,.255],ns:['l',.955]};
   var groups=[];
   Object.keys(NAMES).forEach(function(key){
     var g={key:key,name:NAMES[key],polys:[],hv:0,big:0};
@@ -62,8 +62,8 @@
     // name tag: grey line from the province to its label
     groups.forEach(function(g){if(g.hv<=.01)return;var a=g.hv,sl=SLOT[g.key],right=sl[0]==='r',ly=sl[1]*W;
       ctx.font='600 '+Math.max(11,Math.round(W*.032))+'px Eurostile,"Segoe UI",sans-serif';var tw=ctx.measureText(g.name).width,tx=sl[2]?sl[2]*W:right?W-6-tw:6;
-      var ex=sl[2]?tx+tw/2:right?tx-8:tx+tw+8,ey=sl[2]?ly+5:ly-4,an=edgePoint(g,ex,ey);   // line starts on the nearest edge of the land
-      if(sl[2])ex=Math.max(tx+6,Math.min(tx+tw-6,an[0]));
+      var ex=sl[2]?tx+tw*(sl[3]||.5):right?tx-8:tx+tw+8,ey=sl[2]?ly+5:ly-4,an=edgePoint(g,ex,ey);   // line starts on the nearest edge of the land
+      if(sl[2]&&!sl[3])ex=Math.max(tx+6,Math.min(tx+tw-6,an[0]));
       ctx.globalAlpha=fl*a;ctx.strokeStyle='#a3abb6';ctx.fillStyle='#a3abb6';ctx.lineWidth=1;
       var px=an[0]+(ex-an[0])*a,py=an[1]+(ey-an[1])*a;ctx.beginPath();ctx.moveTo(an[0],an[1]);ctx.lineTo(px,py);ctx.stroke();
       ctx.beginPath();ctx.arc(an[0],an[1],2.4,0,6.2832);ctx.fill();ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(g.name,tx,ly-4)});
