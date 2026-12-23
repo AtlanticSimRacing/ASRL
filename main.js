@@ -120,7 +120,9 @@
   };
   const holdY = () => { const g = geom(); return MOB() ? g.endY - innerHeight * 1.5 : g.endY; };   // phones: rest the cockpit pinned for a while before the page moves on
   const jump = y => scrollTo({ top: y, left: 0, behavior: 'instant' });
-  const setFrame = f => { if (vid.readyState >= 1) { try { vid.currentTime = f / FPS; } catch (e) {} } };
+  let pendF = null;     // a frame asked for before the video had loaded (e.g. refresh deep in the page): applied as soon as it can seek
+  const setFrame = f => { if (vid.readyState >= 1) { pendF = null; try { vid.currentTime = f / FPS; } catch (e) {} } else pendF = f; };
+  vid.addEventListener('loadedmetadata', () => { if (pendF !== null) setFrame(pendF); });
 
   const learnBtn = $('#learn');
   function update(pv) {
