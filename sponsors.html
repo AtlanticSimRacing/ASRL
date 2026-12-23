@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223k">
+<link rel="stylesheet" href="styles.css?v=20261223n">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -212,7 +212,7 @@
           <span class="hc-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span>
           <span class="hc-t">Custom Activations</span>
           <span class="hc-s">Built around your goals.</span>
-          <span class="hc-d"><span>Beyond graphics and shoutouts, we can design something special for your brand, built around your goals for the partnership and turning passive views into engaging moments.</span></span>
+          <span class="hc-d"><span>Beyond graphics and shoutouts, we can design something special for your brand, built around your goals for the partnership and turn passive views into engaging moments.</span></span>
           <span class="hc-plus" aria-hidden="true"></span>
         </button>
       </div>
@@ -234,9 +234,9 @@
         <div class="cs-box cs-give">
           <h4>What Moradness Contributed</h4>
           <ul>
-            <li>Custom pair of Moradness Aura Pro racing gloves</li>
-            <li>Gift cards for Aura Pro racing gloves</li>
-            <li>10% Community discount code</li>
+            <li>Custom Moradness apparel</li>
+            <li>Gift cards for Moradness apparel</li>
+            <li>Community discount code</li>
           </ul>
         </div>
         <div class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
@@ -282,8 +282,8 @@
       </div>
     </section>
     <section class="sp-demo sp-contact" id="sponsorForm" aria-label="Sponsor the ASRL">
-      <h3 class="sp-mh">Sponsor the ASRL</h3>
-      <p class="sp-ms">Tell us about your business and we will be in touch.</p>
+      <h3 class="sp-mh"><span class="sp-ico" role="img" aria-hidden="true"></span><span>Sponsor the ASRL</span></h3>
+      <p class="sp-ms">Tell us about your business and we will be in touch within 48 hours.</p>
       <div class="sp-stage" id="spStage">
       <form id="spForm" class="cform sp-cform" novalidate>
         <div class="field" data-req>
@@ -459,7 +459,7 @@ var gmax=0;[].forEach.call(box.querySelectorAll('.ag-row'),function(r){[].forEac
     seg.style.setProperty('--w',(x[1]/tot*100).toFixed(3));seg.style.setProperty('--g',3);seg.dataset.big=x[0]==='Male'?'1':'0';
     seg.style.setProperty('--c',x[0]==='Male'?'rgb(86,208,250)':'rgb(34,86,158)');seg.setAttribute('aria-label',bar.dataset.name+' '+x[0]+': '+x[1]+'%');
     seg.innerHTML='<span class="ag-lab">'+x[0]+'</span><span class="ag-pct">'+(x[0]==='Female'?'Female ':'')+x[1]+'%</span><span class="ag-tip"><b>'+x[0]+' &middot; '+x[1]+'%</b></span>';
-    function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(y){y.classList.toggle('sel',y===seg)});var ph='are '+x[0].toLowerCase();read.innerHTML='<b>'+bar.dataset.name+'</b>: '+x[1]+'% of '+bar.dataset.w+' '+ph;agShow(x[1],bar.dataset.w,ph)}
+    function on(){box.classList.add('hov');[].forEach.call(box.querySelectorAll('.ag-seg'),function(y){y.classList.toggle('sel',y===seg)});var ph='are '+x[0].toLowerCase();read.innerHTML='<b>'+bar.dataset.name+'</b>: '+x[1]+'% of '+bar.dataset.w+' '+ph;agShow(x[1],bar.dataset.w,'are <b>'+x[0].toLowerCase()+'</b>')}
     function off(){box.classList.remove('hov');seg.classList.remove('sel');read.textContent=def;agReset()}
     seg.addEventListener('mouseenter',on);seg.addEventListener('mouseleave',off);seg.addEventListener('focus',on);seg.addEventListener('blur',off);bar.appendChild(seg)})});
 [].forEach.call(box.querySelectorAll('.plat-tog button'),function(btn){btn.addEventListener('click',function(){
@@ -495,10 +495,15 @@ f.addEventListener('submit',async function(e){e.preventDefault();
   if(fd.get('_honey')){showThanks();return}
   var bad=[];[['spBiz',m.business],['spContact',m.contact]].forEach(function(p){var i=document.getElementById(p[0]),fl=i.parentNode;fl.classList.remove('bad');if(!p[1]){void fl.offsetWidth;fl.classList.add('bad');bad.push(i)}});
   if(bad.length){say('Please fill in the highlighted fields.','err');bad[0].focus();return}
-  btn.disabled=true;btn.textContent='Sending...';say('Sending...','');
-  var ok=await deliver(m);btn.disabled=false;btn.textContent='Send';
-  if(ok){say('');showThanks()}
-  else say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')});
+  btn.disabled=true;btn.textContent='Sending...';say('');
+  var job=deliver(m);                                  // delivery carries on in the background
+  await wait(reduce?300:650);
+  showThanks();
+  job.then(function(ok){if(ok)return;                  // could not send: bring the form back with their text intact
+    thanks.classList.remove('in');thanks.hidden=true;f.hidden=false;alt.hidden=false;f.classList.remove('out');alt.classList.remove('out');stage.style.height='';stage.classList.remove('lock');
+    btn.disabled=false;btn.textContent='Send';say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')});
+  return;
+});
 /* Become a Sponsor: glide to the form */
 var bec=document.getElementById('spBecome');if(bec)bec.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('sponsorForm');var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+y0-(parseFloat(getComputedStyle(t).scrollMarginTop)||0)),d=y1-y0;
   if(reduce||Math.abs(d)<2){scrollTo(0,y1)}else{var dur=Math.min(2200,Math.max(900,Math.abs(d)*.42)),t0=performance.now();
