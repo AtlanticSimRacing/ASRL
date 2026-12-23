@@ -269,7 +269,13 @@
   const setZoom = () => {};
   // ---- full-screen view: click a lit display to bring just its digital face up over the page ----
   const fs = $('#fs'), fsStage = $('#fsStage'); let fsOpen = false;
-  function closeFs() { if (!fsOpen) return; fsOpen = false; fs.hidden = true; fsStage.innerHTML = ''; if (spotWait) showSpot(); }
+  let fsT = 0;
+  const fsDone = () => { fsT = 0; fs.hidden = true; fs.classList.remove('closing'); fsStage.innerHTML = ''; if (spotWait) showSpot(); };
+  function closeFs() {                // fade and shrink the face back instead of cutting it out
+    if (!fsOpen) return; fsOpen = false;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fsDone(); return; }
+    fs.classList.add('closing'); clearTimeout(fsT); fsT = setTimeout(fsDone, 340);
+  }
   function openFs(i) {
     const r = scrs[i]; if (i === 0 || fsOpen || !cockpit.classList.contains('live') || (MOB() && !cockpit.classList.contains('fly')) || r.classList.contains('sw-off')) return;
     const uw = r.offsetWidth / fr.s, uh = r.offsetHeight / fr.s;
@@ -277,6 +283,7 @@
     const c = r.cloneNode(true);
     c.classList.add('on'); c.classList.remove('sw-off', 'boot'); c.removeAttribute('tabindex'); c.removeAttribute('data-i');
     c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    clearTimeout(fsT); fsT = 0; fs.classList.remove('closing');
     fsStage.innerHTML = ''; fsStage.style.setProperty('--cu', cu + 'px'); fsStage.appendChild(c);
     fs.hidden = false; fsOpen = true;
   }

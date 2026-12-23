@@ -1395,3 +1395,8 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 @media(prefers-reduced-motion:reduce){.cs-box{transition:none}.cs-box:hover{transform:none}}
 .cform textarea.grow{min-height:0;height:auto;resize:none;overflow:hidden;padding-top:14px;padding-bottom:14px}
 .sp-interest{flex-direction:column;flex-wrap:nowrap;gap:12px}
+.fs.closing{animation:fsbgOut .34s ease-in forwards;pointer-events:none}
+.fs.closing .scr{animation:fsout .34s cubic-bezier(.4,0,.7,.2) forwards}
+.fs.closing .fs-x{opacity:0;transition:opacity .2s}
+@keyframes fsbgOut{from{opacity:1}to{opacity:0}}
+@keyframes fsout{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:scale(.93,.86);filter:brightness(1.6)}}
