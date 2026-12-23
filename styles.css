@@ -1400,5 +1400,3 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .fs.closing .fs-x{opacity:0;transition:opacity .2s}
 @keyframes fsbgOut{from{opacity:1}to{opacity:0}}
 @keyframes fsout{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:scale(.93,.86);filter:brightness(1.6)}}
-#about .wrap{text-align:center}
-#about .lead{margin-left:auto;margin-right:auto;max-width:56ch}
