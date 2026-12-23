@@ -1476,3 +1476,12 @@ html.resume video#scene{visibility:hidden}
 
 /* let mouse/clicks reach YouTube's player so it hides its own centre icon on its normal timer */
 .tz-shield{pointer-events:auto}
+
+/* about: Meet the Crew */
+.cr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cr-card{padding:28px 22px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:center;transition:border-color .25s,box-shadow .3s,transform .25s,background .25s}
+.cr-card:hover{border-color:var(--cyan);background:rgba(56,206,252,.09);box-shadow:0 0 0 1px var(--cyan),0 0 34px rgba(56,206,252,.35);transform:translateY(-3px)}
+.cr-card h3{margin:0 0 8px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:1.25rem;color:#fff}
+.cr-card p{margin:0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+@media(max-width:1000px){.cr-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cr-grid{grid-template-columns:1fr}}
