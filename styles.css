@@ -1390,3 +1390,6 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-become:hover,.sp-become:focus-visible{transform:translateY(-2px);background:linear-gradient(180deg,#62deff,#38c6f6);color:#fff;box-shadow:0 10px 30px rgba(56,206,252,.45),0 0 0 3px rgba(255,255,255,.18);outline:none}
 #sponsorForm{scroll-margin-top:90px}
 .sp-contact .sp-cform[hidden],.sp-contact .sp-thanks[hidden],.sp-contact .sp-mailalt[hidden]{display:none}
+.cs-box{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s,border-color .3s,background .3s}
+@media(hover:hover){.cs-box:hover{transform:scale(1.015);border-color:rgba(56,206,252,.38);box-shadow:0 10px 28px rgba(0,0,0,.4)}}
+@media(prefers-reduced-motion:reduce){.cs-box{transition:none}.cs-box:hover{transform:none}}
