@@ -184,7 +184,7 @@
   layout();
 
   // ---- camera: follows the mouse a little once landed; hovering a screen zooms in on it ----
-  let settled = false, mw = 0, lastT = 0, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
+  let settled = false, mw = 0, mwT = 0, lastT = 0, shake = 0, focus = 0, zs = 1, landed = false, zoomI = -1, camRaf = 0, mx = 0, my = 0;
   let cx = 0, cy = 0, cs = 1, exitTween = null, calmT = 0, bxv = 0, byv = 0, snap = false;
   const camLoop = () => {
     camRaf = 0;
@@ -247,10 +247,11 @@
     const was = settled;
     const nowT = performance.now(), dtT = Math.min(60, nowT - (lastT || nowT)); lastT = nowT;
     // the view only starts following the mouse once the zoom has fully stopped: scale AND position at rest, and held there for a moment
-    const calm = landed && fcs >= .999 && Math.abs(cs - bsv) < .003 && (settled || (Math.abs(cx - bxv) < .5 && Math.abs(cy - byv) < .5));
+    const calm = landed && state === 'open' && lastPv >= PV_END - .005 && fcs >= .999 && Math.abs(cs - bsv) < .003 && (settled || (Math.abs(cx - bxv) < .5 && Math.abs(cy - byv) < .5));
     if (calm) { if (!calmT) calmT = nowT; } else calmT = 0;
-    settled = calm && nowT - calmT >= 600;
-    mw = settled ? Math.min(1, mw + dtT / 1200) : 0;
+    settled = calm && nowT - calmT >= 900;
+    mwT = settled ? Math.min(1, mwT + dtT / 2200) : 0;   // mouse-follow only starts after the zoom has completely stopped, then eases in slowly
+    mw = mwT * mwT * (3 - 2 * mwT);
     let jx = 0, jy = 0;
     if (state !== 'forward' && state !== 'open') shake = 0;
     if (shake > .01) { jx = (Math.random() - .5) * 2 * shake * .45; jy = (Math.random() - .5) * 2 * shake * .45; }
@@ -259,7 +260,7 @@
     nav.style.transform = shake > .01 ? `translate(${(-jx * .8).toFixed(1)}px,${(-jy * .8 + (Math.random() - .5) * shake * .3).toFixed(1)}px)` : '';
     world.style.setProperty('--cs', cs.toFixed(4));
     if (MOB()) world.style.setProperty('--vf', (Math.max(0, 1 - cs) * 130).toFixed(2) + '%');   // soft top/bottom edge when the final view is a touch zoomed out
-    if (flying || !idle || shake > .01 || settled !== was || (settled && mw < 1) || (calmT && !settled)) camRaf = requestAnimationFrame(camLoop);
+    if (flying || !idle || shake > .01 || settled !== was || (settled && mwT < 1) || (calmT && !settled)) camRaf = requestAnimationFrame(camLoop);
   };
   addEventListener('resize', () => { layout(); if (!camRaf) camRaf = requestAnimationFrame(camLoop); });
   addEventListener('pointermove', e => {
@@ -442,7 +443,7 @@
     const T1 = 600;                                    // screens + lights shut off first (no rumble), then the car rewinds
     let cut = false, rStarted = false;
     const useR = rLoaded && vidR.readyState >= 3;
-    closeFs(); resetSwitches(); cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; settled = false; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
+    closeFs(); resetSwitches(); cockpit.classList.add('off'); cockpit.classList.remove('live'); landed = false; settled = false; mwT = 0; zoomI = -1; shake = 0; focus = 0; nav.style.transform = '';
     if (!camRaf) camRaf = requestAnimationFrame(camLoop);
     const dur = (F_END - F_DOOR) / FPS / REV_SPEED * 1000;
     const tick = now => {
