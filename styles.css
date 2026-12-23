@@ -42,9 +42,9 @@ a{color:inherit;text-decoration:none}
   radial-gradient(900px 500px at 15% 10%,rgba(27,109,255,.12),transparent 70%),
   linear-gradient(#070a10,#05070b)}
 .scene{position:absolute;inset:0;width:100%;height:100%}
-video.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-events:none}
+video.scene,img.scene{object-fit:cover;object-position:50% 55%;background:#05070b;pointer-events:none}
 /* tall phone screens: show the whole frame (not a thin crop) and soften the top/bottom edges */
-@media (min-width:701px) and (max-aspect-ratio:9/10){video.scene{object-fit:contain;object-position:50% 50%;
+@media (min-width:701px) and (max-aspect-ratio:9/10){video.scene,img.scene{object-fit:contain;object-position:50% 50%;
   -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(5,7,11,.72),rgba(5,7,11,.18) 38%,rgba(5,7,11,.2) 60%,rgba(5,7,11,.78))}
 
@@ -1406,3 +1406,8 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 @media(max-width:800px){.about-grid{grid-template-columns:1fr}.about-pic{max-width:420px;width:100%}}
 .about-pic canvas{width:100%;height:100%;display:block}
 @media(min-width:801px){#about .about-txt .lead{max-width:none}#about .about-txt .lead+.lead{white-space:nowrap}}
+
+/* refresh inside the cockpit: show a still of the cockpit frame (no exterior flash) until the video has seeked */
+img.scene{display:none;pointer-events:none;background:#05070b}
+html.resume img.scene{display:block}
+html.resume video#scene{visibility:hidden}

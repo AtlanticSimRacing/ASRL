@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Atlantic Sim Racing League","alternateName":["ASRL","Atlantic Sim Racing"],"url":"https://atlanticsimracing.github.io/ASRL/"}</script>
 <link rel="preload" href="fonts/Eurostile-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222m">
+<link rel="stylesheet" href="styles.css?v=20261222n">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body>
@@ -69,6 +69,8 @@
       <div class="bg" aria-hidden="true"></div>
 
       <div class="world" id="world">
+      <img id="resumeStill" class="scene" alt="" aria-hidden="true" width="2560" height="1510">
+      <script>(function(){try{var r=sessionStorage.getItem('asrlRes');if(!r)return;var c=JSON.parse(r),d=document.documentElement,w=document.getElementById('world'),n=navigator.connection||{},s=innerWidth<=900||n.saveData||/2g/.test(n.effectiveType||'');d.classList.add('resume');document.getElementById('resumeStill').src=s?'cockpit-still-sd.jpg':'cockpit-still-hd.jpg';w.style.setProperty('--cs',c[0]);w.style.setProperty('--cx',c[1]+'px');w.style.setProperty('--cy',c[2]+'px');setTimeout(function(){d.classList.remove('resume')},3500)}catch(e){}})()</script>
       <video id="scene" class="scene" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <video id="sceneR" class="scene" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <!-- cockpit screens (positioned over the car's 3 displays in the final frame) -->
@@ -405,7 +407,7 @@
 
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true" aria-label="Screen"><button class="fs-x" type="button" aria-label="Close">&times;</button><div class="fs-stage" id="fsStage"></div></div>
 <script src="config.js?v=20261215f"></script>
-<script src="main.js?v=20261222f"></script>
+<script src="main.js?v=20261222g"></script>
   <script src="globe-data.js?v=20261218a" defer></script>
   <script src="about-map.js?v=20261222i" defer></script>
 <script src="subscribe.js?v=20261220n" defer></script>

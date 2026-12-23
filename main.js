@@ -492,6 +492,19 @@
   function setOpenInstant() { loadR(); state = 'open'; lock(false); setFrame(F_END); cockpit.classList.remove('off'); update(PV_OPEN); scrs.forEach(r => r.classList.remove('boot')); }
   // jump the camera straight to where it belongs (no ease-in): used when the page is reloaded inside the cockpit
   function snapCam() { snap = true; if (camRaf) { cancelAnimationFrame(camRaf); camRaf = 0; } camLoop(); snap = false; }
+  // reload inside the cockpit: keep the still of the cockpit up until the video has really seeked, then swap with no visible change
+  const rootEl = document.documentElement;
+  function endResume() { requestAnimationFrame(() => requestAnimationFrame(() => rootEl.classList.remove('resume'))); }
+  function whenSeeked() {
+    if (!rootEl.classList.contains('resume')) return;
+    const ok = () => vid.readyState >= 2 && !vid.seeking && Math.abs(vid.currentTime * FPS - F_END) < 1.5;
+    if (ok()) { endResume(); return; }
+    const h = () => { if (ok()) { vid.removeEventListener('seeked', h); vid.removeEventListener('loadeddata', h); endResume(); } };
+    vid.addEventListener('seeked', h); vid.addEventListener('loadeddata', h);
+  }
+  // remember the camera so the next load can paint the same view straight away
+  const saveRes = () => { try { sessionStorage.setItem('asrlRes', state === 'open' ? JSON.stringify([+cs.toFixed(4), +cx.toFixed(2), +cy.toFixed(2)]) : ''); } catch (e) {} };
+  addEventListener('pagehide', saveRes); addEventListener('beforeunload', saveRes);
 
   function toTop() {
     state = 'scrub'; lock(false);
@@ -510,7 +523,7 @@
       return;
     }
     target = clamp((scrollY - g.top) / g.scrub);
-    if (!ready) { if (scrollY >= g.top + g.scrub * .97) { setOpenInstant(); onScroll(); snapCam(); return; } }   // refreshed inside or past the cockpit: hold it exactly where it was instead of replaying the drive-in
+    if (!ready) { if (scrollY >= g.top + g.scrub * .97) { setOpenInstant(); onScroll(); snapCam(); whenSeeked(); return; } }   // refreshed inside or past the cockpit: hold it exactly where it was instead of replaying the drive-in
     else if (target >= .97) { startForward(); return; }
     if (!raf) raf = requestAnimationFrame(loop);
   }
@@ -570,7 +583,7 @@
   });
 
   onScroll();
-  const go = () => setTimeout(() => { ready = true; onScroll(); }, 300);
+  const go = () => setTimeout(() => { ready = true; onScroll(); if (state === 'scrub') rootEl.classList.remove('resume'); }, 300);
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 
   // testimonials carousel: endless loop, smooth arrow push, drag with momentum
