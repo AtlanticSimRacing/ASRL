@@ -1422,17 +1422,17 @@ html.resume video#scene{visibility:hidden}
 /* bigger Learn More in About Us */
 #about .ab-more .btn{padding:16px 38px;font-size:1.05rem;border-radius:999px}
 
-/* countdown in the top right of Get on the Grid */
-#garage .wrap{position:relative}
-.gcount{position:absolute;right:0;top:-6px;text-align:center;padding:12px 18px 10px;border-radius:16px;border:1px solid rgba(56,206,252,.4);background:linear-gradient(160deg,rgba(56,206,252,.12),rgba(20,70,140,.12)),rgba(4,10,20,.8);box-shadow:0 0 22px rgba(56,206,252,.16)}
-.gc-lab{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+/* countdown on the Winter Series line (no box) */
+.gh{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(22px,3vw,34px)}
+.gh .big{margin-bottom:0}
+.gcount{position:relative;text-align:center;flex:none}
+.gc-lab{position:absolute;left:0;right:0;bottom:calc(100% + 8px);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
 .gc-t{display:flex;gap:14px;justify-content:center}
 .gc-t>div{min-width:46px}
 .gc-t b{display:block;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(24px,2.6vw,34px);line-height:1;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(56,206,252,.45)}
 .gc-t i{display:block;font-style:normal;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:5px}
-.gc-d{display:block;margin-top:8px;font-size:11px;letter-spacing:.1em;color:var(--mute)}
 .gc-go b{font-size:20px;white-space:nowrap}
-@media(max-width:900px){.gcount{position:static;display:inline-block;margin:0 0 18px}}
+@media(max-width:900px){.gh{flex-direction:column;align-items:flex-start;gap:34px}.gcount{align-self:flex-start}.gc-lab{text-align:left}}
 
 /* official teaser player */
 #teaser{padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,4vw,44px)}
@@ -1448,3 +1448,15 @@ html.resume video#scene{visibility:hidden}
 .tz-play:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px}
 .tz-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 @media(max-width:600px){.tz-btn{width:64px;height:64px;margin:-32px 0 0 -32px}.tz-btn svg{width:28px;height:28px}.tz-player{border-radius:14px}}
+
+/* teaser: custom minimal controls that fade away quickly (YouTube's own bar/title are hidden behind a click shield) */
+.tz-shield{position:absolute;inset:0;z-index:2;background:transparent;border:0;padding:0;cursor:pointer}
+.tz-player.idle .tz-shield{cursor:none}
+.tz-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));transition:opacity .25s;opacity:1}
+.tz-player.idle:not(.paused) .tz-bar{opacity:0;pointer-events:none}
+.tz-bar button{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.tz-bar button:hover{background:rgba(255,255,255,.16)}
+.tz-bar svg{width:20px;height:20px;fill:currentColor}
+.tz-prog{flex:1;height:18px;display:flex;align-items:center;cursor:pointer}
+.tz-prog i{display:block;position:relative;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,.28)}
+.tz-prog i b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--cyan)}
