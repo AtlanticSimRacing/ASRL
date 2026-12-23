@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221sf2">
+<link rel="stylesheet" href="styles.css?v=20261221sf3">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -318,7 +318,7 @@
         <h4>Thank you for your interest!</h4>
         <p>A member of our team will reply to your sponsorship submission within 48 hours.</p>
       </div>
-      <p class="sp-mailalt" id="spMailAlt">Prefer email? <a href="mailto:AtlanticSimRacing@outlook.com">Email Atlantic Sim Racing</a></p>
+      <p class="sp-mailalt" id="spMailAlt">Prefer email? Email <a href="mailto:AtlanticSimRacing@outlook.com">Atlantic Sim Racing</a></p>
     </section>
     <p class="backhome"><a href="index.html">&larr; Back to home</a></p>
   </div>
@@ -480,6 +480,6 @@ f.addEventListener('submit',async function(e){e.preventDefault();
   btn.disabled=true;btn.textContent='Sending...';say('Sending...','');
   var ok=await deliver(m);btn.disabled=false;btn.textContent='Send';
   if(ok){f.hidden=true;alt.hidden=true;thanks.hidden=false;say('');thanks.focus({preventScroll:true})}
-  else say('Sorry, that didn\u2019t send. Your details are still here, so please try again, or email us at '+TO+'.','err')})})();</script>
+  else say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')})})();</script>
 </body>
 </html>
