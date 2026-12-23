@@ -2,14 +2,14 @@
    our own small controls (play, seek, mute, fullscreen) fade away after ~1.5s of no movement. */
 (function(){
   var box=document.getElementById('tzPlayer'),btn=document.getElementById('tzPlay');if(!box||!btn)return;
-  var fr,shield,bar,pp,prog,fill,mu,fs,state=-1,dur=0,cur=0,muted=false,idleT=0,hs=0,ready=false;
+  var fr,shield,bar,pp,prog,fill,mu,fs,state=-1,dur=0,cur=0,muted=false,idleT=0,hs=0,ready=false,started=false;
   var I={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>',
     vol:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
     mute:'<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.2l2.5 2.5zM19 12a7 7 0 0 1-.9 3.4l1.5 1.5A9 9 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1A7 7 0 0 1 19 12zM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.3a7 7 0 0 1-2.3 1.2v2.1a9 9 0 0 0 3.6-1.8l2.1 2.1 1.3-1.3L4.3 3zM12 4 9.9 6.1 12 8.2z"/></svg>',
     full:'<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"/></svg>'};
   function cmd(f,a){try{fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}}
   function paint(){
-    if(state===1)box.classList.add('live');box.classList.toggle('ended',state===0);var playing=state===1||state===3;box.classList.toggle('paused',!playing);
+    if(state===1&&!started){started=true;cmd('mute');setTimeout(function(){cmd('seekTo',[0,true]);cmd('unMute');muted=false;box.classList.add('live');paint()},1200)}box.classList.toggle('ended',state===0);var playing=state===1||state===3;box.classList.toggle('paused',!playing);
     pp.innerHTML=playing?I.pause:I.play;pp.setAttribute('aria-label',playing?'Pause':'Play');
     mu.innerHTML=muted?I.mute:I.vol;mu.setAttribute('aria-label',muted?'Unmute':'Mute');
     fill.style.width=(dur?Math.min(100,cur/dur*100):0)+'%';
@@ -33,7 +33,7 @@
     mu=document.createElement('button');mu.type='button';
     fs=document.createElement('button');fs.type='button';fs.innerHTML=I.full;fs.setAttribute('aria-label','Fullscreen');
     bar.appendChild(pp);bar.appendChild(prog);bar.appendChild(mu);if(box.requestFullscreen||box.webkitRequestFullscreen)bar.appendChild(fs);
-    btn.className='tz-poster';btn.setAttribute('aria-label','Replay');btn.onclick=null;box.insertBefore(fr,btn);box.insertBefore(shield,btn);box.insertBefore(bar,btn);box.classList.add('playing');setTimeout(function(){box.classList.add('live')},6000);
+    btn.className='tz-poster';btn.setAttribute('aria-label','Replay');btn.onclick=null;box.insertBefore(fr,btn);box.insertBefore(shield,btn);box.insertBefore(bar,btn);box.classList.add('playing');setTimeout(function(){if(!started)box.classList.add('live')},6000);
     state=3;paint();wake();
     window.addEventListener('message',msg);
     fr.addEventListener('load',function(){var n=0;hs=setInterval(function(){try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'tz',channel:'widget'}),'*')}catch(e){}if(ready||++n>20)clearInterval(hs)},400)});
