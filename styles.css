@@ -1498,3 +1498,11 @@ html.resume video#scene{visibility:hidden}
 /* contact form title carries the hand-heart */
 .sp-contact .sp-mh{display:flex;align-items:center;justify-content:center;gap:.45em}
 .sp-contact .sp-mh .sp-ico{height:.95em}
+
+/* sponsor form thank-you: details fade, then the box eases to its new height in one move */
+.sp-contact .sp-ms,.sp-mailalt{transition:opacity .3s ease,max-height .7s cubic-bezier(.22,1,.36,1),margin .7s cubic-bezier(.22,1,.36,1)}
+.sp-contact .sp-ms.fade,.sp-mailalt.fade{opacity:0}
+.sp-contact .sp-ms.fold,.sp-mailalt.fold{max-height:0!important;margin-top:0!important;margin-bottom:0!important;overflow:hidden}
+.sp-stage{transition:height .7s cubic-bezier(.22,1,.36,1),padding-top .7s cubic-bezier(.22,1,.36,1)}
+.sp-stage.done{padding-top:20px}
+.sp-contact .sp-ms[hidden]{display:none}

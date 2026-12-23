@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223n">
+<link rel="stylesheet" href="styles.css?v=20261223o">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -484,12 +484,19 @@ async function post(m){var r=await fetch('https://formsubmit.co/ajax/'+TO,{metho
   body:JSON.stringify({business:m.business,contact:m.contact,website:m.website||'(not given)',name:m.name||'(not given)',interested_in:m.interest.length?m.interest.join(', '):'(none selected)',message:m.message||'(none)',_subject:'Sponsor Submission',_template:'table',_captcha:'false'})});
   var d=await r.json().catch(function(){return{}});if(!r.ok||!(d.success===true||d.success==='true'))throw new Error('send failed')}
 async function deliver(m){for(var i=0;i<2;i++){try{await post(m);return true}catch(e){if(i===0)await wait(2500)}}return false}
+var desc=document.querySelector('#sponsorForm .sp-ms');
+function pin(e){e.style.maxHeight=e.offsetHeight+'px'}
+function unfold(){[desc,alt].forEach(function(e){e.classList.remove('fade','fold');e.style.maxHeight=''});stage.classList.remove('done')}
 async function showThanks(){
-  if(reduce){f.hidden=true;alt.hidden=true;thanks.hidden=false;thanks.classList.add('in');return}
-  var h0=stage.offsetHeight;stage.style.height=h0+'px';stage.classList.add('lock');f.classList.add('out');alt.classList.add('out');
-  await wait(380);f.hidden=true;thanks.hidden=false;var h1=thanks.offsetHeight;
-  stage.style.height=h1+'px';void thanks.offsetWidth;thanks.classList.add('in');
-  await wait(700);alt.hidden=true;stage.style.height='';stage.classList.remove('lock')}
+  if(reduce){f.hidden=true;alt.hidden=true;desc.hidden=true;thanks.hidden=false;thanks.classList.add('in');return}
+  var h0=stage.offsetHeight;stage.style.height=h0+'px';stage.classList.add('lock');
+  pin(desc);pin(alt);void stage.offsetWidth;
+  f.classList.add('out');desc.classList.add('fade');alt.classList.add('fade');           // 1) everything but the title fades
+  await wait(320);
+  f.hidden=true;thanks.hidden=false;var h1=thanks.offsetHeight+20;
+  stage.classList.add('done');stage.style.height=h1+'px';desc.classList.add('fold');alt.classList.add('fold');   // 2) the page settles in one smooth move
+  void thanks.offsetWidth;thanks.classList.add('in');
+  await wait(750);stage.style.height='';stage.classList.remove('lock')}
 f.addEventListener('submit',async function(e){e.preventDefault();
   var fd=new FormData(f),m={business:(fd.get('business')||'').trim(),contact:(fd.get('contact')||'').trim(),website:norm(fd.get('website')||''),name:(fd.get('name')||'').trim(),interest:fd.getAll('interest'),message:(fd.get('message')||'').trim()};
   if(fd.get('_honey')){showThanks();return}
@@ -500,7 +507,7 @@ f.addEventListener('submit',async function(e){e.preventDefault();
   await wait(reduce?300:650);
   showThanks();
   job.then(function(ok){if(ok)return;                  // could not send: bring the form back with their text intact
-    thanks.classList.remove('in');thanks.hidden=true;f.hidden=false;alt.hidden=false;f.classList.remove('out');alt.classList.remove('out');stage.style.height='';stage.classList.remove('lock');
+    thanks.classList.remove('in');thanks.hidden=true;f.hidden=false;alt.hidden=false;desc.hidden=false;f.classList.remove('out');unfold();stage.style.height='';stage.classList.remove('lock');
     btn.disabled=false;btn.textContent='Send';say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')});
   return;
 });
