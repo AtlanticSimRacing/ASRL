@@ -1512,3 +1512,7 @@ html.resume video#scene{visibility:hidden}
 .sp-metrics,#spAges,#howHelp,#caseStudy,#sponsorForm{margin-top:0;margin-bottom:0}
 #spAges,#howHelp,#caseStudy,#sponsorForm{margin-top:clamp(32px,5vw,48px)}
 #sponsorForm{margin-bottom:clamp(48px,7vw,84px)}
+
+/* Become a Sponsor matches the Join Us button: solid cyan, dark text, white text on hover */
+.sp-become{background:var(--cyan);color:#001018;text-shadow:none;box-shadow:0 8px 24px rgba(56,206,252,.22)}
+.sp-become:hover,.sp-become:focus-visible{background:var(--cyan);color:#fff;text-shadow:none;box-shadow:0 0 22px rgba(56,206,252,.7),0 0 48px rgba(56,206,252,.35)}
