@@ -1340,3 +1340,4 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .cs-proof.cs-two figure:nth-child(2) img{object-position:50% 50%}
 .cs-proof.cs-two img{aspect-ratio:5/4}
 .cs-proof.cs-two figure:nth-child(1) img{object-position:30% 50%}
+.hc-cta .btn:hover,.hc-cta .btn:focus-visible{color:#e8edf2;border-color:rgba(255,255,255,.4);box-shadow:0 0 10px rgba(255,255,255,.12);text-shadow:none}
