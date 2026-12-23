@@ -36,7 +36,7 @@
     if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
     var u;try{u=new URL(a.href,location.href)}catch(_){return}
     if(u.protocol!==location.protocol||u.host!==location.host)return;
-    var same=u.pathname.replace(/index\.html$/,'')===location.pathname.replace(/index\.html$/,'');
+    var nrm=function(p){return p.replace(/index\.html$/,'').replace(/\.html$/,'').replace(/\/$/,'')},same=nrm(u.pathname)===nrm(location.pathname);
     if(same&&u.hash)return;                     /* in-page anchor: normal scroll */
     if(same&&u.search===location.search){        /* logo on the home page: back to the very start */
       e.preventDefault();
