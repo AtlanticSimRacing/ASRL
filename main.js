@@ -508,7 +508,7 @@
       return;
     }
     target = clamp((scrollY - g.top) / g.scrub);
-    if (!ready) { if (scrollY > g.endY + 2) { setOpenInstant(); return; } }
+    if (!ready) { if (scrollY >= g.top + g.scrub * .97) { setOpenInstant(); onScroll(); return; } }   // refreshed inside or past the cockpit: hold it exactly where it was instead of replaying the drive-in
     else if (target >= .97) { startForward(); return; }
     if (!raf) raf = requestAnimationFrame(loop);
   }
