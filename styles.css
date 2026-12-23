@@ -1491,3 +1491,7 @@ html.resume video#scene{visibility:hidden}
 @media(max-width:820px){#partners .sp-grid{grid-template-columns:1fr;max-width:315px;margin:0 auto}}
 #partners .sp-grid{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:900px;margin-left:auto;margin-right:auto;gap:18px}
 @media(max-width:820px){#partners .sp-grid{grid-template-columns:1fr;max-width:315px}}
+
+/* Become a Sponsor: grey until hovered, then white with a soft glow */
+.sp-become{background:#7d8590;color:#0b0d12;text-shadow:none;box-shadow:none;transition:transform .25s,box-shadow .3s,background .25s,color .25s}
+.sp-become:hover,.sp-become:focus-visible{background:#fff;color:#0b0d12;text-shadow:none;transform:translateY(-2px);box-shadow:0 0 22px rgba(255,255,255,.55),0 0 46px rgba(255,255,255,.22);outline:none}

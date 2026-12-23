@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261223j">
+<link rel="stylesheet" href="styles.css?v=20261223k">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -500,6 +500,9 @@ f.addEventListener('submit',async function(e){e.preventDefault();
   if(ok){say('');showThanks()}
   else say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')});
 /* Become a Sponsor: glide to the form */
-var bec=document.getElementById('spBecome');if(bec)bec.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('sponsorForm');t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(function(){var i=document.getElementById('spBiz');if(i&&!f.hidden)i.focus({preventScroll:true})},reduce?0:700)})})();</script>
+var bec=document.getElementById('spBecome');if(bec)bec.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('sponsorForm');var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+y0-(parseFloat(getComputedStyle(t).scrollMarginTop)||0)),d=y1-y0;
+  if(reduce||Math.abs(d)<2){scrollTo(0,y1)}else{var dur=Math.min(2200,Math.max(900,Math.abs(d)*.42)),t0=performance.now();
+    document.documentElement.style.scrollBehavior='auto';
+    (function step(n){var k=Math.min(1,(n-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+d*e);if(k<1)requestAnimationFrame(step);else document.documentElement.style.scrollBehavior=''})(t0)};setTimeout(function(){var i=document.getElementById('spBiz');if(i&&!f.hidden)i.focus({preventScroll:true})},reduce?0:700)})})();</script>
 </body>
 </html>
