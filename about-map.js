@@ -7,7 +7,7 @@
   var KX=Math.cos(47*RAD),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   var NAMES={nl:'Newfoundland and Labrador',nb:'New Brunswick',ns:'Nova Scotia',pe:'Prince Edward Island'};
   // label slots: side to put the name on, and its height (fraction of the canvas)
-  var SLOT={nl:['r',.06],nb:['l',.45,.016,.28],pe:['l',.60,.255],ns:['l',.955]};
+  var SLOT={nl:['r',.06],nb:['l',.45,.016,.28],pe:['l',.60,.255],ns:['b']};
   var groups=[];
   Object.keys(NAMES).forEach(function(key){
     var g={key:key,name:NAMES[key],polys:[],hv:0,big:0};
@@ -60,7 +60,12 @@
     ctx.restore();
     ctx.shadowColor='#38cefc';ctx.shadowBlur=9;ctx.strokeStyle='rgba(120,225,255,.95)';ctx.lineWidth=1.25;each(H,function(){ctx.stroke()});ctx.shadowBlur=0;
     // name tag: grey line from the province to its label
-    groups.forEach(function(g){if(g.hv<=.01)return;var a=g.hv,sl=SLOT[g.key],right=sl[0]==='r',ly=sl[1]*W;
+    groups.forEach(function(g){if(g.hv<=.01)return;var a=g.hv,sl=SLOT[g.key];
+      if(sl[0]==='b'){   // label hangs at the end of a line that drops straight down from the land
+        ctx.font='600 '+Math.max(11,Math.round(W*.032))+'px Eurostile,"Segoe UI",sans-serif';var w2=ctx.measureText(g.name).width,e2=edgePoint(g,W*.3,W),ey2=Math.min(e2[1]+W*.085,W-16),tx2=Math.max(4,Math.min(W-4-w2,e2[0]-w2/2));
+        ctx.globalAlpha=fl*a;ctx.strokeStyle='#a3abb6';ctx.fillStyle='#a3abb6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(e2[0],e2[1]);ctx.lineTo(e2[0],e2[1]+(ey2-e2[1])*a);ctx.stroke();
+        ctx.beginPath();ctx.arc(e2[0],e2[1],2.4,0,6.2832);ctx.fill();ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(g.name,tx2,ey2+9);return}
+      var right=sl[0]==='r',ly=sl[1]*W;
       ctx.font='600 '+Math.max(11,Math.round(W*.032))+'px Eurostile,"Segoe UI",sans-serif';var tw=ctx.measureText(g.name).width,tx=sl[2]?sl[2]*W:right?W-6-tw:6;
       var ex=sl[2]?tx+tw*(sl[3]||.5):right?tx-8:tx+tw+8,ey=sl[2]?ly+5:ly-4,an=edgePoint(g,ex,ey);   // line starts on the nearest edge of the land
       if(sl[2]&&!sl[3])ex=Math.max(tx+6,Math.min(tx+tw-6,an[0]));

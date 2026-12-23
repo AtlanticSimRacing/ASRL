@@ -1418,5 +1418,6 @@ html.resume video#scene{visibility:hidden}
 #reviews{padding-bottom:clamp(20px,4vw,44px)}
 /* round buttons in capitals */
 .trk .t-strip .g-tab{text-transform:uppercase}
-/* Get on the Grid title + subtitle line up with the other sections (the cards below may still hang wider) */
-#garage .eyebrow,#garage .big{margin-left:max(0px,calc((100% - 1080px)/2))}
+
+/* bigger Learn More in About Us */
+#about .ab-more .btn{padding:16px 38px;font-size:1.05rem;border-radius:999px}
