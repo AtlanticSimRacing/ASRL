@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221hc11">
+<link rel="stylesheet" href="styles.css?v=20261221sf2">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -223,7 +223,7 @@
         <img src="sponsor-moradness.png" alt="Moradness" loading="lazy">
         <div>
           <h3>Moradness</h3>
-          <p>Past Partner | ASRL Fall Series Powered by Moradness</p>
+          <p>Past Partner | The Fall Series Powered by Moradness</p>
         </div>
         <a class="btn primary sp-link" href="https://moradness.com/" target="_blank" rel="noopener">Visit Moradness</a>
       </header>
@@ -279,6 +279,46 @@
           <figcaption><b>Race promo</b>Moradness logo featured on the race promotion poster</figcaption>
         </figure>
       </div>
+    </section>
+    <section class="sp-demo sp-contact" id="sponsorForm" aria-label="Sponsor the ASRL">
+      <h3 class="sp-mh">Sponsor the ASRL</h3>
+      <p class="sp-ms">Tell us about your business and we will be in touch.</p>
+      <form id="spForm" class="cform sp-cform" novalidate>
+        <div class="field">
+          <label for="spBiz">Business Name</label>
+          <input id="spBiz" name="business" type="text" autocomplete="organization" required maxlength="160">
+        </div>
+        <div class="field">
+          <label for="spWeb">Website</label>
+          <input id="spWeb" name="website" type="text" inputmode="url" autocomplete="url" placeholder="https://" maxlength="200">
+        </div>
+        <fieldset class="sp-interest">
+          <legend>Interested in</legend>
+          <label class="subchk sp-chk"><input type="checkbox" id="spI1" name="interest" value="Product sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Product sponsorship</span></label>
+          <label class="subchk sp-chk"><input type="checkbox" id="spI2" name="interest" value="Seasonal sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Seasonal sponsorship</span></label>
+          <label class="subchk sp-chk"><input type="checkbox" id="spI3" name="interest" value="Yearly sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Yearly sponsorship</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="spName">Your Name</label>
+          <input id="spName" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="spContact">Contact Info</label>
+          <input id="spContact" name="contact" type="text" autocomplete="email" required maxlength="160">
+        </div>
+        <div class="field">
+          <label for="spMsg">Message (optional)</label>
+          <textarea id="spMsg" name="message" rows="5" maxlength="5000"></textarea>
+        </div>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" id="spSend" type="submit">Send</button>
+        <p class="fstatus" id="spStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="sp-thanks" id="spThanks" hidden tabindex="-1">
+        <h4>Thank you for your interest!</h4>
+        <p>A member of our team will reply to your sponsorship submission within 48 hours.</p>
+      </div>
+      <p class="sp-mailalt" id="spMailAlt">Prefer email? <a href="mailto:AtlanticSimRacing@outlook.com">Email Atlantic Sim Racing</a></p>
     </section>
     <p class="backhome"><a href="index.html">&larr; Back to home</a></p>
   </div>
@@ -424,5 +464,22 @@ function go(){box.classList.add('go')}
 if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.3}).observe(box);else go()})();</script>
 <script>/* How can we help: tap a box to expand */
 (function(){[].forEach.call(document.querySelectorAll('.hc-card'),function(c){c.addEventListener('click',function(){var o=c.getAttribute('aria-expanded')==='true';c.setAttribute('aria-expanded',String(!o))})})})();</script>
+<script>/* sponsor submission form: same email service as the contact page, subject "Sponsor Submission" */
+(function(){var TO='AtlanticSimRacing@outlook.com',f=document.getElementById('spForm');if(!f)return;
+var out=document.getElementById('spStatus'),btn=document.getElementById('spSend'),thanks=document.getElementById('spThanks'),alt=document.getElementById('spMailAlt');
+function say(m,k){out.textContent=m;out.className='fstatus '+(k||'')}
+async function post(m){var r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({business:m.business,website:m.website||'(not given)',interested_in:m.interest.join(', '),name:m.name,contact:m.contact,message:m.message||'(none)',_subject:'Sponsor Submission',_template:'table',_captcha:'false'})});
+  var d=await r.json().catch(function(){return{}});if(!r.ok||!(d.success===true||d.success==='true'))throw new Error('send failed')}
+async function deliver(m){for(var i=0;i<2;i++){try{await post(m);return true}catch(e){if(i===0)await new Promise(function(r){setTimeout(r,2500)})}}return false}
+f.addEventListener('submit',async function(e){e.preventDefault();
+  var fd=new FormData(f),m={business:(fd.get('business')||'').trim(),website:(fd.get('website')||'').trim(),interest:fd.getAll('interest'),name:(fd.get('name')||'').trim(),contact:(fd.get('contact')||'').trim(),message:(fd.get('message')||'').trim()};
+  if(fd.get('_honey')){f.hidden=true;thanks.hidden=false;alt.hidden=true;return}
+  if(!m.business||!m.name||!m.contact){say('Please fill in your business name, your name and your contact info.','err');return}
+  if(!m.interest.length){say('Please choose at least one type of sponsorship you are interested in.','err');return}
+  btn.disabled=true;btn.textContent='Sending...';say('Sending...','');
+  var ok=await deliver(m);btn.disabled=false;btn.textContent='Send';
+  if(ok){f.hidden=true;alt.hidden=true;thanks.hidden=false;say('');thanks.focus({preventScroll:true})}
+  else say('Sorry, that didn\u2019t send. Your details are still here, so please try again, or email us at '+TO+'.','err')})})();</script>
 </body>
 </html>

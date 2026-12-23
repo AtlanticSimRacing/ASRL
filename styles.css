@@ -1341,3 +1341,17 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .cs-proof.cs-two img{aspect-ratio:5/4}
 .cs-proof.cs-two figure:nth-child(1) img{object-position:30% 50%}
 .hc-cta .btn:hover,.hc-cta .btn:focus-visible{color:#e8edf2;border-color:rgba(255,255,255,.4);box-shadow:0 0 10px rgba(255,255,255,.12);text-shadow:none}
+.sp-contact{text-align:center}
+.sp-contact .sp-ms{max-width:520px;margin:6px auto 0}
+.sp-cform{margin-top:clamp(20px,3vw,30px);text-align:left;max-width:640px;margin-left:auto;margin-right:auto}
+.sp-interest{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.sp-interest legend{padding:0;margin-bottom:12px;font-family:var(--font-ui);font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.sp-contact .subchk{flex:none;justify-content:flex-start;padding:0;margin:0;font-size:15px;color:var(--fg);gap:12px}
+.sp-contact .sp-cform .btn{align-self:flex-start}
+.sp-thanks{margin:clamp(22px,3vw,32px) auto 0;max-width:560px;padding:clamp(22px,3vw,32px);border:1px solid rgba(56,206,252,.4);border-radius:18px;background:rgba(56,206,252,.06);outline:none}
+.sp-thanks[hidden],.sp-cform[hidden],.sp-mailalt[hidden]{display:none}
+.sp-thanks h4{margin:0 0 8px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(20px,3vw,26px);color:#fff}
+.sp-thanks p{margin:0;font-size:15px;line-height:1.6;color:#c4ccd6}
+.sp-mailalt{margin:clamp(22px,3vw,30px) 0 0;font-size:14px;color:#8a94a1}
+.sp-mailalt a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.sp-mailalt a:hover{color:#fff}
