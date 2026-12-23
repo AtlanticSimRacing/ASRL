@@ -15,7 +15,7 @@
 <meta name="description" content="The sponsors supporting Atlantic Sim Racing.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261221sf3">
+<link rel="stylesheet" href="styles.css?v=20261221sf5">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-sponsors">
@@ -57,6 +57,7 @@
     <h1 class="big sp-title"><span class="sp-ico" role="img" aria-hidden="true"></span><span>Sponsor the ASRL</span></h1>
     <div class="sp-new">
       <p class="sp-sub sp-orig">Put your business in front of <span class="sp-rot" id="spRot" aria-live="polite">sim racers</span></p>
+      <div class="sp-become-wrap"><a class="btn sp-become" href="#sponsorForm" id="spBecome">Become a Sponsor</a></div>
       <div class="sp-hero" id="spHero">
         <div class="sh sh-map" tabindex="0"><b data-n="4">4</b><span class="sl"><i class="l1">Provinces</i><i class="l2">Atlantic Provinces</i></span></div>
         <div class="sh sh-live" tabindex="0"><b data-n="290" id="liveMembers">290</b><span class="sl"><i class="l1">Members</i><i class="l2">Discord Members</i></span><span class="sh-on" id="liveOnline" hidden></span></div>
@@ -283,40 +284,45 @@
     <section class="sp-demo sp-contact" id="sponsorForm" aria-label="Sponsor the ASRL">
       <h3 class="sp-mh">Sponsor the ASRL</h3>
       <p class="sp-ms">Tell us about your business and we will be in touch.</p>
+      <div class="sp-stage" id="spStage">
       <form id="spForm" class="cform sp-cform" novalidate>
-        <div class="field">
+        <div class="field" data-req>
           <label for="spBiz">Business Name</label>
           <input id="spBiz" name="business" type="text" autocomplete="organization" required maxlength="160">
         </div>
-        <div class="field">
-          <label for="spWeb">Website</label>
-          <input id="spWeb" name="website" type="text" inputmode="url" autocomplete="url" placeholder="https://" maxlength="200">
-        </div>
-        <fieldset class="sp-interest">
-          <legend>Interested in</legend>
-          <label class="subchk sp-chk"><input type="checkbox" id="spI1" name="interest" value="Product sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Product sponsorship</span></label>
-          <label class="subchk sp-chk"><input type="checkbox" id="spI2" name="interest" value="Seasonal sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Seasonal sponsorship</span></label>
-          <label class="subchk sp-chk"><input type="checkbox" id="spI3" name="interest" value="Yearly sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Yearly sponsorship</span></label>
-        </fieldset>
-        <div class="field">
-          <label for="spName">Your Name</label>
-          <input id="spName" name="name" type="text" autocomplete="name" required maxlength="120">
-        </div>
-        <div class="field">
+        <div class="field" data-req>
           <label for="spContact">Contact Info</label>
           <input id="spContact" name="contact" type="text" autocomplete="email" required maxlength="160">
         </div>
         <div class="field">
-          <label for="spMsg">Message (optional)</label>
-          <textarea id="spMsg" name="message" rows="5" maxlength="5000"></textarea>
+          <label for="spWeb">Website <em>(Optional)</em></label>
+          <input id="spWeb" name="website" type="text" inputmode="url" autocomplete="url" placeholder="https://" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="spName">Your Name <em>(Optional)</em></label>
+          <input id="spName" name="name" type="text" autocomplete="name" maxlength="120">
+        </div>
+        <fieldset class="sp-interest">
+          <legend>Interested in <em>(Optional)</em></legend>
+          <label class="subchk sp-chk"><input type="checkbox" id="spI1" name="interest" value="Product sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Product sponsorship</span></label>
+          <label class="subchk sp-chk"><input type="checkbox" id="spI2" name="interest" value="Seasonal sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Seasonal sponsorship</span></label>
+          <label class="subchk sp-chk"><input type="checkbox" id="spI3" name="interest" value="Yearly sponsorship"><i class="cbox" aria-hidden="true"><svg viewBox="0 0 40 40"><path class="m1" pathLength="20" d="M11.2 20.6 L17.4 26.8 L29.8 12.6"/></svg></i><span>Yearly sponsorship</span></label>
+        </fieldset>
+        <div class="field sp-full">
+          <label for="spMsg">Message <em>(Optional)</em></label>
+          <textarea id="spMsg" name="message" rows="2" maxlength="5000"></textarea>
         </div>
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn primary" id="spSend" type="submit">Send</button>
-        <p class="fstatus" id="spStatus" role="status" aria-live="polite"></p>
+        <div class="sp-actions">
+          <button class="btn primary" id="spSend" type="submit">Send</button>
+          <p class="fstatus" id="spStatus" role="status" aria-live="polite"></p>
+        </div>
       </form>
       <div class="sp-thanks" id="spThanks" hidden tabindex="-1">
+        <svg class="sp-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" pathLength="1"/><path d="M15 27 L23 35 L38 18" pathLength="1"/></svg>
         <h4>Thank you for your interest!</h4>
         <p>A member of our team will reply to your sponsorship submission within 48 hours.</p>
+      </div>
       </div>
       <p class="sp-mailalt" id="spMailAlt">Prefer email? Email <a href="mailto:AtlanticSimRacing@outlook.com">Atlantic Sim Racing</a></p>
     </section>
@@ -466,20 +472,34 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e[
 (function(){[].forEach.call(document.querySelectorAll('.hc-card'),function(c){c.addEventListener('click',function(){var o=c.getAttribute('aria-expanded')==='true';c.setAttribute('aria-expanded',String(!o))})})})();</script>
 <script>/* sponsor submission form: same email service as the contact page, subject "Sponsor Submission" */
 (function(){var TO='AtlanticSimRacing@outlook.com',f=document.getElementById('spForm');if(!f)return;
-var out=document.getElementById('spStatus'),btn=document.getElementById('spSend'),thanks=document.getElementById('spThanks'),alt=document.getElementById('spMailAlt');
+var out=document.getElementById('spStatus'),btn=document.getElementById('spSend'),thanks=document.getElementById('spThanks'),alt=document.getElementById('spMailAlt'),stage=document.getElementById('spStage'),ta=document.getElementById('spMsg'),
+    reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function say(m,k){out.textContent=m;out.className='fstatus '+(k||'')}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function grow(){ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'}
+ta.addEventListener('input',grow);grow();
+[].forEach.call(f.querySelectorAll('.field[data-req] input'),function(i){i.addEventListener('input',function(){i.parentNode.classList.remove('bad');if(!f.querySelector('.field.bad'))say('')})});
+function norm(u){u=u.trim();return u&&!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)?'https://'+u:u}
 async function post(m){var r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify({business:m.business,website:m.website||'(not given)',interested_in:m.interest.join(', '),name:m.name,contact:m.contact,message:m.message||'(none)',_subject:'Sponsor Submission',_template:'table',_captcha:'false'})});
+  body:JSON.stringify({business:m.business,contact:m.contact,website:m.website||'(not given)',name:m.name||'(not given)',interested_in:m.interest.length?m.interest.join(', '):'(none selected)',message:m.message||'(none)',_subject:'Sponsor Submission',_template:'table',_captcha:'false'})});
   var d=await r.json().catch(function(){return{}});if(!r.ok||!(d.success===true||d.success==='true'))throw new Error('send failed')}
-async function deliver(m){for(var i=0;i<2;i++){try{await post(m);return true}catch(e){if(i===0)await new Promise(function(r){setTimeout(r,2500)})}}return false}
+async function deliver(m){for(var i=0;i<2;i++){try{await post(m);return true}catch(e){if(i===0)await wait(2500)}}return false}
+async function showThanks(){
+  if(reduce){f.hidden=true;alt.hidden=true;thanks.hidden=false;thanks.classList.add('in');return}
+  var h0=stage.offsetHeight;stage.style.height=h0+'px';stage.classList.add('lock');f.classList.add('out');alt.classList.add('out');
+  await wait(380);f.hidden=true;thanks.hidden=false;var h1=thanks.offsetHeight;
+  stage.style.height=h1+'px';void thanks.offsetWidth;thanks.classList.add('in');
+  await wait(700);alt.hidden=true;stage.style.height='';stage.classList.remove('lock')}
 f.addEventListener('submit',async function(e){e.preventDefault();
-  var fd=new FormData(f),m={business:(fd.get('business')||'').trim(),website:(fd.get('website')||'').trim(),interest:fd.getAll('interest'),name:(fd.get('name')||'').trim(),contact:(fd.get('contact')||'').trim(),message:(fd.get('message')||'').trim()};
-  if(fd.get('_honey')){f.hidden=true;thanks.hidden=false;alt.hidden=true;return}
-  if(!m.business||!m.name||!m.contact){say('Please fill in your business name, your name and your contact info.','err');return}
-  if(!m.interest.length){say('Please choose at least one type of sponsorship you are interested in.','err');return}
+  var fd=new FormData(f),m={business:(fd.get('business')||'').trim(),contact:(fd.get('contact')||'').trim(),website:norm(fd.get('website')||''),name:(fd.get('name')||'').trim(),interest:fd.getAll('interest'),message:(fd.get('message')||'').trim()};
+  if(fd.get('_honey')){showThanks();return}
+  var bad=[];[['spBiz',m.business],['spContact',m.contact]].forEach(function(p){var i=document.getElementById(p[0]),fl=i.parentNode;fl.classList.remove('bad');if(!p[1]){void fl.offsetWidth;fl.classList.add('bad');bad.push(i)}});
+  if(bad.length){say('Please fill in the highlighted fields.','err');bad[0].focus();return}
   btn.disabled=true;btn.textContent='Sending...';say('Sending...','');
   var ok=await deliver(m);btn.disabled=false;btn.textContent='Send';
-  if(ok){f.hidden=true;alt.hidden=true;thanks.hidden=false;say('');thanks.focus({preventScroll:true})}
-  else say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')})})();</script>
+  if(ok){say('');showThanks()}
+  else say('Sorry, that didn\u2019t send. Please try again or email us at '+TO+'.','err')});
+/* Become a Sponsor: glide to the form */
+var bec=document.getElementById('spBecome');if(bec)bec.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('sponsorForm');t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(function(){var i=document.getElementById('spBiz');if(i&&!f.hidden)i.focus({preventScroll:true})},reduce?0:700)})})();</script>
 </body>
 </html>

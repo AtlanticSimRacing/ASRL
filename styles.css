@@ -1355,3 +1355,38 @@ img.ir-logo{height:.86em;vertical-align:-.1em}
 .sp-mailalt{margin:clamp(22px,3vw,30px) 0 0;font-size:14px;color:#8a94a1}
 .sp-mailalt a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
 .sp-mailalt a:hover{color:#fff}
+/* sponsor form v2: two columns, auto-growing message, field outlines, smooth thanks */
+.sp-contact .sp-cform{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;max-width:760px}
+.sp-cform .sp-full,.sp-cform .sp-interest,.sp-cform .sp-actions{grid-column:1/-1}
+.sp-cform em{font-style:normal;color:#8a94a1;letter-spacing:.12em}
+.sp-interest{flex-direction:row;flex-wrap:wrap;gap:12px 30px}
+.sp-interest legend{width:100%;margin-bottom:2px}
+.sp-cform textarea{min-height:0;height:auto;resize:none;overflow:hidden;line-height:1.5;padding-top:14px;padding-bottom:14px}
+.sp-cform .field.bad input{border-color:#ff5a5f;background:rgba(255,90,95,.08);box-shadow:0 0 0 3px rgba(255,90,95,.2);animation:spBad .4s}
+.sp-cform .field.bad label{color:#ff8a8f}
+@keyframes spBad{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.sp-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sp-actions .fstatus{margin:0;min-height:0}
+@media(max-width:700px){.sp-contact .sp-cform{grid-template-columns:1fr}.sp-interest{flex-direction:column;gap:12px}}
+.sp-stage{position:relative;transition:height .55s cubic-bezier(.22,1,.36,1)}
+.sp-stage.lock{overflow:hidden}
+.sp-cform,.sp-mailalt{transition:opacity .35s ease,transform .35s ease}
+.sp-cform.out,.sp-mailalt.out{opacity:0;transform:translateY(-10px);pointer-events:none}
+.sp-thanks{margin:0 auto;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.sp-thanks.in{opacity:1;transform:none}
+.sp-tick{display:block;width:64px;height:64px;margin:0 auto 14px;fill:none;stroke:var(--cyan);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sp-tick circle,.sp-tick path{stroke-dasharray:1;stroke-dashoffset:1}
+.sp-thanks.in .sp-tick circle{animation:spDraw .7s .15s cubic-bezier(.65,0,.35,1) forwards}
+.sp-thanks.in .sp-tick path{animation:spDraw .45s .75s cubic-bezier(.65,0,.35,1) forwards}
+.sp-thanks.in .sp-tick{filter:drop-shadow(0 0 10px rgba(56,206,252,.35))}
+.sp-thanks h4,.sp-thanks p{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.sp-thanks.in h4{opacity:1;transform:none;transition-delay:.55s}
+.sp-thanks.in p{opacity:1;transform:none;transition-delay:.7s}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.sp-stage,.sp-cform,.sp-mailalt,.sp-thanks,.sp-thanks h4,.sp-thanks p{transition:none}.sp-tick circle,.sp-tick path{stroke-dashoffset:0;animation:none!important}.sp-cform .field.bad input{animation:none}}
+/* Become a Sponsor hero button */
+.sp-become-wrap{display:flex;justify-content:center;margin:clamp(-8px,-1vw,0px) 0 clamp(22px,3.5vw,36px)}
+.sp-become{padding:15px 38px;border:0;background:linear-gradient(180deg,#52d7ff,#2fbdf0);color:#fff;font-weight:700;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,40,70,.45);box-shadow:0 8px 24px rgba(56,206,252,.28);transition:transform .2s,box-shadow .25s,filter .25s}
+.sp-become:hover,.sp-become:focus-visible{transform:translateY(-2px);background:linear-gradient(180deg,#62deff,#38c6f6);color:#fff;box-shadow:0 10px 30px rgba(56,206,252,.45),0 0 0 3px rgba(255,255,255,.18);outline:none}
+#sponsorForm{scroll-margin-top:90px}
+.sp-contact .sp-cform[hidden],.sp-contact .sp-thanks[hidden],.sp-contact .sp-mailalt[hidden]{display:none}
