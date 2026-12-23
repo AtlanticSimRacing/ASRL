@@ -36,6 +36,7 @@
     btn.className='tz-poster';btn.setAttribute('aria-label','Replay');btn.onclick=null;box.insertBefore(fr,btn);box.insertBefore(shield,btn);box.insertBefore(bar,btn);box.classList.add('playing');setTimeout(function(){box.classList.add('live')},6000);
     state=3;paint();wake();
     window.addEventListener('message',msg);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){if(!en[0].isIntersecting&&(state===1||state===3)){cmd('pauseVideo');state=2;paint()}},{threshold:.2}).observe(box);
     fr.addEventListener('load',function(){var n=0;hs=setInterval(function(){try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:'tz',channel:'widget'}),'*')}catch(e){}if(ready||++n>20)clearInterval(hs)},400)});
     btn.addEventListener('click',function(e){if(box.classList.contains('ended')){e.stopPropagation();cmd('seekTo',[0,true]);cmd('playVideo');state=1;paint();wake()}});
     shield.addEventListener('click',function(){toggle();wake()});
